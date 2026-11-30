@@ -723,3 +723,47 @@ html.ptr-on, html.ptr-on body{overscroll-behavior-y:contain}
 .cal-add+p{margin-top:0 !important}
 .cal-add .cal-h{font-size:.92rem}
 .cal-add .btn{margin:0;text-align:center;background:var(--surface);border-color:color-mix(in srgb,var(--copper) 45%,var(--surface))}
+
+/* ---- grammar guide: each topic stands apart, with room to breathe ---- */
+.gram-body p{margin:.75em 0}
+.gram-body ul,.gram-body ol{margin:.7em 0 1em}
+.gram-body li{margin:.4em 0}
+.gram-body .tbl{margin:20px 0 30px}
+.gram-body h3.gh{font-size:1.4em;font-weight:700;line-height:1.3;margin:2.4em 0 .7em;padding-top:1.3em;border-top:1px solid var(--line)}
+.gram-body h3.gh-case{text-align:center;font-size:1.5em;color:var(--accent);margin-top:2.6em}
+.gram-body .gp-note+h3.gh,.gram-body>h3.gh:first-child{margin-top:1em;padding-top:0;border-top:0}
+.gram-body .gnote{color:var(--muted);margin-top:-.2em}
+/* exercises: a box of their own */
+.gram-body .gex{background:var(--surface);border:1px solid var(--line);border-left:4px solid var(--copper);border-radius:12px;padding:16px 20px 18px;margin:30px 0 34px;box-shadow:var(--card-shadow)}
+.gram-body .gex p{margin:.3em 0}
+.gram-body .gex .gex-h{font-size:1.08em}
+.gram-body .gex .gex-h b{color:var(--copper)}
+.gram-body .gex .gex-t{margin-top:.7em;line-height:1.8}
+.gram-body .gex .tbl{margin:14px 0 0}
+.gram-body .gex table{background:var(--bg)}
+/* example lines, set in from the text */
+.gram-body .gexs{display:flex;gap:1.1em;margin:.9em 0 1.3em 1.4em;padding:.5em 0 .5em 1em;border-left:2px solid var(--line)}
+.gram-body .gexs-l{color:var(--muted);flex:none}
+.gram-body .gexs-b{display:grid;gap:.4em 3em}
+.gram-body .gexs-b.two{grid-template-columns:auto auto}
+/* headings over a table (verb names) */
+.gram-body p.ttl{margin:2.4em 0 .7em}
+.gram-body>p.ttl:first-child{margin-top:.8em}
+.gram-body p.ttl2{margin:2.2em 0 1em}
+/* word lists under the practice sentences */
+.gram-body ul.gwl{list-style:none;padding:16px 20px;margin:22px 0 10px;background:var(--soft2);border-radius:12px;line-height:1.8}
+.gram-body ul.gwl li{margin:0}.gram-body ul.gwl li+li{margin-top:1em}
+.gram-body ul.gwl u{text-decoration:none;font-weight:700;letter-spacing:.02em}
+/* sandhi: each rule in its own box */
+.gram-body ul.rules{list-style:none;padding-left:0}
+.gram-body ul.rules li.rule{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:14px 20px 16px;margin:16px 0}
+.gram-body ul.rules li.rule>b:first-child{font-size:1.06em}
+.gram-body .ex{margin:.7em 0 0 .2em;padding-left:1em;border-left:2px solid var(--copper)}
+/* hide / show the list of topics */
+.gn-bar{position:sticky;top:10px;z-index:6;height:42px;margin:0 0 6px;pointer-events:none}
+.gn-toggle{pointer-events:auto;display:inline-flex;align-items:center;gap:8px;min-height:40px;padding:6px 16px 6px 12px;border:1px solid var(--line);border-radius:999px;background:var(--surface);color:var(--accent);font-size:1rem;cursor:pointer;box-shadow:var(--card-shadow)}
+.gn-toggle:hover{border-color:var(--accent)}
+.gram-layout.nav-off .gram-nav{display:none}
+@media (max-width:860px){.gn-bar{display:none}.gram-layout.nav-off .gram-nav{display:block}}
+@media (max-width:600px){.gram-body .gex{padding:14px 14px 16px}.gram-body .gexs{margin-left:.2em;gap:.8em}.gram-body .gexs-b.two{gap:.4em 1.6em}.gram-body .gex .tbl{margin-right:-14px;padding-right:14px}.gram-body ul.rules li.rule{padding:12px 14px 14px}}
+@media print{.gn-bar{display:none}}

@@ -5,7 +5,7 @@ spaced-repetition word review and a grammar guide. Plain static site (GitHub Pag
 
 ## Content
 
-- `data/groups/index.json` – the list of groups and which one is current.
+- `data/groups/index.json` – the list of groups and which one is current. Group 4 = `oc3` (started October 2026), Group 5 = `dec3` (starts 3 December 2026); the names are never shown to students.
 - `data/groups/<id>.json` – one course group: schedule, links, earlier recordings,
   lessons (each a list of texts and grammar items, `published` true/false) and teacher notes.
 - `data/library/` – shared texts, built from `tools/texts/*.py` by `tools/build_library.py`.

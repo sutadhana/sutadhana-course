@@ -114,6 +114,7 @@
   function itemGroup(it, meta) {
     if (it.bookGrammar) { const b = BOOK_GRAMMAR[it.bookGrammar]; return b ? `Lesson ${b.lesson} · Grammar` : "Grammar"; }
     if (it.guide) return `Lesson ${it.guide} · Grammar`;
+    if (it.grammar) return "Grammar";
     if (!it.text) return "";
     const m = meta(it.text);
     if (!m.bookLesson) return /^ws\d/.test(it.text) ? "Pāḷi Workshop Texts" : "Other texts";
@@ -200,7 +201,7 @@
     if (/^(ta|so|taṃ|eta|esa|eso)$/.test(l)) return ["personal-pronouns", "third-person pronoun"];
     return ["pronouns"];
   }
-  let GRAMMAR_IDS = null;
+  let GRAMMAR_IDS = null; const GRAMMAR_TITLES = {};
   // src: where the word is ({lemma, t: text id, k: word key, pi: part index}), so a case
   // opens the declension table of that very word's type
   function linkGrammar(label, src) {
@@ -365,6 +366,10 @@
         return `${head}<a class="${cls}" href="#/${state.group.id}/bookgrammar/${esc(it.guide)}"><span class="dot">${k}</span>
           <span class="t"><b>Grammar Guide for the book · Grammar ${esc(roman)}</b><small>The grammar of Lesson ${esc(it.guide)}, in simple words</small></span><span class="arr" aria-hidden="true">›</span></a>`;
       }
+      if (it.grammar) {
+        return `${head}<a class="${cls}" href="#/${state.group.id}/grammar/${esc(it.grammar)}"><span class="dot">${k}</span>
+          <span class="t"><b>${esc(it.label || GRAMMAR_TITLES[it.grammar] || it.grammar)}</b><small>Mor’s grammar guide</small></span><span class="arr" aria-hidden="true">›</span></a>`;
+      }
       if (!it.text) return `${head}<div class="${cls}"><span class="dot">${k}</span><span class="t"><b>${esc(it.label || "")}</b>${it.detail ? `<small>${esc(it.detail)}</small>` : ""}</span></div>`;
       const m = meta(it.text), part = partLabel(it, unitOf(m.titleEn));
       return `${head}<a class="${cls}" href="${href(m)}"><span class="dot">${k}</span><span class="t"><b lang="pi">${esc(m.title)}${part ? ` <span class="part">${part}</span>` : ""}</b>
@@ -397,7 +402,7 @@
       <div class="lcard${l.published ? "" : " draft"}">
         <a class="lmain" href="#/${g.id}/lesson/${l.n}">
           <div class="num"><small>LESSON</small><b>${l.n}</b></div>
-          <div class="t"><b>${esc(l.title || "Lesson " + l.n)}</b><span class="dt-m">${fmtShort(l.date)}</span><span>${esc(l.items.map((i) => i.text ? titleOf(i.text) + (partLabel(i) ? ` (${partLabel(i, unitOf(titleOf(i.text)))})` : "") : i.label || "").filter(Boolean).join(" · "))}</span></div>
+          <div class="t"><b>${esc(l.title || "Lesson " + l.n)}</b><span class="dt-m">${fmtShort(l.date)}</span><span>${esc(l.items.map((i) => i.text ? titleOf(i.text) + (partLabel(i) ? ` (${partLabel(i, unitOf(titleOf(i.text)))})` : "") : i.label || (i.grammar && GRAMMAR_TITLES[i.grammar]) || "").filter(Boolean).join(" · "))}</span></div>
           <div class="meta">${fmtShort(l.date)}${l.published ? "" : "<br>Draft (preview)"}</div>
           <div class="arr" aria-hidden="true">›</div></a>
         ${l.recording === "demo" ? `<button class="recbtn demo" data-note="${DEMO_REC}" data-label="Recording" aria-label="Recording of lesson ${l.n} (example)">${play}<span>Recording</span></button>`
@@ -415,10 +420,10 @@
           <div class="prep-sub">Lesson\u00a0${nx.n}${when ? " · " + esc(when).replace(/ (\d+) (\S+)$/, " $1\u00a0$2") : ""}</div></div>
           <span class="prep-tag">Coming up</span></div>
         <div class="prep-list">${itemRows(nx.items, meta, (m) => `#/${g.id}/read/${m.id}?lesson=${nx.n}`, "prep-row")}</div>
-        <a class="rvbtn" href="#/${g.id}/review?lesson=${nx.n}"><span class="rv-ic" aria-hidden="true"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><rect x="3" y="6" width="13" height="15" rx="2"/><path d="M8 3h11a2 2 0 0 1 2 2v12"/></svg></span>
+        ${nDeck.length ? `<a class="rvbtn" href="#/${g.id}/review?lesson=${nx.n}"><span class="rv-ic" aria-hidden="true"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><rect x="3" y="6" width="13" height="15" rx="2"/><path d="M8 3h11a2 2 0 0 1 2 2v12"/></svg></span>
           <span class="rv-t"><b>Learn the new words</b><small>before the class</small></span>${nDue ? `<span class="rv-n" title="${nDue} cards ready">${nDue}</span>` : ""}
           <span class="rv-go" aria-hidden="true"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M9 5l7 7-7 7"/></svg></span></a>
-        <p class="muted" style="font-size:.88rem;margin:2px 0 0">Read the texts, listen to them and try your own translation before class.</p>
+        <p class="muted" style="font-size:.88rem;margin:2px 0 0">Read the texts, listen to them and try your own translation before class.</p>` : ""}
       </section>`;
     }
     const latest = lessons[0];
@@ -426,6 +431,7 @@
         ${latest ? `<h2 class="band-h">Latest lesson</h2>${card(latest)}` : ""}
         ${prep ? `<div style="height:${latest ? 18 : 0}px"></div>${prep}` : ""}</div>` : "";
     const older = lessons.slice(1);
+    const welcome = g.start ? `<div class="notice">Welcome!<br>The course starts on ${esc(new Date(g.start + "T12:00:00").toLocaleDateString("en-GB", { weekday: "long", day: "numeric", month: "long" })).replace(/ (\d+) (\S+)$/, " $1\u00a0$2")}.<br>Each lesson will appear here after class.</div>` : "";
     const earlier = (g.earlier || []).length ? `
       <details class="earlier"><summary><span>Lessons ${g.earlier[0].n}–${g.earlier[g.earlier.length - 1].n}: recordings</span></summary>
       <ul class="rec-list">${g.earlier.map((e) => `<li><a href="${esc(e.recording)}" target="_blank" rel="noopener"><span>${play} Lesson ${e.n}</span><span class="muted">${fmtShort(e.date)}</span></a></li>`).join("")}</ul></details>` : "";
@@ -435,7 +441,7 @@
       <div class="head"><h1>Lessons</h1>
         <p class="sub">Each lesson holds the texts we read together, the recording and the new words.</p></div>
       <div class="cols">
-        <div class="main">${band || (g.start && !visibleLessons(g).length ? `<div class="notice">Welcome!<br>The course starts on ${esc(new Date(g.start + "T12:00:00").toLocaleDateString("en-GB", { weekday: "long", day: "numeric", month: "long" })).replace(/ (\d+) (\S+)$/, " $1\u00a0$2")}.<br>Each lesson will appear here after class.</div>` : `<div class="notice">The first lesson in the app will appear here after class.</div>`)}${below}</div>
+        <div class="main">${band && !latest && g.start ? welcome : ""}${band || (g.start && !visibleLessons(g).length ? `<div class="notice">Welcome!<br>The course starts on ${esc(new Date(g.start + "T12:00:00").toLocaleDateString("en-GB", { weekday: "long", day: "numeric", month: "long" })).replace(/ (\d+) (\S+)$/, " $1\u00a0$2")}.<br>Each lesson will appear here after class.</div>` : `<div class="notice">The first lesson in the app will appear here after class.</div>`)}${below}</div>
         <aside class="side">
           <div class="card"><div class="eyebrow">Word review</div>
             <div class="big">${d.total}</div><div class="muted">${d.total === 1 ? "card" : "cards"} to review today</div>
@@ -472,7 +478,7 @@
         return `<a class="row" href="#/${g.id}/read/${m.id}?lesson=${l.n}"><div class="dot">${k}</div>
           <div class="t"><b>${esc(m.title)}${m.titleEn ? ` <span class="muted" style="display:inline;font-size:1rem">· ${esc(m.titleEn)}</span>` : ""}</b><span>${[m.source, m.ref].filter(Boolean).map(esc).join(" · ")}${m.audio ? ` · <span class="has-audio">${HP_ICON}Audio</span>` : ""}</span></div><div class="arr" aria-hidden="true">›</div></a>`;
       }
-      if (i.grammar) return `<a class="row" href="#/${g.id}/grammar/${esc(i.grammar)}"><div class="dot">${k}</div><div class="t"><b>${esc(i.label || i.grammar)}</b><span>Grammar guide</span></div><div class="arr" aria-hidden="true">›</div></a>`;
+      if (i.grammar) return `<a class="row" href="#/${g.id}/grammar/${esc(i.grammar)}"><div class="dot">${k}</div><div class="t"><b>${esc(i.label || GRAMMAR_TITLES[i.grammar] || i.grammar)}</b><span>Mor’s grammar guide</span></div><div class="arr" aria-hidden="true">›</div></a>`;
       return `<div class="row"><div class="dot">${k}</div><div class="t"><b>${esc(i.label)}</b>${i.detail ? `<span>${esc(i.detail)}</span>` : ""}</div></div>`;
     }).join("");
 
@@ -1286,6 +1292,7 @@
       <div class="gram-layout">
         <details class="gram-nav" id="gnav"${innerWidth > 860 || !sid ? " open" : ""}><summary>All topics</summary><nav aria-label="Grammar topics">${nav}</nav></details>
         <article class="gram-main" id="gmain" style="--gs:${gramScale()}">
+          <div class="gn-bar"><button type="button" class="gn-toggle" id="gnToggle" aria-controls="gnav"></button></div>
           <div class="head"><div class="eyebrow">${esc(chap)}</div><h1>${sec.titleHtml || esc(sec.title)}</h1></div>
           <div class="toolbar"><span class="sizer" role="group" aria-label="Text size"><span class="muted">Text size:</span>
             <button class="chip" data-gsize="-1" aria-label="Smaller text">A−</button>
@@ -1298,7 +1305,7 @@
           <p class="textcredit">${esc(gr.title)} · ${esc(gr.author || "")}</p>
         </article>
       </div>`;
-    closeSheet();
+    closeSheet(); navToggle();
     $("#main").querySelectorAll("[data-gsize]").forEach((b) => b.onclick = () => {
       const steps = [0.9, 1, 1.1, 1.2, 1.35], cur = gramScale();
       const i2 = Math.max(0, Math.min(steps.length - 1, steps.indexOf(cur) + +b.dataset.gsize));
@@ -1342,6 +1349,7 @@
       <div class="gram-layout">
         <details class="gram-nav" id="gnav"${innerWidth > 860 ? " open" : ""}><summary>All topics</summary><nav aria-label="Book grammar topics">${nav}</nav></details>
         <article class="gram-main bookgram" id="gmain" style="--gs:${gramScale()}">
+          <div class="gn-bar"><button type="button" class="gn-toggle" id="gnToggle" aria-controls="gnav"></button></div>
           <div class="head"><div class="eyebrow">${esc(bg.title)} · ${esc(bg.subtitle)}</div><h1>${esc(ch.title)}</h1>
             <p class="muted" style="margin:4px 0 0">Lesson ${ch.lesson} · book pages ${esc(ch.pages)}</p></div>
           <div class="toolbar"><span class="sizer" role="group" aria-label="Text size"><span class="muted">Text size:</span>
@@ -1357,7 +1365,7 @@
           <p class="textcredit">${esc(bg.credit)}</p>
         </article>
       </div>`;
-    closeSheet();
+    closeSheet(); navToggle();
     $("#main").querySelectorAll("[data-gsize]").forEach((b) => b.onclick = () => {
       const steps = [0.9, 1, 1.1, 1.2, 1.35], cur = gramScale();
       const i2 = Math.max(0, Math.min(steps.length - 1, steps.indexOf(cur) + +b.dataset.gsize));
@@ -1387,6 +1395,19 @@
       go(a.dataset.bgt, true);
     });
     if (topic) requestAnimationFrame(() => go(topic, false)); else window.scrollTo(0, 0);
+  }
+  // the list of topics can be tucked away, to leave the whole width for the page (remembered)
+  function navToggle() {
+    const lay = $("#main").querySelector(".gram-layout"), b = $("#gnToggle"); if (!lay || !b) return;
+    const set = (off) => {
+      lay.classList.toggle("nav-off", off);
+      b.setAttribute("aria-expanded", String(!off));
+      b.innerHTML = off ? `<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16"/></svg><span>Show topics</span>`
+        : `<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 6l-6 6 6 6"/></svg><span>Hide topics</span>`;
+    };
+    let off = false; try { off = localStorage.getItem("sd:gnavOff") === "1"; } catch (e) {}
+    set(off);
+    b.onclick = () => { off = !off; try { localStorage.setItem("sd:gnavOff", off ? "1" : "0"); } catch (e) {} set(off); };
   }
   function gramScale() { try { const v = parseFloat(localStorage.getItem("sd:gscale")); return [0.9, 1, 1.1, 1.2, 1.35].includes(v) ? v : 1; } catch (e) { return 1; } }
 
@@ -1474,7 +1495,7 @@
     try {
       const idx = await load("groups/index.json");
       state.dataVersion = idx.version || "";
-      if (!GRAMMAR_IDS) { try { GRAMMAR_IDS = new Set((await load("grammar/index.json")).sections.map((x) => x.id)); } catch (e) { GRAMMAR_IDS = new Set(); } }
+      if (!GRAMMAR_IDS) { try { const gs = (await load("grammar/index.json")).sections; GRAMMAR_IDS = new Set(gs.map((x) => x.id)); gs.forEach((x) => { GRAMMAR_TITLES[x.id] = x.title; }); } catch (e) { GRAMMAR_IDS = new Set(); } }
       if (!parts.length) { viewHome(idx); footer(); return; }
       const gid = parts[0];
       if (!idx.groups.some((x) => x.id === gid)) { viewHome(idx, true); footer(); return; }

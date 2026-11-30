@@ -1,15 +1,15 @@
 {
- "version": "2026-11-26a",
+ "version": "2026-11-30a",
  "current": "oc3",
  "groups": [
   {
    "id": "oc3",
-   "name": "OC3 2026",
+   "name": "Group 4",
    "start": "2026-10-03"
   },
   {
    "id": "dec3",
-   "name": "DEC3 2026",
+   "name": "Group 5",
    "start": "2026-12-03"
   }
  ]

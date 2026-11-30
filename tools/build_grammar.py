@@ -513,6 +513,8 @@ def main(path):
             d = re.sub(r"<td[^>]*>|</td>|<p[^>]*>", "", re.findall(r"<td[^>]*>.*?</td>", row)[k + 3])
             case_def[name.lower()] = re.sub(r"\s*(</p>|<br>)\s*", " ", d).strip()
     cases["html"] = cases["html"].replace("<table>", '<table class="t-cases">', 1)
+    from polish_grammar import polish
+    polish(sections)   # clearer sub-headings, exercise boxes and spacing (layout only)
     out = {"title": "Pāḷi Grammar Summary", "author": "Mor Ifrah",
            "paradigms": paradigms, "caseDefs": case_def,
            "intro": "A simplified grammar guide to accompany the Pāḷi texts we read.",

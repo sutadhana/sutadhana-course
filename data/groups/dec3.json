@@ -1,6 +1,6 @@
 {
  "id": "dec3",
- "name": "DEC3 2026",
+ "name": "Group 5",
  "title": "Online Pāḷi course",
  "start": "2026-12-03",
  "schedule": {
@@ -23,7 +23,14 @@
  "earlier": [],
  "lessons": [],
  "notes": {},
- "next": null,
+ "next": {
+  "n": 1,
+  "items": [
+   {
+    "grammar": "phonetics"
+   }
+  ]
+ },
  "book": "https://1drv.ms/b/c/6c1280ffd770ad5b/IQBPqUEKXjacSaEhb96TOsn3AW19iZpyK5p0nVp0aTZe-B8?e=KaqS9O",
  "calendar": "cal/dec3.ics"
 }
