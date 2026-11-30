@@ -1633,6 +1633,91 @@
       } catch (e) { /* offline or blocked: fine */ }
     }).catch(() => {});
   }
+  /* ---------------- automatic updates ----------------
+     An open tab or installed app never reloads by itself, so it would keep showing an old
+     version.  We look at version.json (re-stamped with every change to the site) and
+     index.html when the platform is opened or returned to, and every 30 minutes while it
+     stays open.  When they differ from what this page started with, the page reloads at a
+     quiet moment: never while someone is typing, listening, reading a word panel or in the
+     middle of a review.  Scroll position is kept. */
+  const updater = (function () {
+    const EVERY = 30 * 60000, MIN_GAP = 60000, IDLE = 30000, AWAY = 2 * 60000, GUARD = 3 * 60000;
+    let base = null, pending = false, checking = false, applying = false, lastCheck = 0, lastAct = Date.now(), hiddenAt = 0;
+    const ss = {
+      get(k) { try { return JSON.parse(sessionStorage.getItem(k) || "null"); } catch (e) { return null; } },
+      set(k, v) { try { sessionStorage.setItem(k, JSON.stringify(v)); } catch (e) {} },
+      del(k) { try { sessionStorage.removeItem(k); } catch (e) {} },
+    };
+    async function signature() {
+      const get = (u) => fetch(u, { cache: "no-store" }).then((r) => (r.ok ? r.text() : ""));
+      const [v, page] = await Promise.all([get("version.json"), get("index.html")]);
+      if (!page) throw new Error("no page");
+      return v.trim() + "\n" + page.trim();
+    }
+    async function check(force) {
+      if (checking || pending || navigator.onLine === false) return;
+      if (!force && Date.now() - lastCheck < MIN_GAP) return;
+      checking = true; lastCheck = Date.now();
+      try {
+        const sig = await signature();
+        if (base === null) base = sig;
+        else if (sig !== base) { pending = true; tryApply(); }
+      } catch (e) { /* offline or blocked: try again later */ }
+      checking = false;
+    }
+    const midReview = () => !!(session && session.queue && session.queue.length && (session.done > 0 || session.shown));
+    function busy() {
+      const a = document.activeElement;
+      if (a && a.matches && a.matches("input, textarea, select, [contenteditable]")) return true;
+      if (document.querySelector(".sheet:not([hidden]), .gmodal:not([hidden]), dialog[open]")) return true;
+      if (state.audio && !state.audio.paused) return true;
+      if ([...document.querySelectorAll("audio, video")].some((m) => !m.paused && !m.ended)) return true;
+      return midReview();
+    }
+    function tryApply(switching) {
+      if (!pending || applying || navigator.onLine === false) return;
+      if (Date.now() - (ss.get("sd:updAt") || 0) < GUARD) return;   // never reload twice in a row
+      if (switching) return apply(false);                           // moving to another screen anyway
+      if (document.hidden) { if (!midReview() || Date.now() - hiddenAt > AWAY) apply(true); return; }
+      if (!busy() && Date.now() - lastAct >= IDLE) apply(true);
+    }
+    async function apply(keepScroll) {
+      applying = true;
+      ss.set("sd:updAt", Date.now());
+      if (keepScroll) ss.set("sd:updScroll", { h: location.hash, y: scrollY });
+      try {   // fetch the new files past the browser's own cache, so the reload really shows them
+        const page = await fetch("index.html", { cache: "reload" }).then((r) => r.text());
+        const files = [...page.matchAll(/(?:src|href)="((?:js|css)\/[^"]+)"/g)].map((m) => m[1]);
+        await Promise.race([
+          Promise.all(files.map((u) => fetch(u, { cache: "reload" }).catch(() => {}))),
+          new Promise((r) => setTimeout(r, 8000)),
+        ]);
+      } catch (e) { /* the reload will fetch them */ }
+      location.reload();
+    }
+    function restoreScroll() {
+      const sc = ss.get("sd:updScroll"); ss.del("sd:updScroll");
+      if (sc && sc.h === location.hash && sc.y > 0) window.scrollTo(0, sc.y);
+    }
+    const act = () => { lastAct = Date.now(); };
+    ["pointerdown", "keydown", "wheel", "touchstart", "mousemove", "scroll"].forEach((ev) => addEventListener(ev, act, { passive: true, capture: true }));
+    document.addEventListener("visibilitychange", () => {
+      if (document.hidden) { hiddenAt = Date.now(); tryApply(); }
+      else if (pending && hiddenAt && Date.now() - hiddenAt > AWAY) {   // back after a while: a good moment, even mid-review (answers are saved)
+        const a = document.activeElement, typing = a && a.matches && a.matches("input, textarea, [contenteditable]");
+        if (!typing && !applying && Date.now() - (ss.get("sd:updAt") || 0) >= GUARD) apply(true);
+      }
+      else check();
+    });
+    addEventListener("focus", () => check());
+    addEventListener("online", () => check(true));
+    addEventListener("pageshow", (e) => { if (e.persisted) check(true); });
+    addEventListener("hashchange", () => tryApply(true), true);
+    setInterval(() => check(true), EVERY);
+    setInterval(() => tryApply(), 10000);
+    check(true);
+    return { restoreScroll };
+  })();
   // Pull down to refresh, for the installed app (it has no browser reload button)
   (function pullToRefresh() {
     const standalone = matchMedia("(display-mode: standalone)").matches || navigator.standalone || /[?&]ptr=1/.test(location.search);
@@ -1678,5 +1763,5 @@
       } else { ind.style.transform = ""; ind.classList.remove("show", "ready"); }
     }, { passive: true });
   })();
-  route();
+  route().then(updater.restoreScroll, () => {});
 })();

@@ -1,6 +1,6 @@
 /* Offline support: always try the network first (so updates show at once),
    and fall back to the saved copy when there is no connection. */
-const CACHE = "sutadhana-v6";
+const CACHE = "sutadhana-v7";
 const SHELL = ["./", "index.html", "css/app.css", "js/app.js", "js/fsrs.js", "js/account.js", "manifest.webmanifest",
   "assets/icon.svg", "assets/icon-192.png", "assets/apple-touch-icon.png"];
 
@@ -22,6 +22,7 @@ self.addEventListener("fetch", (e) => {
   const fonts = /fonts\.(googleapis|gstatic)\.com$/.test(url.hostname);
   if (!sameOrigin && !fonts) return;
   if (/\.mp4$/.test(url.pathname)) return;   // the tour video streams; not kept offline
+  if (/\/version\.json$/.test(url.pathname)) return;   // the update check must see the live site, never a saved copy
   e.respondWith(
     fetch(req).then((res) => {
       if (res && (res.ok || res.type === "opaque")) {
