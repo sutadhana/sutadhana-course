@@ -184,6 +184,9 @@ details.more ul{margin:4px 0 0;padding-left:20px;font:1rem/1.6 var(--pali)}
 .q-word{font:400 clamp(38px,7vw,52px)/1.2 var(--pali);margin:6px 0 2px;overflow-wrap:anywhere}
 .q-line{font:1.15rem/1.5 var(--pali);color:var(--muted)}
 .q-line b{color:var(--ink);font-weight:700}
+.q-line .w{white-space:nowrap;color:var(--ink)}
+.q-line .w.tgt{font-weight:700}
+.q-tap{font-size:.9rem;margin:14px 0 0}
 .q-ans{border-top:1px dashed var(--line);margin-top:18px;padding-top:16px}
 .grades{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin-top:22px}
 .grades button{border:1px solid var(--line);background:var(--surface);border-radius:12px;padding:8px;min-height:62px;cursor:pointer}

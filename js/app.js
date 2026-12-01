@@ -136,22 +136,45 @@
     return hit.trim();
   }
 
+  // the sentence around word ti of a paragraph, as tokens [text, word key or null, index], so a review
+  // card can show it with tappable words (same rule as sentenceOf, but it keeps the exact word)
+  function sentenceToks(para, ti) {
+    const toks = para.t, END = /[.;:?!]["”’')\]]*\s/;
+    const isEnd = (i) => toks[i] && toks[i].length < 2 && END.test(toks[i][0]);
+    let a = ti, b = ti;
+    while (a > 0 && !isEnd(a - 1)) a--;
+    while (b < toks.length - 1 && !isEnd(b + 1)) b++;
+    const out = [];
+    if (a > 0) { const lead = toks[a - 1][0].replace(/^[\s\S]*[.;:?!]["”’')\]]*\s+/, ""); if (lead) out.push([lead, null, a - 1]); }
+    for (let i = a; i <= b; i++) out.push([toks[i][0], toks[i].length > 1 ? toks[i][1] : null, i]);
+    if (b < toks.length - 1) { const m = toks[b + 1][0].match(/^[\s\S]*?[.;:?!]["”’')\]]*/); if (m) out.push([m[0], null, b + 1]); }
+    // line breaks inside verses become spaces; no space at either end
+    const res = out.map(([x, k, i]) => [k ? x : x.replace(/\s+/g, " "), k, i]);
+    while (res.length && !res[0][1] && !res[0][0].trim()) res.shift();
+    if (res.length && !res[0][1]) res[0][0] = res[0][0].trimStart();
+    const last = res[res.length - 1]; if (last && !last[1]) last[0] = last[0].trimEnd();
+    return res;
+  }
+
   /* All cards for the lessons given, in lesson order. */
   async function buildDeck(lessons) {
     const cards = new Map();
     for (const l of lessons) {
       for (const it of l.items.filter((i) => i.text)) {
         const t = await load(`library/${it.text}.json`);
-        t.paras.forEach((p, pi) => inRange(it, pi) && p.t.forEach((tok) => {
+        t.paras.forEach((p, pi) => inRange(it, pi) && p.t.forEach((tok, ti) => {
           if (tok.length < 2) return;
           const w = t.words[tok[1]];
+          let st;
+          const toks = () => st || (st = sentenceToks(p, ti));
+          const line = () => toks().map((x) => x[0]).join("");
           for (const h of w.heads || []) {
             const id = "m:" + h.lemma;
-            if (!cards.has(id)) cards.set(id, { id, kind: "meaning", lesson: l.n, lemma: h.lemma, meaning: h.meaning, form: tok[0], ctx: w.ctx, line: sentenceOf(p, tok[0]), ref: t.ref, text: t.id });
+            if (!cards.has(id)) cards.set(id, { id, kind: "meaning", lesson: l.n, lemma: h.lemma, meaning: h.meaning, form: tok[0], ctx: w.ctx, line: line(), toks: toks(), pi, ti, ref: t.ref, text: t.id });
           }
           if (w.parse) {
             const id = "p:" + w.form + "|" + w.label;
-            if (!cards.has(id)) cards.set(id, { id, kind: "parse", wk: tok[1], lesson: l.n, lemma: w.lemma, form: tok[0], label: w.label, ctx: w.ctx, meaning: w.dpd, line: sentenceOf(p, tok[0]), ref: t.ref, text: t.id });
+            if (!cards.has(id)) cards.set(id, { id, kind: "parse", wk: tok[1], lesson: l.n, lemma: w.lemma, form: tok[0], label: w.label, ctx: w.ctx, meaning: w.dpd, line: line(), toks: toks(), pi, ti, ref: t.ref, text: t.id });
           }
         }));
       }
@@ -1206,7 +1229,12 @@
     }
     const k = s.queue[0];
     const prev = FSRS.preview(c[k.id] || {});
-    const line = esc(k.line).replace(new RegExp(esc(k.form).replace(/[.*+?^${}()|[\]\\]/g, "\\$&")), (m) => `<b>${m}</b>`);
+    // after "Show answer" the words of the sentence can be tapped, opening the same word panel as the reader
+    const line = !k.toks ? esc(k.line).replace(new RegExp(esc(k.form).replace(/[.*+?^${}()|[\]\\]/g, "\\$&")), (m) => `<b>${m}</b>`)
+      : k.toks.map(([x, wk, i]) => !wk ? esc(x)
+        : s.shown ? `<span class="w${i === k.ti ? " tgt" : ""}" role="button" tabindex="0" data-k="${esc(wk)}" data-p="${k.pi}" lang="pi">${esc(x)}</span>`
+        : i === k.ti ? `<b>${esc(x)}</b>` : esc(x)).join("");
+    if (!$("#sheet").hidden) closeSheet();
     const front = k.kind === "meaning"
       ? `<div class="q-kind">What does this word mean?</div><div class="q-word" lang="pi">${esc(k.lemma)}</div><div class="q-line" lang="pi">${line} · ${esc(k.ref)}</div>`
       : `<div class="q-kind">What is the grammatical form of this word?</div><div class="q-word" lang="pi">${esc(k.form)}</div><div class="q-line" lang="pi">${line} · ${esc(k.ref)}</div>`;
@@ -1218,7 +1246,7 @@
         <span class="muted" style="font-size:.95rem">${sc ? `Lesson ${sc} · ` : ""}${s.done + 1} of ${s.start}${c[k.id] ? "" : " · new"}</span></div>
       <div class="progress"><i style="width:${Math.round(100 * s.done / Math.max(1, s.start))}%"></i></div>
       <div class="qcard">${front}
-        <div class="q-ans" id="ans" ${s.shown ? "" : "hidden"}>${back}
+        <div class="q-ans" id="ans" ${s.shown ? "" : "hidden"}>${back}${k.toks ? `<p class="q-tap muted">Tap any word in the sentence for its meaning and grammar.</p>` : ""}
           <div class="grades">
             ${["Again", "Hard", "Good", "Easy"].map((n, i) => `<button data-g="${i + 1}" class="${i === 2 ? "good" : ""}">${n}<small>${prev[i]}</small></button>`).join("")}
           </div></div>
@@ -1227,6 +1255,12 @@
       ${s.hist?.length ? `<button class="linkbtn prevcard" id="prevCard" type="button">← Previous card</button>` : ""}</div>`;
     const pc = $("#prevCard"); if (pc) pc.onclick = () => undoGrade(deck);
     const sb = $("#show"); if (sb) { sb.onclick = () => { s.shown = true; renderReview(deck); }; sb.focus(); }
+    const ql = $("#main .q-line");
+    if (ql && s.shown && k.toks) {
+      const open = async (b) => { const t = await load(`library/${k.text}.json`); openWord(t, b, (g.notes || {})[k.text] || []); };
+      ql.addEventListener("click", (e) => { const b = e.target.closest(".w"); if (b) open(b); });
+      ql.addEventListener("keydown", (e) => { const b = e.target.closest(".w"); if (b && (e.key === "Enter" || e.key === " ")) { e.preventDefault(); open(b); } });
+    }
     $("#main").querySelectorAll("[data-g]").forEach((b) => b.onclick = () => grade(deck, +b.dataset.g));
   }
   // go back one card: undo its grade and show it again

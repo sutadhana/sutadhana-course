@@ -227,24 +227,40 @@
     }
    ],
    "next": ""
+  },
+  {
+   "n": 17,
+   "date": "2026-12-01",
+   "title": "Sorrow and the Wise",
+   "published": true,
+   "recording": "https://us06web.zoom.us/rec/share/TWlM2rKZVBQB-PGyyQ7F5gRSMhGQ5JrxrXA-swh4zJvToOZYWFepoHVgxBs3z6Yr.Go_n2LuglmVNpZDc",
+   "items": [
+    {
+     "text": "ncrp-4-1-3",
+     "from": 6
+    },
+    {
+     "guide": "4"
+    },
+    {
+     "text": "ncrp-4-2-2"
+    }
+   ],
+   "next": ""
   }
  ],
  "notes": {},
  "next": {
-  "n": 17,
+  "n": 18,
   "items": [
    {
-    "text": "ncrp-4-1-3",
-    "from": 6
-   },
-   {
-    "guide": "4"
-   },
-   {
-    "text": "ncrp-4-2-2"
-   },
-   {
     "text": "ncrp-4-2-3"
+   },
+   {
+    "text": "ws1-tiratana-vandana"
+   },
+   {
+    "text": "ncrp-5-1-3"
    }
   ]
  },
