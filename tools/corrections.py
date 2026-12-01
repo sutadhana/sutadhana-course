@@ -322,6 +322,13 @@ def ws(d):
                              {"form": "attānaṃ", "meaning": "oneself", "lemma": "atta", "label": "masculine noun · accusative singular"},
                              {"form": "ukkaṃseti", "meaning": "praises; exalts", "lemma": "ukkaṃseti",
                               "label": "verb · present, 3rd person singular"}])
+        for old, new in (("bhāvana-rato", "bhāvanā-rato"), ("bhāvana-ratiyā", "bhāvanā-ratiyā")):
+            if old in d["words"] and new not in d["words"]:
+                w = add_word(d, new, old)
+                w["construction"] = w["construction"].replace("bhāvana +", "bhāvanā +")
+                for pi, p in enumerate(d["paras"]):
+                    if old in para_text(p):
+                        set_para(d, pi, para_text(p).replace(old, new))
     if i == "ws1-an6-10":
         edit_word(d, "viharati", ctx="dwells", note=None)
     if i == "ws1-kn5-16":
@@ -647,19 +654,6 @@ def ws(d):
     if i == "ws10-saccakiriya":
         C("jaya-maṅgalaṃ", "nominative or accusative singular",
           note="Object of jayassu; with bhavatu it is the subject. The form is the same.")
-    if i == "ws3-an8-6":
-        for pi, a, b in ((4, "so ca kho anicco dukkho vipariṇāma-dhammo", "so ca kho anicco, dukkho, vipariṇāma-dhammo"),
-                         (8, "tañ ca kho aniccaṃ dukkhaṃ vipariṇāma-dhamman", "tañ ca kho aniccaṃ, dukkhaṃ, vipariṇāma-dhamman")):
-            s = para_text(d["paras"][pi])
-            if a in s:
-                set_para(d, pi, s.replace(a, b))
-    if i == "ws2-mn95":
-        s = para_text(d["paras"][2])
-        if "tañ ca hoti bhūtaṃ tacchaṃ anaññathā" in s:
-            set_para(d, 2, s.replace("tañ ca hoti bhūtaṃ tacchaṃ anaññathā", "tañ ca hoti bhūtaṃ, tacchaṃ, anaññathā"))
-        s = para_text(d["paras"][6])
-        if "ettāvatā kho bhāradvāja sacc" in s:
-            set_para(d, 6, s.replace("ettāvatā kho bhāradvāja sacc", "ettāvatā kho, bhāradvāja, sacc"))
     if i == "ws3-mn19":
         for k in ("kāma-vitakkaṃ", "byāpāda-vitakkaṃ", "vihiṃsā-vitakkaṃ"):
             if k in d["words"]:
@@ -762,6 +756,43 @@ def everything(d):
         fix_sandhi_note(k, w)
 
 
+# proper names in the workshop texts get a capital, as in the NCRP readings (Mor, December 2026)
+NAMES = set("""aggivessana anuruddhaṃ anuruddhā anāthapiṇḍikassa assaji bhāradvāja bāhiya bāhiyassa bārāṇasiyaṃ
+chabyāputtaṃ chabyāputtehi ānanda ānando dārucīriyassa erāpathaṃ erāpathehi gayā gayāyaṃ giñjak gotama gotamaṃ
+gotami gotamo gotamī icchānaṅgala icchānaṅgale isipatane jambukhādako jeta kapilavatthusmiṃ kaṇhāgotamakaṃ
+kaṇhāgotamakehi kimbilo magadhesu mahākoṭṭhika mahānāma mahānāmo mahāpajāpatī māra mārassa māro nandiyo
+nerañjarāya nigrodh nālaka nātike sakkesu soṇa sāriputta sāriputtassa sāriputtaṃ sāriputtena sāriputto sāvatthi
+sāvatthiyaṃ uruvelāyaṃ vajiraṃ vajirā vajirāya vesāliyaṃ virūpakkhaṃ virūpakkhehi""".split())
+NAMES_IN = {"ws9-mn36": {"sakkassa"}, "ws1-sn55-37": {"sakko"}, "ws7-mn37": {"sakko"}}
+
+
+def capitalize_names(d):
+    names = NAMES | NAMES_IN.get(d["id"], set())
+    for p in d["paras"]:
+        for t in p["t"]:
+            if len(t) > 1:
+                segs = re.split(r"([-’])", t[0])
+                segs = [x[:1].upper() + x[1:] if x in names else x for x in segs]
+                t[0] = "".join(segs)
+
+
+def m_pi(d):
+    """…mpi -> …m’pi (Mor’s spelling, as in the workshop texts)."""
+    for k in [k for k in d["words"] if k.endswith("mpi") and d["words"][k].get("pos") == "sandhi"]:
+        nk = k[:-3] + "m’pi"
+        w = d["words"].pop(k)
+        w["form"] = nk
+        if w.get("q") == k:
+            w["q"] = nk
+        if (w.get("note") or "").startswith("The ṃ becomes m before pi"):
+            w["note"] = "The ṃ becomes m before pi (api), and an apostrophe joins the two words."
+        d["words"][nk] = w
+        for p in d["paras"]:
+            for t in p["t"]:
+                if len(t) > 1 and t[1] == k:
+                    t[0], t[1] = t[0][:-3] + "m’pi", nk
+
+
 def used(d):
     return {t[1] for p in d["paras"] for t in p["t"] if len(t) > 1}
 
@@ -770,8 +801,10 @@ def apply(d):
     before = used(d)
     if d["id"].startswith("ncrp-"):
         ncrp(d)
+        m_pi(d)
     elif d["id"].startswith("ws"):
         ws(d)
+        capitalize_names(d)
     everything(d)
     for k in before - used(d):          # words this run replaced (Xṃ -> Xñ and the like)
         d["words"].pop(k, None)
