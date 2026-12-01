@@ -776,6 +776,10 @@ def capitalize_names(d):
                 t[0] = "".join(segs)
 
 
+TITLES = {"mahānāma sutta": "Mahānāma sutta", "bāhiya sutta": "Bāhiya sutta",
+          "icchānaṅgala sutta": "Icchānaṅgala sutta", "jentātherīgāthā": "Jentātherīgāthā"}
+
+
 def m_pi(d):
     """…mpi -> …m’pi (Mor’s spelling, as in the workshop texts)."""
     for k in [k for k in d["words"] if k.endswith("mpi") and d["words"][k].get("pos") == "sandhi"]:
@@ -805,6 +809,7 @@ def apply(d):
     elif d["id"].startswith("ws"):
         ws(d)
         capitalize_names(d)
+        d["title"] = TITLES.get(d.get("title"), d.get("title"))
     everything(d)
     for k in before - used(d):          # words this run replaced (Xṃ -> Xñ and the like)
         d["words"].pop(k, None)
