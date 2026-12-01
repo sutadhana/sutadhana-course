@@ -607,6 +607,11 @@ def ws(d):
           note="Locative with sati (“when there is …”).")
         X("odahati", "lends (an ear)")
     if i == "ws9-an6-55":
+        if "adhiṭṭhahaṃ" in d["words"] and "adhiṭṭhaha" not in d["words"]:
+            add_word(d, "adhiṭṭhaha", "adhiṭṭhahaṃ")
+            for pi, p in enumerate(d["paras"]):
+                if "adhiṭṭhahaṃ" in para_text(p):
+                    set_para(d, pi, para_text(p).replace("adhiṭṭhahaṃ", "adhiṭṭhaha"))
         X("maññasi", "do you think")
         X("agāriya-bhūto", "as a householder")
         X("vīṇā", "lute")
