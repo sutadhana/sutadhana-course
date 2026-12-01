@@ -255,6 +255,13 @@ def ncrp(d):
 
 def ws(d):
     i = d["id"]
+    # evam evaṃ -> evamevaṃ, joined like evameva elsewhere in the booklet (Mahāsaṅgīti: evamevaṃ)
+    for pi, p in enumerate(d["paras"]):
+        if "evam evaṃ" in para_text(p):
+            d["words"].setdefault("evamevaṃ", {"form": "evamevaṃ", "lemma": "evamevaṃ", "label": "two words joined (sandhi)",
+                                              "ctx": "just so; in the same way", "q": "evamevaṃ",
+                                              "construction": "evaṃ + evaṃ", "parse": False, "pos": "sandhi"})
+            set_para(d, pi, para_text(p).replace("evam evaṃ", "evamevaṃ"))
     def C(k, part, **kw):
         if k in d["words"]:
             case(d, k, part)
