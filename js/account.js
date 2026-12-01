@@ -47,7 +47,7 @@ async function push() {
   if (!user || !Object.keys(dirty).length) return;
   const batch = dirty; dirty = {};
   try { await setDoc(doc(db, "users", user.uid), { data: batch, updated: Date.now() }, { merge: true }); }
-  catch (e) { Object.assign(dirty, batch, dirty); setStatus("Couldn't save to your account just now; it will try again."); }
+  catch (e) { Object.assign(dirty, batch, dirty); setStatus("Couldn’t save to your account just now; it will try again."); }
 }
 addEventListener("pagehide", push);
 addEventListener("online", push);
@@ -143,7 +143,7 @@ function openWin(mode) {
     $("#acOut").onclick = async () => { await push(); await signOut(auth); closeWin(); };
   } else {
     body.innerHTML = `<h2 id="acTitle">Save your progress</h2>
-      <p>Sign in to keep your review progress, your own translations and your settings in your account, and use them on any phone or computer. It's optional: without signing in, everything is kept on this device only.</p>
+      <p>Sign in to keep your review progress, your own translations and your settings in your account, and use them on any phone or computer. It’s optional: without signing in, everything is kept on this device only.</p>
       <button class="btn ac-google" id="acG" type="button">${G_ICON}<span>Continue with Google</span></button>
       <div class="ac-or"><span>or</span></div>
       <form class="ac-form" id="acMail"><label for="acEm">Email me a sign-in link (no password)</label>
@@ -192,10 +192,10 @@ async function finishEmail(email) {
 }
 function msgFor(e) {
   const c = (e && e.code) || "";
-  if (c.includes("invalid-email")) return "That email address doesn't look right.";
+  if (c.includes("invalid-email")) return "That email address doesn’t look right.";
   if (c.includes("expired") || c.includes("invalid-action-code")) return "This sign-in link has expired or was already used. Please ask for a new one.";
-  if (c.includes("network")) return "No connection. Please try again when you're online.";
-  if (c.includes("unauthorized-domain")) return "Sign-in isn't switched on for this address yet.";
+  if (c.includes("network")) return "No connection. Please try again when you’re online.";
+  if (c.includes("unauthorized-domain")) return "Sign-in isn’t switched on for this address yet.";
   return "Something went wrong. Please try again.";
 }
 
@@ -210,6 +210,6 @@ onAuthStateChanged(auth, async (u) => {
   user = u;
   document.documentElement.classList.toggle("signed-in", !!u);   // e.g. "progress is saved to your account"
   refreshButton();
-  if (u && u.uid !== was) { try { await sync(); } catch (e) { setStatus("Couldn't reach your account just now."); } }
+  if (u && u.uid !== was) { try { await sync(); } catch (e) { setStatus("Couldn’t reach your account just now."); } }
   if (win && !win.hidden) openWin();
 });

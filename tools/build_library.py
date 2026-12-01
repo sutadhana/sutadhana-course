@@ -9,6 +9,8 @@ import glob, importlib.util, json, os, pickle, re, sys, unicodedata
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 sys.path.insert(0, os.path.join(ROOT, "tools", "texts"))
+sys.path.insert(0, os.path.join(ROOT, "tools"))
+import corrections  # noqa: E402  (fixes from the December 2026 review, applied to every built text)
 OUT = os.path.join(ROOT, "data", "library")
 
 idx, info = pickle.load(open(sys.argv[1], "rb"))
@@ -229,7 +231,7 @@ def build_word(form, spec):
 
 
 # Mor's rule: Pāḷi is written in small letters everywhere, except proper names
-NAME_STARTS = ("Buddh", "Nāgasen", "Sāḷh", "Milind", "Ānand", "Sāriputt", "Moggallān",
+NAME_STARTS = ("Nāgasen", "Sāḷh", "Milind", "Ānand", "Sāriputt", "Moggallān",
                "Suppavās", "Vāseṭṭh", "Gotam", "Sīvak", "Maghav", "Vassakār",
                "Keṇiy", "Sela", "Selo", "Sele", "Sakya", "Māgadh", "Seniy", "Bimbisār", "Aṅguttarāp", "Āpaṇ", "Kālām", "Soṇa", "Suman")
 
@@ -355,12 +357,13 @@ def main():
         for data in getattr(m, "build_prebuilt", lambda api: [])(API):
             # texts that come with their own word analyses (e.g. from the workshop reader)
             add_audio(data)
+            corrections.apply(data)
             with open(os.path.join(OUT, data["id"] + ".json"), "w", encoding="utf-8") as fh:
                 json.dump(data, fh, ensure_ascii=False, separators=(",", ":"))
             catalogue.append({k: data[k] for k in ("id", "ref", "title", "titleEn", "source", "section", "collection", "group", "groupSub", "audio") if k in data})
             print("built", data["id"], len(data["words"]), "words (prebuilt)")
         for t in getattr(m, "TEXTS", []):
-            data = build_text(t)
+            data = corrections.apply(build_text(t))
             with open(os.path.join(OUT, t["id"] + ".json"), "w", encoding="utf-8") as fh:
                 json.dump(data, fh, ensure_ascii=False, separators=(",", ":"))
             catalogue.append({k: data[k] for k in ("id", "ref", "title", "titleEn", "source", "bookLesson", "section", "audio") if k in data})

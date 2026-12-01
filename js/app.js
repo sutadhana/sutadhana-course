@@ -126,7 +126,26 @@
   /* ---------------- review deck ---------------- */
   // sc: undefined = the main review of all lessons; a lesson number = that lesson's own review
   const scopeKey = (sc) => `sd:${state.gid}${sc ? ":L" + sc : ""}`;
-  const loadCards = (sc) => store.get(scopeKey(sc) + ":cards", {});
+  // grammar labels renamed in the December 2026 review: carry a student's progress on a parsing card
+  // over to the card's new name (the label is part of the card id)
+  const CARD_RENAMES = [[/potential participle/g, "future passive participle"], [/\|(numeral|number)(?= ·|$)/, "|cardinal number"],
+    [/\|(past|present) participle of [^ ·]+ ·/, "|$1 participle ·"],
+    [/^(p:(dve|dvinnaṃ|dvīhi|pañca|pañcahi|pañcannaṃ|pañcasu|cha|chahi|channaṃ|satta|sattannaṃ|aṭṭha|nava|dasa|ekādasa)\|cardinal number · )(masculine|feminine|neuter) /, "$1"]];
+  function renameCards(c) {
+    let moved = false;
+    for (const id of Object.keys(c)) {
+      if (!id.startsWith("p:")) continue;
+      let n = id;
+      for (const [re, to] of CARD_RENAMES) n = n.replace(re, to);
+      if (n !== id) { if (!c[n] || (c[id].last || 0) > (c[n].last || 0)) c[n] = c[id]; delete c[id]; moved = true; }
+    }
+    return moved;
+  }
+  const loadCards = (sc) => {
+    const c = store.get(scopeKey(sc) + ":cards", {});
+    if (renameCards(c)) store.set(scopeKey(sc) + ":cards", c);
+    return c;
+  };
   const saveCards = (c, sc) => store.set(scopeKey(sc) + ":cards", c);
 
   function sentenceOf(para, form) {
@@ -261,7 +280,7 @@
     try { const d = dueInfo(await getDeck()); header(active, d.total); } catch (e) { /* ignore */ }
   }
   function footer() {
-    $("#credit").innerHTML = `Word meanings from the <a href="https://www.dpdict.net" target="_blank" rel="noopener">Digital Pāḷi Dictionary</a> by Bodhirasa Bhikkhu, used under <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/" target="_blank" rel="noopener">CC BY-NC-SA 4.0</a>; grammar labels simplified and some meanings chosen to fit the passage. Translations are credited under each text. For participants of the course: please don't share this site outside the group.`;
+    $("#credit").innerHTML = `Word meanings from the <a href="https://www.dpdict.net" target="_blank" rel="noopener">Digital Pāḷi Dictionary</a> by Bodhirasa Bhikkhu, used under <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/" target="_blank" rel="noopener">CC BY-NC-SA 4.0</a>; grammar labels simplified and some meanings chosen to fit the passage. Translations are credited under each text. For participants of the course: please don’t share this site outside the group.`;
   }
   const fmtDate = (iso) => iso ? new Date(iso + "T12:00:00").toLocaleDateString("en-GB", { weekday: "short", day: "numeric", month: "long", year: "numeric" }) : "";
   const fmtShort = (iso) => iso ? new Date(iso + "T12:00:00").toLocaleDateString("en-GB", { weekday: "short", day: "numeric", month: "short" }) : "";
@@ -489,7 +508,7 @@
     const g = state.group;
     const l = g.lessons.find((x) => String(x.n) === String(n));
     await headerWithDue("lessons");
-    if (!l || (!l.published && !PREVIEW)) { $("#main").innerHTML = `<a class="back" href="#/${g.id}"><span aria-hidden="true" style="color:var(--accent)">←</span> All lessons</a><div class="notice">This lesson isn't available yet.</div>`; return; }
+    if (!l || (!l.published && !PREVIEW)) { $("#main").innerHTML = `<a class="back" href="#/${g.id}"><span aria-hidden="true" style="color:var(--accent)">←</span> All lessons</a><div class="notice">This lesson isn’t available yet.</div>`; return; }
     const lib = await load("library/index.json");
     const meta = (id) => lib.find((x) => x.id === id) || { id, titleEn: id };
     const items0 = itemRows(l.items, meta, (m) => `#/${g.id}/read/${m.id}?lesson=${l.n}`, "row lrow");
@@ -557,7 +576,7 @@
     const g = state.group;
     const l = g.lessons.find((x) => String(x.n) === String(n));
     await headerWithDue("lessons");
-    if (!l || (!l.published && !PREVIEW)) { $("#main").innerHTML = `<div class="notice">This lesson isn't available yet.</div>`; return; }
+    if (!l || (!l.published && !PREVIEW)) { $("#main").innerHTML = `<div class="notice">This lesson isn’t available yet.</div>`; return; }
     const sections = [];
     for (const it of l.items.filter((i) => i.text)) {
       const t = await load(`library/${it.text}.json`);
@@ -737,14 +756,14 @@
         const w = t.words[tok[1]];
         const cls = ["w", w.role || "", isNew(w) ? "new" : ""].join(" ").trim();
         const wn = notes.find((n) => n.p === pi && n.w && n.w.toLowerCase() === tok[1]);
-        return `<span class="${cls}" role="button" tabindex="0" data-k="${esc(tok[1])}" data-p="${pi}" data-t="${ti}" lang="pi">${esc(tok[0])}</span>${wn ? `<button class="nmark" data-note="${esc(wn.text)}" aria-label="Teacher's note">i</button>` : ""}`;
+        return `<span class="${cls}" role="button" tabindex="0" data-k="${esc(tok[1])}" data-p="${pi}" data-t="${ti}" lang="pi">${esc(tok[0])}</span>${wn ? `<button class="nmark" data-note="${esc(wn.text)}" aria-label="Teacher’s note">i</button>` : ""}`;
       }).join("");
       const out = item && !inRange(item, pi);
       const mark = item && item.to && pi === item.to ? `<div class="stopmark"><span>We stopped here in Lesson ${lesson.n}</span></div>`
         : item && item.from && pi === item.from - 1 ? `<div class="stopmark start" id="pickup"><span>${upcoming ? "We pick up here next lesson" : "Picking up here in Lesson " + lesson.n}</span></div>` : "";
       return `${mark}<section class="box${out ? " out" : ""}">
         ${out ? `<div class="out-tag">${item.to ? "Not yet read in class" : "Read in an earlier lesson"}</div>` : ""}
-        ${pnote ? `<button class="nmark box-note" data-note="${esc(pnote.text)}" aria-label="Teacher's note">i</button>` : ""}
+        ${pnote ? `<button class="nmark box-note" data-note="${esc(pnote.text)}" aria-label="Teacher’s note">i</button>` : ""}
         <div class="box-no">${t.paras.length > 1 ? (workshop ? "Box " : "Passage ") + (pi + 1) : "Text"}${p.ref ? " · " + esc(p.ref) : ""}</div>
         <div class="pali">${toks}</div>
         <div class="tgls">
@@ -789,7 +808,7 @@
         <h1 lang="pi">${esc(t.title)}</h1><p class="sub">${esc(t.titleEn || "")}</p></div>
       ${t.audio ? listenBar(t) : ""}
       <div class="toolbar">
-        ${showHints ? `<span class="muted">Colour hints:</span>
+        ${showHints ? `<span class="muted">Color hints:</span>
         <button class="chip subj" data-hint="subj" aria-pressed="${h.subj}">Subject</button>
         <button class="chip verb" data-hint="verb" aria-pressed="${h.verb}">Verbs</button>` : ""}
         <span class="sizer" role="group" aria-label="Text size"><span class="muted">Text size:</span>
@@ -1133,7 +1152,7 @@
         <span class="rc-t"><b>${title}</b><small>${sub}</small></span>
         <span class="rc-n${n ? "" : " zero"}">${n}<small>${n === 1 ? "card" : "cards"}</small></span></a>`;
     $("#main").innerHTML = `<div class="rv">
-      <div class="head"><h1>Review</h1><p class="sub">A few minutes a day. Choose what to practise.</p></div>
+      <div class="head"><h1>Review</h1><p class="sub">A few minutes a day. Choose what to practice.</p></div>
       <button class="rvvid" id="rvVidBtn" type="button"><span class="rvvid-ic" aria-hidden="true"><svg width="16" height="16" viewBox="0 0 24 24"><path d="M8 5v14l11-7z" fill="currentColor"/></svg></span><span><b>How the review works</b><small>A short video: why it works, and what the buttons do · 3 min</small></span></button>
       <div class="rchoices">
         ${last ? choice(`#/${g.id}/review?lesson=${last.n}`, "Last lesson", `Lesson ${last.n} · ${esc(last.title || "")}`, lastD.total) : ""}
@@ -1557,7 +1576,7 @@
       $("#main").focus({ preventScroll: true });
     } catch (e) {
       console.error(e);
-      $("#main").innerHTML = `<div class="notice">Something didn't load. Please check your connection and reload the page.</div>`;
+      $("#main").innerHTML = `<div class="notice">Something didn’t load. Please check your connection and reload the page.</div>`;
     }
   }
   document.addEventListener("keydown", (e) => {
