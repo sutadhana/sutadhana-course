@@ -1328,7 +1328,7 @@
   function openTour() {
     closeSheet(); stopAudio();
     $("#gmBody").innerHTML = `<div class="eyebrow">Take a tour</div><h2 id="gmTitle">How the course learning platform works</h2>
-      <video class="tourvid" controls autoplay playsinline preload="metadata" poster="assets/tour-poster.jpg?v=4" src="assets/tour.mp4?v=7"></video>
+      <video class="tourvid" controls autoplay playsinline preload="metadata" poster="assets/tour-poster.jpg?v=4" src="assets/tour.mp4?v=8"></video>
       <p class="gm-src">About 5 minutes.</p>`;
     const m = $("#gmodal");
     m.hidden = false; document.body.classList.add("modal-open");
@@ -1337,7 +1337,7 @@
   function openReviewVideo() {
     closeSheet(); stopAudio();
     $("#gmBody").innerHTML = `<div class="eyebrow">Review</div><h2 id="gmTitle">How the review works</h2>
-      <video class="tourvid" controls autoplay playsinline preload="metadata" poster="assets/review-poster.jpg?v=1" src="assets/review.mp4?v=2"></video>
+      <video class="tourvid" controls autoplay playsinline preload="metadata" poster="assets/review-poster.jpg?v=1" src="assets/review.mp4?v=3"></video>
       <p class="gm-src">About 3 minutes.</p>`;
     const m = $("#gmodal");
     m.hidden = false; document.body.classList.add("modal-open");
@@ -1369,7 +1369,7 @@
         <span class="rc-n${n ? "" : " zero"}">${n}<small>${n === 1 ? "card" : "cards"}</small></span></a>`;
     $("#main").innerHTML = `<div class="rv">
       <div class="head"><h1>Review</h1><p class="sub">A few minutes a day. Choose what to practice.</p></div>
-      <button class="rvvid" id="rvVidBtn" type="button"><span class="rvvid-ic" aria-hidden="true"><svg width="16" height="16" viewBox="0 0 24 24"><path d="M8 5v14l11-7z" fill="currentColor"/></svg></span><span><b>How the review works</b><small>A short video: why it works, and what the buttons do · 3 min</small></span></button>
+      <button class="rvvid" id="rvVidBtn" type="button"><span class="rvvid-ic" aria-hidden="true"><svg width="16" height="16" viewBox="0 0 24 24"><path d="M8 5v14l11-7z" fill="currentColor"/></svg></span><span><b>How the review works</b><small>A short video: why it works, and what the buttons do · 2 min</small></span></button>
       <div class="rchoices">
         ${last ? choice(`#/${g.id}/review?lesson=${last.n}`, "Last lesson", `Lesson ${last.n} · ${esc(last.title || "")}`, lastD.total) : ""}
         ${nx && withKey ? choice(`#/${g.id}/review?lesson=${nx.n}&key=1`, "Next lesson · key\u00a0words", `Lesson ${nx.n} · the ${KEY_WORDS} most useful new\u00a0words`, kD.total, "next") : ""}
