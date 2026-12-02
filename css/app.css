@@ -781,24 +781,13 @@ html.ptr-on, html.ptr-on body{overscroll-behavior-y:contain}
 .lhint-ic{display:inline-grid;place-items:center;width:20px;height:20px;border-radius:50%;background:var(--soft);color:var(--accent);vertical-align:-3px}
 .pali .rline{border-radius:6px;transition:background-color .25s ease;-webkit-box-decoration-break:clone;box-decoration-break:clone}
 .pali .rline.on{background:var(--mark);box-shadow:0 0 0 3px var(--mark)}
-.pali .seg0{white-space:nowrap}
 .box-top{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:2px}
 .box-top .box-no{margin-bottom:0}
 .boxplay{display:inline-flex;align-items:center;gap:6px;min-height:30px;padding:2px 12px 2px 9px;border:1px solid var(--line);border-radius:999px;background:var(--bg);color:var(--accent);cursor:pointer;font-size:.88rem;line-height:1}
 .boxplay:hover{border-color:var(--accent)}
 .boxplay.on{background:var(--accent);border-color:var(--accent);color:var(--accent-ink)}
 @media print{.boxplay{display:none}}
-.segplay{display:none}
-/* line by line: each line's play button hangs in the box's left margin, so the lines keep their width */
-.linemode .box{padding-left:34px}
-.linemode .segplay{display:grid;place-items:center;position:absolute;left:7px;width:21px;height:21px;margin-top:.42em;padding:0;border:1px solid var(--line);border-radius:50%;background:var(--bg);color:var(--accent);cursor:pointer;line-height:1}
-.linemode .segplay::after{content:"";position:absolute;inset:-9px}
-.linemode .segplay svg{width:10px;height:10px;margin-left:1px}
-.linemode .segplay:hover{border-color:var(--accent)}
-.linemode .segplay.on{background:var(--accent);border-color:var(--accent);color:var(--accent-ink)}
-.linemode .segplay.on svg{margin-left:0}
-@media (min-width:521px){.linemode .box{padding-left:40px}.linemode .segplay{left:9px;width:23px;height:23px}}
-@media print{.segplay{display:none!important}.pali .rline.on{background:none;box-shadow:none}}
+@media print{.pali .rline.on{background:none;box-shadow:none}}
 
 /* next lesson: the key words first, all the new words below */
 .rvmore{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:9px 14px;border-radius:12px;border:1px solid var(--line);background:var(--bg);color:var(--ink);text-decoration:none;font-size:.98rem}
@@ -829,3 +818,8 @@ html.ptr-on, html.ptr-on body{overscroll-behavior-y:contain}
 .home-open-row input{flex:1;min-width:0;min-height:44px;border:1px solid var(--line);border-radius:10px;background:var(--surface);padding:6px 12px;font-size:1rem}
 .home-open-err{margin:6px 0 0;color:var(--warn);font-size:.9rem}
 .home-open-err:empty{display:none}
+
+/* for Mor only: switch between the groups */
+.gswitch{width:100%;display:flex;align-items:center;gap:6px;font-size:.85rem;color:var(--muted)}
+.gswitch a{padding:2px 10px;border-radius:999px;border:1px solid var(--line);text-decoration:none;color:var(--accent)}
+.gswitch a[aria-current="page"]{background:var(--accent);border-color:var(--accent);color:var(--accent-ink)}

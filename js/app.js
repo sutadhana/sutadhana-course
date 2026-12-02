@@ -285,6 +285,20 @@
     });
   }
 
+  /* ---------------- for Mor only: switch between the groups (signed in with his account) ---------------- */
+  const MOR = "moris91@gmail.com";
+  async function paintSwitch() {
+    const u = window.sdAcct && window.sdAcct.user();
+    const old = $("#gswitch"); if (old) old.remove();
+    if (!u || u.email !== MOR || !state.group) return;
+    let idx; try { idx = await load("groups/index.json"); } catch (e) { return; }
+    const row = $("#top .top-in"); if (!row || $("#gswitch")) return;
+    const d = document.createElement("div"); d.id = "gswitch"; d.className = "gswitch";
+    d.innerHTML = `<span>For Mor:</span>${idx.groups.map((x) => `<a href="#/${esc(x.id)}"${x.id === state.gid ? ' aria-current="page"' : ""}>${esc(x.name)}</a>`).join("")}`;
+    row.appendChild(d);
+  }
+  addEventListener("sdauth", paintSwitch);
+
   /* ---------------- header & footer ---------------- */
   function header(active, dueCount) {
     const g = state.group;
@@ -298,6 +312,7 @@
         ${tab("grammar", "Grammar", `#/${g.id}/grammar`)}
         ${tab("library", "Library", `#/${g.id}/library`)}
       </nav></div>`;
+    paintSwitch();
   }
   async function headerWithDue(active) {
     header(active, 0);
@@ -694,7 +709,7 @@
   const SEG_PLAY = `<svg width="12" height="12" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><polygon points="7 4 20 12 7 20 7 4"/></svg>`;
   const SEG_PAUSE = `<svg width="12" height="12" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><rect x="6" y="4" width="4" height="16" rx="1"/><rect x="14" y="4" width="4" height="16" rx="1"/></svg>`;
   function listenBar(t, lines) {
-    const lm = lines && store.get("sd:linemode", false), lp = lines && store.get("sd:lineloop", false);
+    const lp = lines && store.get("sd:lineloop", false);
     return `<div class="listen${lines ? " has-lines" : ""}" id="listen">
       <div class="lrow">
       <button class="lplay" id="lplay" aria-label="Play Mor’s reading">${PLAY_SVG}</button>
@@ -704,9 +719,8 @@
       </div>
       <button class="chip lspeed" id="lspeed" aria-label="Playback speed">${getSpeed()}×</button>
       </div>
-      ${lines ? `<div class="lmodes"><button class="chip lchip" id="lineMode" type="button" aria-pressed="${lm}">Line by line</button>
-        <button class="chip lchip" id="lineLoop" type="button" aria-pressed="${lp}">Repeat</button>
-        <span class="lhint" id="lineHint"${lm ? "" : " hidden"}>Tap <span class="lhint-ic" aria-hidden="true">${SEG_PLAY}</span> before a line to hear it.</span></div>` : ""}
+      ${lines ? `<div class="lmodes"><button class="chip lchip" id="lineLoop" type="button" aria-pressed="${lp}">Repeat</button>
+        <span class="lhint">Each passage also has its own <b>Listen</b>\u00a0button.</span></div>` : ""}
     </div>`;
   }
   /* Mor's reading.  With read-along data (segs: [passage, first token, last token, start s, end s]
@@ -730,11 +744,6 @@
     const boxRange = (pi) => { const ks = segs.map((x, k) => (x[0] === pi ? k : -1)).filter((k) => k >= 0); return ks.length ? { a: ks[0], b: ks[ks.length - 1], box: pi } : null; };
     const paintSegBtns = () => {
       const playing = only && !a.paused;
-      document.querySelectorAll("#text .segplay").forEach((b) => {
-        const on = playing && only.box == null && only.a === +b.dataset.s;
-        b.innerHTML = on ? SEG_PAUSE : SEG_PLAY; b.classList.toggle("on", on);
-        b.setAttribute("aria-label", on ? "Pause" : "Play this line");
-      });
       document.querySelectorAll("#text .boxplay").forEach((b) => {
         const on = playing && only.box === +b.dataset.p;
         b.innerHTML = (on ? SEG_PAUSE : SEG_PLAY) + `<span>${on ? "Pause" : "Listen"}</span>`; b.classList.toggle("on", on);
@@ -817,21 +826,15 @@
     const text = $("#text");
     ["wheel", "touchmove", "keydown"].forEach((ev) => addEventListener(ev, () => { userScroll = Date.now(); }, { passive: true }));
     text.addEventListener("click", (e) => {
-      const b = e.target.closest(".segplay, .boxplay"); if (!b) return;
+      const b = e.target.closest(".boxplay"); if (!b) return;
       e.stopPropagation();
-      const r = b.classList.contains("boxplay") ? boxRange(+b.dataset.p) : { a: +b.dataset.s, b: +b.dataset.s };
+      const r = boxRange(+b.dataset.p);
       if (!r) return;
       // the same line or box again while it plays: pause
       if (only && !a.paused && only.a === r.a && only.b === r.b && only.box === r.box) { a.pause(); clearTimeout(waitT); return; }
       playRange(r);
     });
-    const lm = $("#lineMode"), lp = $("#lineLoop"), hint = $("#lineHint");
-    lm.onclick = () => {
-      const on = lm.getAttribute("aria-pressed") !== "true";
-      lm.setAttribute("aria-pressed", on); store.set("sd:linemode", on);
-      text.classList.toggle("linemode", on); hint.hidden = !on;
-      if (state.fitWords) state.fitWords();
-    };
+    const lp = $("#lineLoop");
     lp.onclick = () => {
       const on = lp.getAttribute("aria-pressed") !== "true";
       lp.setAttribute("aria-pressed", on); store.set("sd:lineloop", on);
@@ -924,7 +927,7 @@
         let html = `<span class="${cls}" role="button" tabindex="0" data-k="${esc(tok[1])}" data-p="${pi}" data-t="${ti}" lang="pi">${esc(tok[0])}</span>${wn ? `<button class="nmark" data-note="${esc(wn.text)}" aria-label="Teacher’s note">i</button>` : ""}`;
         // a line of the reading: its play button stays with its first word
         const sa = segStart[pi + ":" + ti], sb = segEnd[pi + ":" + ti];
-        if (sa != null) { html = `<span class="rline" data-s="${sa}"><span class="seg0"><button class="segplay" type="button" data-s="${sa}" aria-label="Play this line">${SEG_PLAY}</button>${lead ? `<span class="punct">${esc(lead)}</span>` : ""}${html}</span>`; lead = ""; }
+        if (sa != null) { html = `<span class="rline" data-s="${sa}">${lead ? `<span class="punct">${esc(lead)}</span>` : ""}${html}`; lead = ""; }
         if (sb != null) html += `</span>`;
         return html;
       }).join("");
@@ -987,7 +990,7 @@
         ${markNew ? `<span class="legend"><span class="nw">New words</span><span class="seen">Words we’ve met</span></span>` : ""}
       </div>
       ${t.intro ? `<p class="intro">${esc(t.intro)}</p>` : ""}
-      <div id="text" style="--ps:${textScale()}" class="boxes${markNew ? " marknew" : ""}${h.subj ? " hint-subj" : ""}${h.verb ? " hint-verb" : ""}${sync && store.get("sd:linemode", false) ? " linemode" : ""}">${boxes}</div>
+      <div id="text" style="--ps:${textScale()}" class="boxes${markNew ? " marknew" : ""}${h.subj ? " hint-subj" : ""}${h.verb ? " hint-verb" : ""}">${boxes}</div>
       <p class="muted" style="font-size:.9rem;margin:12px 0 0">Tap any word for its meaning and grammar.</p>
       ${prevNext}
       <p class="textcredit">${esc(t.credit || "").replace(/ (\S+)$/, "\u00a0$1")}</p>`;
