@@ -1705,6 +1705,10 @@
           <p>This is the learning platform of&nbsp;the&nbsp;Sutadhana online Pāḷi&nbsp;course.<br>
           We read Pāḷi texts together here: tap any word for its meaning and&nbsp;grammar, listen to the readings, and review the&nbsp;words a&nbsp;few&nbsp;minutes a&nbsp;day.</p>
           <p class="muted">Each course group has its own class&nbsp;page.<br>Its link is sent by email to the participants of&nbsp;the&nbsp;group.</p>
+          ${standalone && !known ? `<form class="home-open" id="homeOpen"><label for="homeLink">Open your class page: paste the link from your course\u00a0email</label>
+            <div class="home-open-row"><input id="homeLink" type="text" inputmode="url" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="https://learn.sutadhana.com/#/…"><button class="btn primary" type="submit">Open</button></div>
+            <p class="home-open-err" id="homeErr" role="status"></p>
+            <p class="muted" style="font-size:.88rem;margin:4px 0 0">If you signed in on another device, you can also sign in here (top of the page): your class page then opens by\u00a0itself.</p></form>` : ""}
           <div class="home-btns">
             ${known ? `<a class="btn primary" href="#/${esc(last)}">Go to your class page</a>` : ""}
             <button class="btn tour-open${known ? "" : " primary"}" type="button">Watch the tour</button>
@@ -1712,6 +1716,15 @@
           </div>
         </div>
       </div>`;
+    const ho = $("#homeOpen");
+    if (ho) ho.onsubmit = (e) => {
+      e.preventDefault();
+      const v = $("#homeLink").value.trim();
+      const m = v.match(/#\/?([a-z0-9-]+)/i) || v.match(/[?&]g=([a-z0-9-]+)/i);
+      const gid = m && m[1].toLowerCase();
+      if (gid && idx.groups.some((x) => x.id === gid)) location.hash = "#/" + gid;
+      else $("#homeErr").textContent = "That doesn’t look like a class page link. Please copy the whole link from the course email.";
+    };
     window.scrollTo(0, 0);
   }
 
@@ -1819,10 +1832,24 @@
   }
   addEventListener("sdauth", () => { if (/\/teacher(\?|$)/.test(location.hash)) viewTeacher(); });
 
+  /* Saving the app to the home screen: a class page links its group's own manifest, so the saved
+     app opens that class page (phones use the manifest's start address, not the page you're on). */
+  function setManifest(gid) {
+    const link = document.querySelector('link[rel="manifest"]');
+    const href = gid ? `manifest-${gid}.webmanifest` : "manifest.webmanifest";
+    if (link && link.getAttribute("href") !== href) link.setAttribute("href", href);
+  }
+
   /* ---------------- router ---------------- */
   async function route() {
     closeSheet(); hidePop(); closeGrammar(); stopAudio();
     document.body.classList.toggle("wide", /\/(book)?grammar(\/|$)/.test(location.hash));
+    // the saved app starts at "./?g=<group>" (see tools/build_manifests.py): open that group's page
+    const startGroup = new URLSearchParams(location.search).get("g");
+    if (startGroup && /^[a-z0-9-]+$/.test(startGroup)) {
+      const h = location.hash.replace(/^#\/?/, "");
+      history.replaceState(null, "", location.pathname + "#/" + (h || startGroup));
+    }
     const [path, query] = location.hash.replace(/^#\/?/, "").split("?");
     const parts = path.split("/").filter(Boolean);
     const q = new URLSearchParams(query || "");
@@ -1830,9 +1857,10 @@
       const idx = await load("groups/index.json");
       state.dataVersion = idx.version || "";
       if (!GRAMMAR_IDS) { try { const gs = (await load("grammar/index.json")).sections; GRAMMAR_IDS = new Set(gs.map((x) => x.id)); gs.forEach((x) => { GRAMMAR_TITLES[x.id] = x.title; }); } catch (e) { GRAMMAR_IDS = new Set(); } }
-      if (!parts.length) { viewHome(idx); footer(); return; }
+      if (!parts.length) { setManifest(null); viewHome(idx); footer(); return; }
       const gid = parts[0];
-      if (!idx.groups.some((x) => x.id === gid)) { viewHome(idx, true); footer(); return; }
+      if (!idx.groups.some((x) => x.id === gid)) { setManifest(null); viewHome(idx, true); footer(); return; }
+      setManifest(gid);
       await getGroup(gid);
       store.set("sd:lastGroup", gid);
       document.title = "Sutadhana · Pāḷi course";

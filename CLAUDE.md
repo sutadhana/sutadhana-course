@@ -18,7 +18,9 @@ and the `version` in `data/groups/index.json` when data changes.
   timings (`data/sync/<text>.json`); look at any lines it reports.
 - New texts in the library: `python3 tools/build_freq.py <dpd-db>/db/backup_tsv` (which words
   the review shows first, and the next lesson's key words).
-- New group: `python3 tools/build_review_cal.py` (calendar files for the daily review reminder).
+- New group: `python3 tools/build_review_cal.py` (calendar files for the daily review reminder)
+  and `python3 tools/build_manifests.py` (its own app manifest, so the app saved to a phone's
+  home screen from the class page opens that class page).
 
 ## Mor's page
 

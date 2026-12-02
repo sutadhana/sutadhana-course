@@ -821,3 +821,11 @@ html.ptr-on, html.ptr-on body{overscroll-behavior-y:contain}
 .hw:first-child{border-top:0}
 .hw-p{font-size:1.2rem}.hw-m{color:var(--ink)}.hw-n{color:var(--muted);font-size:.88rem;white-space:nowrap}
 @media (max-width:600px){.hw{grid-template-columns:1fr}.hw-n{white-space:normal}}
+
+/* the saved app, before it knows the student's class page */
+.home-open{margin:14px 0 6px;padding:14px 16px;border-radius:12px;background:var(--soft2);border:1px solid var(--line)}
+.home-open label{display:block;font-size:1rem;margin-bottom:8px}
+.home-open-row{display:flex;gap:8px}
+.home-open-row input{flex:1;min-width:0;min-height:44px;border:1px solid var(--line);border-radius:10px;background:var(--surface);padding:6px 12px;font-size:1rem}
+.home-open-err{margin:6px 0 0;color:var(--warn);font-size:.9rem}
+.home-open-err:empty{display:none}
