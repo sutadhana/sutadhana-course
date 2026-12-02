@@ -368,13 +368,15 @@ def ws(d):
         X("pabbatāni", "mountains")
         X("vanāni", "forests")
         X("dukkha-samuppādaṃ", "the arising of dukkha")
-        if "ariyaṃ" in d["words"]:
-            for pi, p in enumerate(d["paras"]):
-                if "ariyaṃ c’" in para_text(p):
-                    if "ariyañ" not in d["words"]:
-                        w = add_word(d, "ariyañ", "ariyaṃ")
-                        w["note"] = "ariyaṃ is written ariyañ before ca." + (" " + w["note"] if w.get("note") else "")
-                    set_para(d, pi, para_text(p).replace("ariyaṃ c’", "ariyañ c’"))
+        # Dhp 191 keeps ariyaṃ c’aṭṭh’aṅgikaṃ, as in the Pāḷi text (Mor, 2 Dec 2026)
+        for pi, p in enumerate(d["paras"]):
+            if "ariyañ c’" in para_text(p):
+                if "ariyaṃ" not in d["words"]:
+                    w = add_word(d, "ariyaṃ", "ariyañ")
+                    note = (w.get("note") or "").replace("ariyaṃ is written ariyañ before ca.", "").strip()
+                    w["note"] = note or None
+                    if not note: w.pop("note")
+                set_para(d, pi, para_text(p).replace("ariyañ c’", "ariyaṃ c’"))
     if i in ("ws4-sn56-29", "ws7-sn56-11", "ws8-sn56-11", "ws9-sn56-11"):
         for k, x in (("dukkha-samudayaṃ", "origin"), ("dukkha-nirodhaṃ", "cessation")):
             if k in d["words"]:
@@ -427,6 +429,23 @@ def ws(d):
         X("soṇḍi-pañcamānaṃ", "with the neck as the fifth (limb)")
     if i == "ws6-sn35-23":
         X("āpajjeyya", "would meet with")
+        # vācā + avatthukaṃ (baseless talk), as the Mahāsaṅgīti and DPD read it (Mor, 2 Dec 2026)
+        if "vācā’vatthurev’assa" in d["words"]:
+            old = d["words"]["vācā’vatthurev’assa"]
+            d["words"]["vācā’vatthukam"] = {
+                "form": "vācā’vatthukam", "lemma": "vācāvatthuka", "dpdId": "66708", "pos": "nt",
+                "label": "neuter noun · nominative singular", "ctx": "baseless talk",
+                "q": "vācāvatthuka", "dpd": "baseless words; unfounded speech; groundless statement",
+                "construction": "vācā + avatthuka",
+                "note": "vācā + avatthukaṃ (“without a basis”): the a of avatthuka drops after vācā (’), "
+                        "and -ṃ becomes -m before the vowel of ev’assa.",
+                "heads": [{"lemma": "vācāvatthuka", "meaning": "baseless words; unfounded speech; groundless statement"}],
+                "parse": False}
+            d["words"]["ev’assa"] = {
+                "form": "ev’assa", "lemma": "eva + assa", "label": "two words joined (sandhi)",
+                "ctx": "would (just) be", "q": "eva", "parts": [x for x in old.get("parts", [])[1:]],
+                "heads": [], "parse": False}
+            replace_text(d, "vācā’vatthurev’assa", "vācā’vatthukam ev’assa")
     if i == "ws6-kn3-10":
         for k in ("suta-mattaṃ", "muta-mattaṃ", "viññāta-mattaṃ"):
             C(k, "nominative singular")
