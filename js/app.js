@@ -41,7 +41,7 @@
   }
   const visibleLessons = (g) => g.lessons.filter((l) => l.published || PREVIEW).sort((a, b) => a.n - b.n);
   const publishedLessons = (g) => g.lessons.filter((l) => l.published).sort((a, b) => a.n - b.n);
-  const SAVED = `<span class="only-dev">Progress is saved on this device.</span><span class="only-acct">Progress is saved to your account.</span>`;
+  const SAVED = `<span class="only-dev">Progress is saved on this device.</span><span class="only-acct">Progress is saved to your account.</span>`;
   const lessonTexts = (l) => l.items.filter((i) => i.text).map((i) => i.text);
   /* Words the class has already met.  Nouns, adjectives, pronouns and indeclinables count
      as met in any form; a verb only in the same tense or mood (all present forms are one;
