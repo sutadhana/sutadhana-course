@@ -782,35 +782,28 @@ html.ptr-on, html.ptr-on body{overscroll-behavior-y:contain}
 .pali .rline{border-radius:6px;transition:background-color .25s ease;-webkit-box-decoration-break:clone;box-decoration-break:clone}
 .pali .rline.on{background:var(--mark);box-shadow:0 0 0 3px var(--mark)}
 .pali .seg0{white-space:nowrap}
+.box-top{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:2px}
+.box-top .box-no{margin-bottom:0}
+.boxplay{display:inline-flex;align-items:center;gap:6px;min-height:30px;padding:2px 12px 2px 9px;border:1px solid var(--line);border-radius:999px;background:var(--bg);color:var(--accent);cursor:pointer;font-size:.88rem;line-height:1}
+.boxplay:hover{border-color:var(--accent)}
+.boxplay.on{background:var(--accent);border-color:var(--accent);color:var(--accent-ink)}
+@media print{.boxplay{display:none}}
 .segplay{display:none}
-.linemode .segplay{display:inline-grid;place-items:center;width:26px;height:26px;margin:0 7px 0 0;padding:0;border:1px solid var(--line);border-radius:50%;background:var(--bg);color:var(--accent);cursor:pointer;vertical-align:.12em;line-height:1}
-.linemode .segplay svg{margin-left:1px}
+/* line by line: each line's play button hangs in the box's left margin, so the lines keep their width */
+.linemode .box{padding-left:34px}
+.linemode .segplay{display:grid;place-items:center;position:absolute;left:7px;width:21px;height:21px;margin-top:.42em;padding:0;border:1px solid var(--line);border-radius:50%;background:var(--bg);color:var(--accent);cursor:pointer;line-height:1}
+.linemode .segplay::after{content:"";position:absolute;inset:-9px}
+.linemode .segplay svg{width:10px;height:10px;margin-left:1px}
 .linemode .segplay:hover{border-color:var(--accent)}
 .linemode .segplay.on{background:var(--accent);border-color:var(--accent);color:var(--accent-ink)}
 .linemode .segplay.on svg{margin-left:0}
-@media (max-width:520px){.linemode .segplay{width:24px;height:24px;margin-right:6px}}
+@media (min-width:521px){.linemode .box{padding-left:40px}.linemode .segplay{left:9px;width:23px;height:23px}}
 @media print{.segplay{display:none!important}.pali .rline.on{background:none;box-shadow:none}}
 
 /* next lesson: the key words first, all the new words below */
 .rvmore{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:9px 14px;border-radius:12px;border:1px solid var(--line);background:var(--bg);color:var(--ink);text-decoration:none;font-size:.98rem}
 .rvmore:hover{border-color:var(--accent);color:var(--ink)}
 .rvmore-n{flex:none;color:var(--copper);font-weight:700;font-variant-numeric:tabular-nums}
-
-/* class notes */
-.notesbtn{flex:none;display:inline-flex;align-items:center;justify-content:center;gap:7px;margin:0 16px 0 -6px;padding:9px 14px;min-height:44px;border-radius:999px;border:1px solid var(--line);background:var(--bg);color:var(--accent);text-decoration:none;font-size:1rem}
-.notesbtn:hover{border-color:var(--accent);color:var(--accent)}
-@media (max-width:600px){.lcard:has(.notesbtn) .recbtn{width:auto;flex:1;margin:0 0 14px 14px}.notesbtn{flex:1;margin:0 14px 14px 10px}}
-.recap{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:16px 20px 14px;box-shadow:var(--card-shadow);scroll-margin-top:16px}
-.recap-h{display:flex;align-items:center;gap:8px;font-weight:400;font-size:1.35rem;margin:0 0 10px}
-.recap-h svg{color:var(--copper)}
-.recap-pts{margin:6px 0 14px;padding-left:1.2em}
-.recap-pts li{margin:0 0 6px}
-.recap-qs{display:flex;flex-direction:column;gap:10px;margin:8px 0 12px}
-.rq{background:var(--bg);border-radius:10px;padding:10px 14px}
-.rq p{margin:0}.rq-q{font-weight:700}.rq-a{margin-top:4px!important}
-.recap b[lang="pi"]{font-weight:400;color:var(--accent)}
-.recap .rq-q b[lang="pi"]{font-weight:700}
-.recap-src{font-size:.85rem;margin:0}
 
 /* daily review reminder */
 .remind-open{display:inline-flex;align-items:center;gap:7px;margin:12px 0 0;padding:6px 0;background:none;border:0;color:var(--accent);cursor:pointer;font-size:.95rem;text-align:left}

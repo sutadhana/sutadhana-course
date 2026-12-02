@@ -383,18 +383,6 @@
   }
 
   const DEMO_REC = "The recording of this lesson will be linked here after class.";
-  const NOTES_SVG = `<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 3h9l4 4v14H6z"/><path d="M9 11h7M9 15h7M9 7h3"/></svg>`;
-
-  /* ---- class notes: a short recap of each class, written from the Zoom transcript ----
-     lesson.recap = { points: ["…"], questions: [["question", "answer"], …] }; {word} marks Pāḷi */
-  const recapText = (s) => esc(s).replace(/\{([^{}]+)\}/g, '<b lang="pi">$1</b>');
-  function recapHtml(l) {
-    const r = l.recap; if (!r) return "";
-    return `<section class="recap" id="notes" aria-labelledby="notesH"><h2 id="notesH" class="recap-h">${NOTES_SVG}Class notes</h2>
-      ${(r.points || []).length ? `<div class="eyebrow">What we covered</div><ul class="recap-pts">${r.points.map((p) => `<li>${recapText(p)}</li>`).join("")}</ul>` : ""}
-      ${(r.questions || []).length ? `<div class="eyebrow">Questions from class</div><div class="recap-qs">${r.questions.map(([q, a]) => `<div class="rq"><p class="rq-q">${recapText(q)}</p><p class="rq-a">${recapText(a)}</p></div>`).join("")}</div>` : ""}
-      <p class="muted recap-src">Written from the class recording. The recording has the full explanations.</p></section>`;
-  }
 
   /* ---- daily review reminder: a five-minute event every day in the student's own calendar ----
      Google Calendar gets a link; other calendars a ready-made .ics file (cal/review/, one per
@@ -526,7 +514,6 @@
           <div class="arr" aria-hidden="true">›</div></a>
         ${l.recording === "demo" ? `<button class="recbtn demo" data-note="${DEMO_REC}" data-label="Recording" aria-label="Recording of lesson ${l.n} (example)">${play}<span>Recording</span></button>`
           : l.recording ? `<a class="recbtn" href="${esc(l.recording)}" target="_blank" rel="noopener" aria-label="Recording of lesson ${l.n}">${play}<span>Recording</span></a>` : ""}
-        ${l.recap ? `<a class="notesbtn" href="#/${g.id}/lesson/${l.n}#notes" aria-label="Class notes of lesson ${l.n}">${NOTES_SVG}<span>Class notes</span></a>` : ""}
       </div>`;
     // prepare for the next lesson
     const nx = await nextLesson(g);
@@ -625,7 +612,6 @@
         <div class="main">
           ${l.recording === "demo" ? `<button class="btn recbtn-l demo" data-note="${DEMO_REC}" data-label="Recording" style="align-self:flex-start"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><polygon points="6 4 20 12 6 20 6 4"/></svg>Watch the recording</button>` : ""}
           ${l.recording && l.recording !== "demo" ? `<a class="btn" href="${esc(l.recording)}" target="_blank" rel="noopener" style="align-self:flex-start"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><polygon points="6 4 20 12 6 20 6 4"/></svg>Watch the recording</a>` : ""}
-          ${recapHtml(l)}
           <div class="eyebrow" style="margin-top:4px">What we read, in order</div>
           ${items0}
           ${l.next ? `<div class="notice"><b style="font-weight:700">For next time:</b> ${esc(l.next)}</div>` : ""}
@@ -719,7 +705,7 @@
       <button class="chip lspeed" id="lspeed" aria-label="Playback speed">${getSpeed()}×</button>
       </div>
       ${lines ? `<div class="lmodes"><button class="chip lchip" id="lineMode" type="button" aria-pressed="${lm}">Line by line</button>
-        <button class="chip lchip" id="lineLoop" type="button" aria-pressed="${lp}"${lm ? "" : " hidden"}>Repeat the line</button>
+        <button class="chip lchip" id="lineLoop" type="button" aria-pressed="${lp}">Repeat</button>
         <span class="lhint" id="lineHint"${lm ? "" : " hidden"}>Tap <span class="lhint-ic" aria-hidden="true">${SEG_PLAY}</span> before a line to hear it.</span></div>` : ""}
     </div>`;
   }
@@ -737,15 +723,23 @@
       bar.style.setProperty("--fill", (total() ? a.currentTime / total() * 100 : 0) + "%");
       time.textContent = mmss(a.currentTime) + " / " + mmss(total());
     };
-    // one line playing on its own (line by line): where it stops, and which line it is
-    let only = -1, stopAt = null, waitT = 0, raf = 0, cur = -1, userScroll = 0;
+    // a line or a whole box playing on its own: which one (only = {a, b, box}), and where it stops
+    let only = null, stopAt = null, waitT = 0, raf = 0, cur = -1, userScroll = 0;
     const segEls = segs ? [...document.querySelectorAll("#text .rline")] : [];
     const segEl = (k) => segEls.find((el) => +el.dataset.s === k);
-    const paintSegBtns = () => document.querySelectorAll("#text .segplay").forEach((b) => {
-      const on = +b.dataset.s === only && !a.paused;
-      b.innerHTML = on ? SEG_PAUSE : SEG_PLAY; b.classList.toggle("on", on);
-      b.setAttribute("aria-label", on ? "Pause" : "Play this line");
-    });
+    const boxRange = (pi) => { const ks = segs.map((x, k) => (x[0] === pi ? k : -1)).filter((k) => k >= 0); return ks.length ? { a: ks[0], b: ks[ks.length - 1], box: pi } : null; };
+    const paintSegBtns = () => {
+      const playing = only && !a.paused;
+      document.querySelectorAll("#text .segplay").forEach((b) => {
+        const on = playing && only.box == null && only.a === +b.dataset.s;
+        b.innerHTML = on ? SEG_PAUSE : SEG_PLAY; b.classList.toggle("on", on);
+        b.setAttribute("aria-label", on ? "Pause" : "Play this line");
+      });
+      document.querySelectorAll("#text .boxplay").forEach((b) => {
+        const on = playing && only.box === +b.dataset.p;
+        b.innerHTML = (on ? SEG_PAUSE : SEG_PLAY) + `<span>${on ? "Pause" : "Listen"}</span>`; b.classList.toggle("on", on);
+      });
+    };
     const setBtn = () => { const on = !a.paused; btn.innerHTML = on ? PAUSE_SVG : PLAY_SVG;
       btn.setAttribute("aria-label", on ? "Pause" : "Play Mor’s reading"); $("#listen").classList.toggle("on", on); paintSegBtns(); };
     // the whole file is fetched once (so it also works offline afterwards)
@@ -781,38 +775,38 @@
     function tick() {
       if (state.audio !== a) return;
       if (stopAt != null && a.currentTime >= stopAt) {
-        const k = only; stopAt = null; a.pause();
-        if (store.get("sd:lineloop", false) && k >= 0) {   // repeat the line after a short breath
+        const r = only; stopAt = null; a.pause();
+        if (store.get("sd:lineloop", false) && r) {   // "Repeat": the same line or box again, after a short breath
           clearTimeout(waitT);
-          waitT = setTimeout(() => { if (state.audio === a && only === k && a.paused) playSeg(k); }, 900);
+          waitT = setTimeout(() => { if (state.audio === a && only === r && a.paused) playRange(r); }, 900);
         }
       }
       paint(); light(segAt(a.currentTime));
       if (!a.paused) raf = requestAnimationFrame(tick);
     }
-    async function playSeg(k) {
+    async function playRange(r) {   // r = {a: first line, b: last line, box: passage or undefined}
       if (!(await ensure()) || state.audio !== a) return;
       clearTimeout(waitT);
-      only = k; stopAt = segs[k][4] + 0.12;
-      a.currentTime = Math.max(0, segs[k][3] - 0.08);
+      only = r; stopAt = segs[r.b][4] + 0.12;
+      a.currentTime = Math.max(0, segs[r.a][3] - 0.08);
       a.playbackRate = getSpeed(); a.play().catch(() => {});
     }
     a.playbackRate = getSpeed();
     btn.onclick = async () => {
       if (!a.paused) { a.pause(); return; }
       if (!(await ensure()) || state.audio !== a) return;
-      clearTimeout(waitT); only = -1; stopAt = null;   // the big button always plays on from here
+      clearTimeout(waitT); only = null; stopAt = null;   // the big button always plays on from here
       a.playbackRate = getSpeed(); a.play().catch(() => {});
     };
     a.addEventListener("play", () => { setBtn(); cancelAnimationFrame(raf); raf = requestAnimationFrame(tick); });
     a.addEventListener("pause", setBtn);
-    a.addEventListener("ended", () => { a.currentTime = 0; only = -1; stopAt = null; setBtn(); paint(); light(-1); });
+    a.addEventListener("ended", () => { a.currentTime = 0; only = null; stopAt = null; setBtn(); paint(); light(-1); });
     a.addEventListener("timeupdate", () => { if (a.paused) paint(); });
     a.addEventListener("loadedmetadata", paint);
     bar.oninput = async () => {
       const v = parseFloat(bar.value);
       bar.style.setProperty("--fill", (total() ? v / total() * 100 : 0) + "%");
-      if (await ensure()) { only = -1; stopAt = null; a.currentTime = v; paint(); light(segAt(v)); }
+      if (await ensure()) { only = null; stopAt = null; a.currentTime = v; paint(); light(segAt(v)); }
     };
     sp.onclick = () => {
       const next = SPEEDS[(SPEEDS.indexOf(getSpeed()) + 1) % SPEEDS.length];
@@ -823,17 +817,19 @@
     const text = $("#text");
     ["wheel", "touchmove", "keydown"].forEach((ev) => addEventListener(ev, () => { userScroll = Date.now(); }, { passive: true }));
     text.addEventListener("click", (e) => {
-      const b = e.target.closest(".segplay"); if (!b) return;
+      const b = e.target.closest(".segplay, .boxplay"); if (!b) return;
       e.stopPropagation();
-      const k = +b.dataset.s;
-      if (only === k && !a.paused) { a.pause(); clearTimeout(waitT); return; }
-      playSeg(k);
+      const r = b.classList.contains("boxplay") ? boxRange(+b.dataset.p) : { a: +b.dataset.s, b: +b.dataset.s };
+      if (!r) return;
+      // the same line or box again while it plays: pause
+      if (only && !a.paused && only.a === r.a && only.b === r.b && only.box === r.box) { a.pause(); clearTimeout(waitT); return; }
+      playRange(r);
     });
     const lm = $("#lineMode"), lp = $("#lineLoop"), hint = $("#lineHint");
     lm.onclick = () => {
       const on = lm.getAttribute("aria-pressed") !== "true";
       lm.setAttribute("aria-pressed", on); store.set("sd:linemode", on);
-      text.classList.toggle("linemode", on); lp.hidden = !on; hint.hidden = !on;
+      text.classList.toggle("linemode", on); hint.hidden = !on;
       if (state.fitWords) state.fitWords();
     };
     lp.onclick = () => {
@@ -938,7 +934,7 @@
       return `${mark}<section class="box${out ? " out" : ""}">
         ${out ? `<div class="out-tag">${item.to ? "Not yet read in class" : "Read in an earlier lesson"}</div>` : ""}
         ${pnote ? `<button class="nmark box-note" data-note="${esc(pnote.text)}" aria-label="Teacher’s note">i</button>` : ""}
-        <div class="box-no">${t.paras.length > 1 ? (workshop ? "Box " : "Passage ") + (pi + 1) : "Text"}${p.ref ? " · " + esc(p.ref) : ""}</div>
+        <div class="box-top"><div class="box-no">${t.paras.length > 1 ? (workshop ? "Box " : "Passage ") + (pi + 1) : "Text"}${p.ref ? " · " + esc(p.ref) : ""}</div>${sync && sync.some((x) => x[0] === pi) ? `<button class="boxplay" type="button" data-p="${pi}" aria-label="Listen to ${t.paras.length > 1 ? (workshop ? "box " : "passage ") + (pi + 1) : "the text"}">${SEG_PLAY}<span>Listen</span></button>` : ""}</div>
         <div class="pali">${toks}</div>
         <div class="tgls">
           <button class="tgl" data-tr="${pi}" aria-expanded="false">Show translation</button>
@@ -1827,8 +1823,7 @@
   async function route() {
     closeSheet(); hidePop(); closeGrammar(); stopAudio();
     document.body.classList.toggle("wide", /\/(book)?grammar(\/|$)/.test(location.hash));
-    const [hpath, anchor] = location.hash.replace(/^#\/?/, "").split("#");   // "#/oc3/lesson/17#notes": a place inside the page
-    const [path, query] = hpath.split("?");
+    const [path, query] = location.hash.replace(/^#\/?/, "").split("?");
     const parts = path.split("/").filter(Boolean);
     const q = new URLSearchParams(query || "");
     try {
@@ -1861,7 +1856,6 @@
       }
       else if (v === "read") window.scrollTo(0, 0);
       $("#main").focus({ preventScroll: true });
-      if (anchor) { const el = document.getElementById(anchor); if (el) setTimeout(() => el.scrollIntoView({ block: "start", behavior: "smooth" }), 60); }
     } catch (e) {
       console.error(e);
       $("#main").innerHTML = `<div class="notice">Something didn’t load. Please check your connection and reload the page.</div>`;
