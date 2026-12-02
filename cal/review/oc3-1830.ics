@@ -1,0 +1,23 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Sutadhana//Pali course//EN
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+BEGIN:VEVENT
+UID:oc3-review-1830@learn.sutadhana.com
+DTSTAMP:20261202T000000Z
+DTSTART:20261202T183000
+DTEND:20261202T183500
+RRULE:FREQ=DAILY
+SUMMARY:Pāḷi word review (5 minutes)
+DESCRIPTION:A few minutes of word review keeps the new words fresh: https:/
+ /learn.sutadhana.com/#/oc3/review
+URL:https://learn.sutadhana.com/#/oc3/review
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Pāḷi word review
+TRIGGER:PT0M
+END:VALARM
+END:VEVENT
+END:VCALENDAR

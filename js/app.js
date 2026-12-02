@@ -201,9 +201,33 @@
     return [...cards.values()];
   }
   async function getDeck() {
-    if (!state.deck) state.deck = await buildDeck(PREVIEW ? visibleLessons(state.group) : publishedLessons(state.group));
+    if (!state.deck) state.deck = await orderDeck(await buildDeck(PREVIEW ? visibleLessons(state.group) : publishedLessons(state.group)), true);
     return state.deck;
   }
+  /* Most useful words first.  data/library/freq.json scores each headword by how common it is
+     in the Pāḷi texts and in the course's own texts (tools/build_freq.py).  A word's meaning
+     comes before its grammatical forms; the main review keeps the lessons in order. */
+  async function orderDeck(deck, byLesson) {
+    let fr = {};
+    try { fr = await load("library/freq.json"); } catch (e) { /* no scores: keep text order */ }
+    const sc = (k) => fr[k.lemma] || 0;
+    return deck.map((k, i) => [k, i]).sort(([a, i], [b, j]) => (byLesson ? a.lesson - b.lesson : 0)
+      || (a.kind === b.kind ? 0 : a.kind === "meaning" ? -1 : 1) || sc(b) - sc(a) || i - j).map(([k]) => k);
+  }
+  /* The next lesson's review: only the words the class hasn't met yet, most useful first.
+     Its first KEY_WORDS meanings are the "key words" to learn before class. */
+  const KEY_WORDS = 20;
+  const nextDeckCache = {};
+  async function nextDeck(g, nx) {
+    const key = [g.id, nx.n, JSON.stringify(nx.items), state.dataVersion, PREVIEW].join("|");
+    if (nextDeckCache[key]) return nextDeckCache[key];
+    const before = new Set((await buildDeck(visibleLessons(g).filter((l) => l.n < nx.n))).map((c) => c.id));
+    const deck = (await buildDeck([{ n: nx.n, items: nx.items }])).filter((c) => !before.has(c.id));
+    return (nextDeckCache[key] = await orderDeck(deck, false));
+  }
+  const keyDeck = (deck) => deck.filter((k) => k.kind === "meaning").slice(0, KEY_WORDS);
+  // a key-words deck is worth offering only when the lesson has clearly more new words than that
+  const hasKeyDeck = (deck) => deck.length > KEY_WORDS + 10;
   function learnedSet() {
     const c = loadCards(), out = new Set();
     for (const id in c) if (id.startsWith("m:") && isLearned(c[id])) out.add(id.slice(2));
@@ -359,6 +383,59 @@
   }
 
   const DEMO_REC = "The recording of this lesson will be linked here after class.";
+  const NOTES_SVG = `<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 3h9l4 4v14H6z"/><path d="M9 11h7M9 15h7M9 7h3"/></svg>`;
+
+  /* ---- class notes: a short recap of each class, written from the Zoom transcript ----
+     lesson.recap = { points: ["…"], questions: [["question", "answer"], …] }; {word} marks Pāḷi */
+  const recapText = (s) => esc(s).replace(/\{([^{}]+)\}/g, '<b lang="pi">$1</b>');
+  function recapHtml(l) {
+    const r = l.recap; if (!r) return "";
+    return `<section class="recap" id="notes" aria-labelledby="notesH"><h2 id="notesH" class="recap-h">${NOTES_SVG}Class notes</h2>
+      ${(r.points || []).length ? `<div class="eyebrow">What we covered</div><ul class="recap-pts">${r.points.map((p) => `<li>${recapText(p)}</li>`).join("")}</ul>` : ""}
+      ${(r.questions || []).length ? `<div class="eyebrow">Questions from class</div><div class="recap-qs">${r.questions.map(([q, a]) => `<div class="rq"><p class="rq-q">${recapText(q)}</p><p class="rq-a">${recapText(a)}</p></div>`).join("")}</div>` : ""}
+      <p class="muted recap-src">Written from the class recording. The recording has the full explanations.</p></section>`;
+  }
+
+  /* ---- daily review reminder: a five-minute event every day in the student's own calendar ----
+     Google Calendar gets a link; other calendars a ready-made .ics file (cal/review/, one per
+     group and half hour, built by tools/build_review_cal.py) in floating time, so it stays at
+     the chosen clock time wherever the student is. */
+  const REMIND_BTN = `<button class="remind-open" type="button"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 8a6 6 0 0 0-12 0c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.7 21a2 2 0 0 1-3.4 0"/></svg><span>Remind me to review every day</span></button>`;
+  function remindLinks(hm) {
+    const g = state.group;
+    const [h, m] = hm.split(":").map(Number);
+    const d = new Date(), ymd = `${d.getFullYear()}${String(d.getMonth() + 1).padStart(2, "0")}${String(d.getDate()).padStart(2, "0")}`;
+    const t = (mm) => `${String(h).padStart(2, "0")}${String(mm).padStart(2, "0")}00`;
+    const tz = Intl.DateTimeFormat().resolvedOptions().timeZone || "";
+    const page = `https://learn.sutadhana.com/#/${g.id}/review`;
+    const google = "https://calendar.google.com/calendar/render?action=TEMPLATE" +
+      "&text=" + encodeURIComponent("Pāḷi word review (5 minutes)") +
+      "&dates=" + ymd + "T" + t(m) + "/" + ymd + "T" + t(m + 5) + (tz ? "&ctz=" + encodeURIComponent(tz) : "") +
+      "&details=" + encodeURIComponent("A few minutes of word review keeps the new words fresh: " + page) +
+      "&recur=" + encodeURIComponent("RRULE:FREQ=DAILY");
+    return { google, ics: `cal/review/${g.id}-${String(h).padStart(2, "0")}${String(m).padStart(2, "0")}.ics` };
+  }
+  function openReminder() {
+    const saved = store.get("sd:remtime", "08:00");
+    const opts = [];
+    for (let h = 5; h < 24; h++) for (const m of [0, 30]) {
+      const v = `${String(h).padStart(2, "0")}:${String(m).padStart(2, "0")}`;
+      const label = new Date(2026, 0, 1, h, m).toLocaleTimeString([], { hour: "numeric", minute: "2-digit" });
+      opts.push(`<option value="${v}"${v === saved ? " selected" : ""}>${esc(label)}</option>`);
+    }
+    $("#gmBody").innerHTML = `<div class="eyebrow">Review</div><h2 id="gmTitle">A daily reminder</h2>
+      <p style="margin:0 0 14px">A few minutes every day is what makes the words stay. Choose a time, and your calendar will remind you each day.</p>
+      <label class="rem-time"><span>Remind me at</span><select id="remTime">${opts.join("")}</select></label>
+      <div class="rem-btns"><a class="btn primary block" id="remG" target="_blank" rel="noopener">Google Calendar</a>
+        <a class="btn block" id="remI" download="Pali review reminder.ics">Apple, Outlook and other calendars</a></div>
+      <p class="muted" style="font-size:.88rem;margin:12px 0 0">It’s a five-minute event at the same time every day. You can change it or delete it in your calendar whenever you like.</p>`;
+    const sel = $("#remTime");
+    const set = () => { const l = remindLinks(sel.value); $("#remG").href = l.google; $("#remI").href = l.ics; store.set("sd:remtime", sel.value); };
+    sel.onchange = set; set();
+    const md = $("#gmodal");
+    md.hidden = false; document.body.classList.add("modal-open");
+    requestAnimationFrame(() => md.classList.add("show"));
+  }
 
   /* ---------------- views ---------------- */
   // the next class day after a given day (from the Saturday / Tuesday schedule)
@@ -449,22 +526,25 @@
           <div class="arr" aria-hidden="true">›</div></a>
         ${l.recording === "demo" ? `<button class="recbtn demo" data-note="${DEMO_REC}" data-label="Recording" aria-label="Recording of lesson ${l.n} (example)">${play}<span>Recording</span></button>`
           : l.recording ? `<a class="recbtn" href="${esc(l.recording)}" target="_blank" rel="noopener" aria-label="Recording of lesson ${l.n}">${play}<span>Recording</span></a>` : ""}
+        ${l.recap ? `<a class="notesbtn" href="#/${g.id}/lesson/${l.n}#notes" aria-label="Class notes of lesson ${l.n}">${NOTES_SVG}<span>Class notes</span></a>` : ""}
       </div>`;
     // prepare for the next lesson
     const nx = await nextLesson(g);
     let prep = "";
     if (nx) {
-      const nDeck = await buildDeck([{ n: nx.n, items: nx.items }]);
+      const nDeck = await nextDeck(g, nx);
       const nDue = dueInfo(nDeck, String(nx.n)).total;
+      const withKey = hasKeyDeck(nDeck), kDue = withKey ? dueInfo(keyDeck(nDeck), String(nx.n)).total : 0;
       const when = nx.date ? new Date(nx.date + "T12:00:00").toLocaleDateString("en-GB", { weekday: "long", day: "numeric", month: "long" }) : "";
       prep = `<section class="prep" aria-labelledby="prepH">
         <div class="prep-h"><div><h2 id="prepH" class="prep-title">Prepare for next\u00a0lesson</h2>
           <div class="prep-sub">Lesson\u00a0${nx.n}${when ? " · " + esc(when).replace(/ (\d+) (\S+)$/, " $1\u00a0$2") : ""}</div></div>
           <span class="prep-tag">Coming up</span></div>
         <div class="prep-list">${itemRows(nx.items, meta, (m) => `#/${g.id}/read/${m.id}?lesson=${nx.n}`, "prep-row")}</div>
-        ${nDeck.length ? `<a class="rvbtn" href="#/${g.id}/review?lesson=${nx.n}"><span class="rv-ic" aria-hidden="true"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><rect x="3" y="6" width="13" height="15" rx="2"/><path d="M8 3h11a2 2 0 0 1 2 2v12"/></svg></span>
-          <span class="rv-t"><b>Learn the new words</b><small>before the class</small></span>${nDue ? `<span class="rv-n" title="${nDue} cards ready">${nDue}</span>` : ""}
+        ${nDeck.length ? `<a class="rvbtn" href="#/${g.id}/review?lesson=${nx.n}${withKey ? "&key=1" : ""}"><span class="rv-ic" aria-hidden="true"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><rect x="3" y="6" width="13" height="15" rx="2"/><path d="M8 3h11a2 2 0 0 1 2 2v12"/></svg></span>
+          <span class="rv-t"><b>${withKey ? "Learn the key words" : "Learn the new words"}</b><small>${withKey ? `the ${KEY_WORDS} most useful, before class` : "before the class"}</small></span>${(withKey ? kDue : nDue) ? `<span class="rv-n" title="${withKey ? kDue : nDue} cards ready">${withKey ? kDue : nDue}</span>` : ""}
           <span class="rv-go" aria-hidden="true"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M9 5l7 7-7 7"/></svg></span></a>
+        ${withKey ? `<a class="rvmore" href="#/${g.id}/review?lesson=${nx.n}"><span>All the new words of this lesson</span><span class="rvmore-n">${nDue}<span aria-hidden="true"> ›</span></span></a>` : ""}
         <p class="muted" style="font-size:.88rem;margin:2px 0 0">Read the texts, listen to them and try your own translation before class.</p>` : ""}
       </section>`;
     }
@@ -488,7 +568,8 @@
           <div class="card"><div class="eyebrow">Word review</div>
             <div class="big">${d.total}</div><div class="muted">${d.total === 1 ? "card" : "cards"} to review today</div>
             <a class="btn primary block" style="margin-top:14px" href="#/${g.id}/review?all=1">${d.total ? "Start review" : "Open review"}</a>
-            <p class="muted" style="font-size:.85rem;margin:10px 0 0">Words from all the lessons we’ve covered so far. ${SAVED}</p></div>
+            <p class="muted" style="font-size:.85rem;margin:10px 0 0">Words from all the lessons we’ve covered so far. ${SAVED}</p>
+            ${REMIND_BTN}</div>
           ${danaCard(g, g.settings?.danaStyle || "d")}
           <div class="card"><div class="eyebrow">Classes</div>
             <p style="margin:6px 0 0">${esc(g.schedule.days)}, <button class="timebtn" id="lessonTime" aria-describedby="pop">${esc(utcLabel(g.schedule.utc))}</button></p>
@@ -544,6 +625,7 @@
         <div class="main">
           ${l.recording === "demo" ? `<button class="btn recbtn-l demo" data-note="${DEMO_REC}" data-label="Recording" style="align-self:flex-start"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><polygon points="6 4 20 12 6 20 6 4"/></svg>Watch the recording</button>` : ""}
           ${l.recording && l.recording !== "demo" ? `<a class="btn" href="${esc(l.recording)}" target="_blank" rel="noopener" style="align-self:flex-start"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><polygon points="6 4 20 12 6 20 6 4"/></svg>Watch the recording</a>` : ""}
+          ${recapHtml(l)}
           <div class="eyebrow" style="margin-top:4px">What we read, in order</div>
           ${items0}
           ${l.next ? `<div class="notice"><b style="font-weight:700">For next time:</b> ${esc(l.next)}</div>` : ""}
@@ -623,17 +705,28 @@
   const mmss = (x) => { x = Math.max(0, Math.round(x || 0)); return Math.floor(x / 60) + ":" + String(x % 60).padStart(2, "0"); };
   function getSpeed() { try { const v = parseFloat(localStorage.getItem("sd:speed")); return SPEEDS.includes(v) ? v : 1; } catch (e) { return 1; } }
   function stopAudio() { if (state.audio) { state.audio.pause(); state.audio = null; } }
-  function listenBar(t) {
-    return `<div class="listen" id="listen">
+  const SEG_PLAY = `<svg width="12" height="12" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><polygon points="7 4 20 12 7 20 7 4"/></svg>`;
+  const SEG_PAUSE = `<svg width="12" height="12" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><rect x="6" y="4" width="4" height="16" rx="1"/><rect x="14" y="4" width="4" height="16" rx="1"/></svg>`;
+  function listenBar(t, lines) {
+    const lm = lines && store.get("sd:linemode", false), lp = lines && store.get("sd:lineloop", false);
+    return `<div class="listen${lines ? " has-lines" : ""}" id="listen">
+      <div class="lrow">
       <button class="lplay" id="lplay" aria-label="Play Mor’s reading">${PLAY_SVG}</button>
       <div class="lbody">
         <div class="ltop"><span class="ltitle">${HP_ICON}<span class="lt-long">Listen to Mor read this text</span><span class="lt-short">Mor’s reading</span></span><span class="ltime" id="ltime">0:00 / ${mmss(t.audioDur)}</span></div>
         <input type="range" class="lbar" id="lbar" min="0" max="${t.audioDur || 100}" step="0.5" value="0" aria-label="Position in the recording">
       </div>
       <button class="chip lspeed" id="lspeed" aria-label="Playback speed">${getSpeed()}×</button>
+      </div>
+      ${lines ? `<div class="lmodes"><button class="chip lchip" id="lineMode" type="button" aria-pressed="${lm}">Line by line</button>
+        <button class="chip lchip" id="lineLoop" type="button" aria-pressed="${lp}"${lm ? "" : " hidden"}>Repeat the line</button>
+        <span class="lhint" id="lineHint"${lm ? "" : " hidden"}>Tap <span class="lhint-ic" aria-hidden="true">${SEG_PLAY}</span> before a line to hear it.</span></div>` : ""}
     </div>`;
   }
-  function wireListen(t) {
+  /* Mor's reading.  With read-along data (segs: [passage, first token, last token, start s, end s]
+     for each line or sentence) the line being read is highlighted, and in "line by line" mode
+     each line has its own play button; "repeat the line" plays it again and again. */
+  function wireListen(t, segs) {
     stopAudio();
     const a = new Audio(); a.preload = "none"; state.audio = a;
     let loaded = false, loading = false;
@@ -644,8 +737,17 @@
       bar.style.setProperty("--fill", (total() ? a.currentTime / total() * 100 : 0) + "%");
       time.textContent = mmss(a.currentTime) + " / " + mmss(total());
     };
+    // one line playing on its own (line by line): where it stops, and which line it is
+    let only = -1, stopAt = null, waitT = 0, raf = 0, cur = -1, userScroll = 0;
+    const segEls = segs ? [...document.querySelectorAll("#text .rline")] : [];
+    const segEl = (k) => segEls.find((el) => +el.dataset.s === k);
+    const paintSegBtns = () => document.querySelectorAll("#text .segplay").forEach((b) => {
+      const on = +b.dataset.s === only && !a.paused;
+      b.innerHTML = on ? SEG_PAUSE : SEG_PLAY; b.classList.toggle("on", on);
+      b.setAttribute("aria-label", on ? "Pause" : "Play this line");
+    });
     const setBtn = () => { const on = !a.paused; btn.innerHTML = on ? PAUSE_SVG : PLAY_SVG;
-      btn.setAttribute("aria-label", on ? "Pause" : "Play Mor’s reading"); $("#listen").classList.toggle("on", on); };
+      btn.setAttribute("aria-label", on ? "Pause" : "Play Mor’s reading"); $("#listen").classList.toggle("on", on); paintSegBtns(); };
     // the whole file is fetched once (so it also works offline afterwards)
     async function ensure() {
       if (loaded || loading) return loaded;
@@ -654,30 +756,90 @@
         const res = await fetch(t.audio + "?v=" + state.dataVersion);
         if (!res.ok) throw new Error(res.status);
         a.src = URL.createObjectURL(await res.blob()); loaded = true;
+        await new Promise((r) => { if (a.readyState >= 1) r(); else { a.addEventListener("loadedmetadata", r, { once: true }); setTimeout(r, 4000); } });
       } catch (e) {
         time.textContent = "Can’t load the recording right now";
       }
       loading = false; btn.classList.remove("busy");
       return loaded;
     }
+    // which line is being read: the last one that has started (it stays lit through the pause after it)
+    const segAt = (x) => { let k = -1; if (!segs) return k; for (let i = 0; i < segs.length && segs[i][3] <= x + 0.05; i++) k = i; return k; };
+    function light(k) {
+      if (k === cur) return;
+      if (cur >= 0) { const o = segEl(cur); if (o) o.classList.remove("on"); }
+      cur = k;
+      const el = k >= 0 ? segEl(k) : null;
+      if (!el) return;
+      el.classList.add("on");
+      // keep the line in view while listening, unless the reader is scrolling around
+      if (Date.now() - userScroll > 2500) {
+        const r = el.getBoundingClientRect();
+        if (r.top < 70 || r.bottom > innerHeight - 50) el.scrollIntoView({ block: "center", behavior: "smooth" });
+      }
+    }
+    function tick() {
+      if (state.audio !== a) return;
+      if (stopAt != null && a.currentTime >= stopAt) {
+        const k = only; stopAt = null; a.pause();
+        if (store.get("sd:lineloop", false) && k >= 0) {   // repeat the line after a short breath
+          clearTimeout(waitT);
+          waitT = setTimeout(() => { if (state.audio === a && only === k && a.paused) playSeg(k); }, 900);
+        }
+      }
+      paint(); light(segAt(a.currentTime));
+      if (!a.paused) raf = requestAnimationFrame(tick);
+    }
+    async function playSeg(k) {
+      if (!(await ensure()) || state.audio !== a) return;
+      clearTimeout(waitT);
+      only = k; stopAt = segs[k][4] + 0.12;
+      a.currentTime = Math.max(0, segs[k][3] - 0.08);
+      a.playbackRate = getSpeed(); a.play().catch(() => {});
+    }
     a.playbackRate = getSpeed();
     btn.onclick = async () => {
       if (!a.paused) { a.pause(); return; }
       if (!(await ensure()) || state.audio !== a) return;
+      clearTimeout(waitT); only = -1; stopAt = null;   // the big button always plays on from here
       a.playbackRate = getSpeed(); a.play().catch(() => {});
     };
-    a.addEventListener("play", setBtn); a.addEventListener("pause", setBtn);
-    a.addEventListener("ended", () => { a.currentTime = 0; setBtn(); paint(); });
-    a.addEventListener("timeupdate", paint); a.addEventListener("loadedmetadata", paint);
+    a.addEventListener("play", () => { setBtn(); cancelAnimationFrame(raf); raf = requestAnimationFrame(tick); });
+    a.addEventListener("pause", setBtn);
+    a.addEventListener("ended", () => { a.currentTime = 0; only = -1; stopAt = null; setBtn(); paint(); light(-1); });
+    a.addEventListener("timeupdate", () => { if (a.paused) paint(); });
+    a.addEventListener("loadedmetadata", paint);
     bar.oninput = async () => {
       const v = parseFloat(bar.value);
       bar.style.setProperty("--fill", (total() ? v / total() * 100 : 0) + "%");
-      if (await ensure()) { a.currentTime = v; paint(); }
+      if (await ensure()) { only = -1; stopAt = null; a.currentTime = v; paint(); light(segAt(v)); }
     };
     sp.onclick = () => {
       const next = SPEEDS[(SPEEDS.indexOf(getSpeed()) + 1) % SPEEDS.length];
       try { localStorage.setItem("sd:speed", next); } catch (e) {}
       a.playbackRate = next; sp.textContent = next + "×";
+    };
+    if (!segs) return;
+    const text = $("#text");
+    ["wheel", "touchmove", "keydown"].forEach((ev) => addEventListener(ev, () => { userScroll = Date.now(); }, { passive: true }));
+    text.addEventListener("click", (e) => {
+      const b = e.target.closest(".segplay"); if (!b) return;
+      e.stopPropagation();
+      const k = +b.dataset.s;
+      if (only === k && !a.paused) { a.pause(); clearTimeout(waitT); return; }
+      playSeg(k);
+    });
+    const lm = $("#lineMode"), lp = $("#lineLoop"), hint = $("#lineHint");
+    lm.onclick = () => {
+      const on = lm.getAttribute("aria-pressed") !== "true";
+      lm.setAttribute("aria-pressed", on); store.set("sd:linemode", on);
+      text.classList.toggle("linemode", on); lp.hidden = !on; hint.hidden = !on;
+      if (state.fitWords) state.fitWords();
+    };
+    lp.onclick = () => {
+      const on = lp.getAttribute("aria-pressed") !== "true";
+      lp.setAttribute("aria-pressed", on); store.set("sd:lineloop", on);
+      if (!on) clearTimeout(waitT);
     };
   }
 
@@ -714,6 +876,11 @@
     const seen = await seenInClass(g, before);
     const isNew = (w) => !metBefore(w, seen);
 
+    // read-along: when each line (or sentence) starts and ends in Mor's reading (data/sync/<text>.json)
+    let sync = null;
+    if (t.audio) { try { sync = (await load(`sync/${tid}.json`)).segs; } catch (e) { sync = null; } }
+    const segStart = {}, segEnd = {};
+    (sync || []).forEach(([pi, a, b], k) => { segStart[pi + ":" + a] = k; segEnd[pi + ":" + b] = k; });
     const workshop = t.collection === "workshop";
     // booklet line breaks: verses and chants keep them; in prose a break inside a sentence becomes a space,
     // so lines follow the screen width and new sentences start on a new line
@@ -743,9 +910,11 @@
           if (/ /.test(tok[0]) && words) pend = ti;
         });
         close(); }
+      let lead = "";   // an opening quote just before a read-along line goes inside it, after its play button
       const toks = p.t.map((tok, ti) => {
         if (tok.length < 2) {
           let s = tok[0];
+          if (segStart[pi + ":" + (ti + 1)] != null) { const q = s.match(/[“‘"(\[]+$/); if (q) { lead = q[0]; s = s.slice(0, -q[0].length); } }
           if (nb.has(ti)) s = s.replace(/ (?=[^ ]*$)/, "\u00a0");
           if (ti > 0 && /^[ \u00a0]+[?!.;:,]/.test(s)) s = s.replace(/^[ \u00a0]+/, "");   // no punctuation alone at a line start
           if (ti > 0) s = s.replace(/^ +(?=[—–…]|\.\.\.)/, "\u00a0");   // a dash or ellipsis stays with the word before it
@@ -756,7 +925,12 @@
         const w = t.words[tok[1]];
         const cls = ["w", w.role || "", isNew(w) ? "new" : ""].join(" ").trim();
         const wn = notes.find((n) => n.p === pi && n.w && n.w.toLowerCase() === tok[1]);
-        return `<span class="${cls}" role="button" tabindex="0" data-k="${esc(tok[1])}" data-p="${pi}" data-t="${ti}" lang="pi">${esc(tok[0])}</span>${wn ? `<button class="nmark" data-note="${esc(wn.text)}" aria-label="Teacher’s note">i</button>` : ""}`;
+        let html = `<span class="${cls}" role="button" tabindex="0" data-k="${esc(tok[1])}" data-p="${pi}" data-t="${ti}" lang="pi">${esc(tok[0])}</span>${wn ? `<button class="nmark" data-note="${esc(wn.text)}" aria-label="Teacher’s note">i</button>` : ""}`;
+        // a line of the reading: its play button stays with its first word
+        const sa = segStart[pi + ":" + ti], sb = segEnd[pi + ":" + ti];
+        if (sa != null) { html = `<span class="rline" data-s="${sa}"><span class="seg0"><button class="segplay" type="button" data-s="${sa}" aria-label="Play this line">${SEG_PLAY}</button>${lead ? `<span class="punct">${esc(lead)}</span>` : ""}${html}</span>`; lead = ""; }
+        if (sb != null) html += `</span>`;
+        return html;
       }).join("");
       const out = item && !inRange(item, pi);
       const mark = item && item.to && pi === item.to ? `<div class="stopmark"><span>We stopped here in Lesson ${lesson.n}</span></div>`
@@ -806,7 +980,7 @@
       ${upcoming ? `<div class="upnote">Preparing for <b>Lesson ${lesson.n}</b></div>` : ""}
       <div class="head"><div class="eyebrow">${[t.source, t.ref && t.ref.replace(/ /g, "\u00a0")].filter(Boolean).map(esc).join(" · ")}</div>
         <h1 lang="pi">${esc(t.title)}</h1><p class="sub">${esc(t.titleEn || "")}</p></div>
-      ${t.audio ? listenBar(t) : ""}
+      ${t.audio ? listenBar(t, !!sync) : ""}
       <div class="toolbar">
         ${showHints ? `<span class="muted">Color hints:</span>
         <button class="chip subj" data-hint="subj" aria-pressed="${h.subj}">Subject</button>
@@ -817,12 +991,12 @@
         ${markNew ? `<span class="legend"><span class="nw">New words</span><span class="seen">Words we’ve met</span></span>` : ""}
       </div>
       ${t.intro ? `<p class="intro">${esc(t.intro)}</p>` : ""}
-      <div id="text" style="--ps:${textScale()}" class="boxes${markNew ? " marknew" : ""}${h.subj ? " hint-subj" : ""}${h.verb ? " hint-verb" : ""}">${boxes}</div>
+      <div id="text" style="--ps:${textScale()}" class="boxes${markNew ? " marknew" : ""}${h.subj ? " hint-subj" : ""}${h.verb ? " hint-verb" : ""}${sync && store.get("sd:linemode", false) ? " linemode" : ""}">${boxes}</div>
       <p class="muted" style="font-size:.9rem;margin:12px 0 0">Tap any word for its meaning and grammar.</p>
       ${prevNext}
       <p class="textcredit">${esc(t.credit || "").replace(/ (\S+)$/, "\u00a0$1")}</p>`;
 
-    if (t.audio) wireListen(t);
+    if (t.audio) wireListen(t, sync);
     const pk = $("#pickup"); if (pk) setTimeout(() => pk.scrollIntoView({ block: "center", behavior: "smooth" }), 250);
     const box = $("#text");
     // words never break across lines, unless a single word is wider than the line
@@ -1147,7 +1321,8 @@
     header("review", all.total);
     const nx = await nextLesson(g);
     const lastDeck = last ? await buildDeck([last]) : [], lastD = last ? dueInfo(lastDeck, String(last.n)) : null;
-    const nxDeck = nx ? await buildDeck([{ n: nx.n, items: nx.items }]) : [], nxD = nx ? dueInfo(nxDeck, String(nx.n)) : null;
+    const nxDeck = nx ? await nextDeck(g, nx) : [], nxD = nx ? dueInfo(nxDeck, String(nx.n)) : null;
+    const withKey = hasKeyDeck(nxDeck), kD = withKey ? dueInfo(keyDeck(nxDeck), String(nx.n)) : null;
     const choice = (href, title, sub, n, cls = "") => `<a class="rchoice ${cls}" href="${href}">
         <span class="rc-t"><b>${title}</b><small>${sub}</small></span>
         <span class="rc-n${n ? "" : " zero"}">${n}<small>${n === 1 ? "card" : "cards"}</small></span></a>`;
@@ -1156,10 +1331,12 @@
       <button class="rvvid" id="rvVidBtn" type="button"><span class="rvvid-ic" aria-hidden="true"><svg width="16" height="16" viewBox="0 0 24 24"><path d="M8 5v14l11-7z" fill="currentColor"/></svg></span><span><b>How the review works</b><small>A short video: why it works, and what the buttons do · 3 min</small></span></button>
       <div class="rchoices">
         ${last ? choice(`#/${g.id}/review?lesson=${last.n}`, "Last lesson", `Lesson ${last.n} · ${esc(last.title || "")}`, lastD.total) : ""}
-        ${nx ? choice(`#/${g.id}/review?lesson=${nx.n}`, "Next lesson", `Lesson ${nx.n} · new words to prepare`, nxD.total, "next") : ""}
+        ${nx && withKey ? choice(`#/${g.id}/review?lesson=${nx.n}&key=1`, "Next lesson · key\u00a0words", `Lesson ${nx.n} · the ${KEY_WORDS} most useful new\u00a0words`, kD.total, "next") : ""}
+        ${nx && nxDeck.length ? choice(`#/${g.id}/review?lesson=${nx.n}`, withKey ? "Next lesson · all new\u00a0words" : "Next lesson", `Lesson ${nx.n} · ${withKey ? "every new word, most useful\u00a0first" : "new words to\u00a0prepare"}`, nxD.total, "next") : ""}
         ${choice(`#/${g.id}/review?all=1`, "All lessons so far", "Words from every lesson we’ve covered", all.total, "main")}
       </div>
       <p class="muted" style="font-size:.9rem;margin:10px 2px 0">Each choice keeps its own schedule. ${SAVED}</p>
+      ${REMIND_BTN}
       <section class="stats-sec"><h2>Your progress</h2>${progressHtml(g, done, allDeck)}</section></div>`;
   }
   // friendly progress overview (all lessons so far)
@@ -1199,28 +1376,31 @@
       <div class="pcard"><div class="pc-h">Your practice</div>
         <p style="margin:4px 0">${todayN} card${todayN === 1 ? "" : "s"} reviewed today · ${weekN} this week · on ${activeDays} of the last 7 days</p></div>
       ${perLesson ? `<div class="pcard"><div class="pc-h">Words by lesson</div>${perLesson}
-        <p class="muted" style="margin:8px 0 0;font-size:.85rem"><span class="lg st"></span> still learning <span class="lg gs"></span> getting stronger (remembered for a week or more) <span class="lg ok"></span> well learned (three weeks or more)</p></div>` : ""}`;
+        <p class="muted" style="margin:8px 0 0;font-size:.85rem"><span class="lg st"></span> still learning <span class="lg gs"></span> getting stronger (remembered for a week or more) <span class="lg ok"></span> well learned (three weeks or more)</p></div>` : ""}`;
   }
-  async function viewReview(sc) {
+  async function viewReview(sc, key) {
     const g = state.group;
     sc = sc ? String(sc) : "";
+    key = !!(sc && key);
     let deck;
     if (sc) {
       let l = g.lessons.find((x) => String(x.n) === sc && (x.published || PREVIEW));
       if (!l) { const nx = await nextLesson(g); if (nx && String(nx.n) === sc) l = { n: nx.n, items: nx.items, upcoming: true }; }
       if (!l) { location.replace(`#/${g.id}/review`); return; }
       state.reviewUpcoming = !!l.upcoming;
-      deck = await buildDeck([l]);
+      // the next lesson: only the words new to the class; its key words are the most useful of them
+      deck = l.upcoming ? await nextDeck(g, l) : await orderDeck(await buildDeck([l]), false);
+      if (key) { if (l.upcoming && hasKeyDeck(deck)) deck = keyDeck(deck); else key = false; }
       await headerWithDue("review");
     } else {
       deck = await getDeck();
     }
     const d = dueInfo(deck, sc);
     if (!sc) header("review", d.total);
-    if (!session || session.gid !== g.id || session.sc !== sc) {
+    if (!session || session.gid !== g.id || session.sc !== sc || session.key !== key) {
       const c = loadCards(sc);
       const queue = [...d.due.sort((a, b) => c[a.id].due - c[b.id].due), ...d.newToday];
-      session = { gid: g.id, sc, queue, done: 0, start: queue.length, shown: false };
+      session = { gid: g.id, sc, key, queue, done: 0, start: queue.length, shown: false };
     }
     renderReview(deck);
   }
@@ -1230,7 +1410,7 @@
     const c = loadCards(sc);
     const up = sc && state.reviewUpcoming;
     const backHref = `#/${g.id}/review`, backTxt = "Review";
-    const title = up ? `Lesson ${sc} · new words before class` : sc ? `Lesson ${sc} · words review` : "Word review";
+    const title = up && s.key ? `Lesson ${sc} · key words before class` : up ? `Lesson ${sc} · new words before class` : sc ? `Lesson ${sc} · words review` : "Word review";
     if (!s.queue.length) {
       const all = deck.length, seen = deck.filter((k) => c[k.id]).length;
       const learned = deck.filter((k) => isLearned(c[k.id])).length;
@@ -1241,8 +1421,9 @@
           <p class="sub">${deck.length ? (nextDue ? "Next cards are due " + relDay(nextDue) + "." : "") : "Words appear here after each lesson is published."}</p></div>
         <div class="stats"><div><b>${s.done}</b><span>reviewed now</span></div><div><b>${seen}</b><span>cards started</span></div>
           <div><b>${learned}</b><span>well learned</span></div><div><b>${all}</b><span>cards in all</span></div></div>
+        ${up && s.key ? `<a class="btn primary" href="#/${g.id}/review?lesson=${sc}" style="align-self:flex-start;margin:6px 0 10px">Go on with all the new\u00a0words</a>` : ""}
         ${deck.length && !sc ? `<p><button class="linkbtn" id="ankiAll">Export all words to Anki</button></p>` : ""}
-        <p class="muted" style="font-size:.9rem">${sc ? `This review has only the words of Lesson ${sc}, with its own schedule. The Review tab at the top mixes the words of all lessons.` : "Words from all the lessons we’ve covered so far: the meaning of each word, and the grammatical form of words as they appear in the texts."} ${SAVED}</p></div>`;
+        <p class="muted" style="font-size:.9rem">${up && s.key ? `These are the ${KEY_WORDS} most useful new words of Lesson ${sc}: the words you will meet most often, in this lesson and in the Pāḷi texts. They share their schedule with all the new words of the lesson.` : up ? `Only the words new to the class, the most useful first. This review has its own schedule; the Review tab at the top mixes the words of all lessons.` : sc ? `This review has only the words of Lesson ${sc}, with its own schedule. The Review tab at the top mixes the words of all lessons.` : "Words from all the lessons we’ve covered so far: the meaning of each word, and the grammatical form of words as they appear in the texts."} ${SAVED}</p></div>`;
       const ab = $("#ankiAll"); if (ab) ab.onclick = () => exportAnki(deck.filter((k) => k.kind === "meaning"), `${g.id}-all-words`);
       return;
     }
@@ -1538,11 +1719,116 @@
     window.scrollTo(0, 0);
   }
 
+  /* ---------------- for Mor: how the group is doing ----------------
+     #/<group>/teacher, not linked anywhere.  Reads the progress that signed-in students keep in
+     their accounts (a Firestore rule lets only Mor's account read it) and shows totals only, no
+     names: who practised this week, and the words and forms the group forgets most, as a warm-up
+     list for the next class. */
+  async function acctReady() {
+    for (let i = 0; i < 80 && !window.sdAcct; i++) await new Promise((r) => setTimeout(r, 100));
+    if (window.sdAcct) await window.sdAcct.ready;
+    return window.sdAcct || null;
+  }
+  async function viewTeacher() {
+    const g = state.group;
+    header("", 0);
+    document.title = "Sutadhana · For Mor";
+    const top = `<div class="head"><div class="eyebrow">For Mor only</div><h1>How the group is doing</h1>
+      <p class="sub">${esc(g.name || "")} · from the students who signed in. No names are shown.</p></div>`;
+    $("#main").innerHTML = `${top}<p class="loading">Loading…</p>`;
+    const acct = await acctReady();
+    if (!acct) { $("#main").innerHTML = `${top}<div class="notice">The account service didn’t load. Please reload the page.</div>`; return; }
+    const me = acct.user();
+    if (!me) {
+      $("#main").innerHTML = `${top}<div class="notice">Please sign in with your own account to see this page.</div><p><button class="btn primary" id="tSign" type="button">Sign in</button></p>`;
+      $("#tSign").onclick = () => acct.signIn();
+      return;
+    }
+    let docs;
+    try { docs = await acct.readAll(); }
+    catch (e) { $("#main").innerHTML = `${top}<div class="notice">This page is only for the teacher.</div>`; return; }
+    const now = Date.now(), WEEK = 7 * DAY, pre = `sd:${g.id}`;
+    const cardKey = new RegExp(`^sd:${g.id}(:L\\d+)?:cards$`);
+    const parse = (v, d) => { try { return JSON.parse(v); } catch (e) { return d; } };
+    const students = [];
+    for (const d of docs) {
+      if (d.id === me.uid) continue;
+      const keys = Object.keys(d.data || {});
+      if (!keys.some((k) => k.startsWith(pre + ":"))) continue;
+      const cards = {};   // the same card in several reviews (all lessons, one lesson): add up the lapses, keep the latest state
+      for (const k of keys.filter((k) => cardKey.test(k))) {
+        for (const [id, c] of Object.entries(parse(d.data[k].v, {}))) {
+          if (!c) continue;
+          const o = cards[id];
+          if (!o) cards[id] = { ...c };
+          else { const lapses = (o.lapses || 0) + (c.lapses || 0); if ((c.last || 0) > (o.last || 0)) Object.assign(o, c); o.lapses = lapses; }
+        }
+      }
+      const log = parse(d.data[pre + ":log"]?.v, []);
+      students.push({ cards, log });
+    }
+    if (!students.length) {
+      $("#main").innerHTML = `${top}<div class="notice">No signed-in students in this group yet. Their progress shows here once they sign in on the platform.</div>`;
+      return;
+    }
+    // this week
+    const day0 = (x) => { const dd = new Date(x); dd.setHours(0, 0, 0, 0); return dd.getTime(); };
+    let reviews = 0, recent = 0, ok = 0;
+    const buckets = [0, 0, 0];   // practised on 5–7 days, 1–4 days, not this week
+    for (const st of students) {
+      const wk = st.log.filter((x) => x[0] >= now - WEEK);
+      reviews += wk.length;
+      const days = new Set(wk.map((x) => day0(x[0]))).size;
+      buckets[days >= 5 ? 0 : days >= 1 ? 1 : 2]++;
+      const m = st.log.filter((x) => x[0] >= now - 30 * DAY && !x[2]);
+      recent += m.length; ok += m.filter((x) => x[1] > 1).length;
+    }
+    // hard words: still being learned (remembered for less than a week), forgotten at least once, seen in the last three weeks
+    const deck = await getDeck();
+    const nx = await nextLesson(g);
+    const info = new Map([...(nx ? await nextDeck(g, nx) : []), ...deck].map((k) => [k.id, k]));
+    const hard = new Map();
+    for (const st of students) {
+      for (const [id, c] of Object.entries(st.cards)) {
+        if (!(c.lapses >= 1) || (c.last || 0) < now - 21 * DAY || (c.s || 0) >= STRONGER_DAYS) continue;
+        const h = hard.get(id) || { id, n: 0, lapses: 0 };
+        h.n++; h.lapses += c.lapses; hard.set(id, h);
+      }
+    }
+    const ranked = [...hard.values()].sort((a, b) => b.n - a.n || b.lapses - a.lapses);
+    const words = ranked.filter((h) => h.id.startsWith("m:")).slice(0, 10);
+    const forms = ranked.filter((h) => h.id.startsWith("p:")).slice(0, 6);
+    const who = (h) => `${h.n} ${h.n === 1 ? "student" : "students"} · forgotten ${h.lapses} ${h.lapses === 1 ? "time" : "times"}`;
+    const wordRow = (h) => { const k = info.get(h.id), lemma = h.id.slice(2);
+      return `<div class="hw"><div class="hw-p" lang="pi">${esc(lemma)}</div><div class="hw-m">${esc(k ? k.meaning : "")}</div><div class="hw-n">${who(h)}</div></div>`; };
+    const formRow = (h) => { const [form, label] = h.id.slice(2).split("|"); const k = info.get(h.id);
+      return `<div class="hw"><div class="hw-p" lang="pi">${esc(form)}</div><div class="hw-m">${esc(label || "")}${k && k.lemma ? ` · from <span lang="pi">${esc(k.lemma)}</span>` : ""}</div><div class="hw-n">${who(h)}</div></div>`; };
+    const pct = recent ? Math.round(100 * ok / recent) : null;
+    const active = students.length - buckets[2];
+    $("#main").innerHTML = `${top}
+      <p class="t-lead"><b>${students.length} signed-in ${students.length === 1 ? "student" : "students"}, ${active} practised this week.</b><br>
+        ${reviews} cards reviewed in the last 7 days${pct == null ? "" : ` · ${pct}% remembered (last 30 days)`}.</p>
+      <div class="stats t-stats"><div><b>${buckets[0]}</b><span>practised on 5–7 days</span></div><div><b>${buckets[1]}</b><span>on 1–4 days</span></div><div><b>${buckets[2]}</b><span>not this week</span></div></div>
+      <section class="pcard t-sec"><div class="pc-h">Warm-up for the next class</div>
+        <p class="muted" style="margin:2px 0 10px;font-size:.92rem">The words the group forgets most: still being learned, and forgotten at least once in the last three weeks.</p>
+        ${words.length ? `<div class="hws">${words.map(wordRow).join("")}</div><p style="margin:12px 0 0"><button class="btn" id="tCopy" type="button">Copy the list</button> <span class="muted" id="tCopied" style="font-size:.9rem"></span></p>` : `<p>No hard words right now.</p>`}</section>
+      ${forms.length ? `<section class="pcard t-sec"><div class="pc-h">Forms the group finds hard</div><div class="hws">${forms.map(formRow).join("")}</div></section>` : ""}
+      <p class="muted" style="font-size:.88rem">Only students who signed in on the platform are counted. Updated ${new Date().toLocaleTimeString([], { hour: "numeric", minute: "2-digit" })} · <button class="linkbtn" id="tRefresh" type="button" style="min-height:0;padding:0">Refresh</button></p>`;
+    $("#tRefresh").onclick = () => viewTeacher();
+    const cp = $("#tCopy");
+    if (cp) cp.onclick = async () => {
+      const txt = words.map((h) => `${h.id.slice(2)} – ${(info.get(h.id) || {}).meaning || ""}`).join("\n");
+      try { await navigator.clipboard.writeText(txt); $("#tCopied").textContent = "Copied."; } catch (e) { $("#tCopied").textContent = "Couldn’t copy here."; }
+    };
+  }
+  addEventListener("sdauth", () => { if (/\/teacher(\?|$)/.test(location.hash)) viewTeacher(); });
+
   /* ---------------- router ---------------- */
   async function route() {
     closeSheet(); hidePop(); closeGrammar(); stopAudio();
     document.body.classList.toggle("wide", /\/(book)?grammar(\/|$)/.test(location.hash));
-    const [path, query] = location.hash.replace(/^#\/?/, "").split("?");
+    const [hpath, anchor] = location.hash.replace(/^#\/?/, "").split("#");   // "#/oc3/lesson/17#notes": a place inside the page
+    const [path, query] = hpath.split("?");
     const parts = path.split("/").filter(Boolean);
     const q = new URLSearchParams(query || "");
     try {
@@ -1559,7 +1845,8 @@
       if (!v) await viewGroup();
       else if (v === "lesson") await viewLesson(parts[2]);
       else if (v === "read") await viewReader(parts[2], q.get("lesson"), q.get("g"));
-      else if (v === "review") { if (q.get("lesson")) await viewReview(q.get("lesson")); else if (q.get("all")) await viewReview(""); else await viewReviewHome(); }
+      else if (v === "review") { if (q.get("lesson")) await viewReview(q.get("lesson"), q.get("key") === "1"); else if (q.get("all")) await viewReview(""); else await viewReviewHome(); }
+      else if (v === "teacher") await viewTeacher();
       else if (v === "grammar") await viewGrammar(parts[2]);
       else if (v === "bookgrammar") await viewBookGrammar(parts[2], parts[3]);
       else if (v === "library") await viewLibrary(q.get("tab"));
@@ -1574,6 +1861,7 @@
       }
       else if (v === "read") window.scrollTo(0, 0);
       $("#main").focus({ preventScroll: true });
+      if (anchor) { const el = document.getElementById(anchor); if (el) setTimeout(() => el.scrollIntoView({ block: "start", behavior: "smooth" }), 60); }
     } catch (e) {
       console.error(e);
       $("#main").innerHTML = `<div class="notice">Something didn’t load. Please check your connection and reload the page.</div>`;
@@ -1599,6 +1887,7 @@
   document.addEventListener("click", (e) => {
     if (e.target.closest("#tourBtn, .tour-open")) openTour();
     if (e.target.closest("#rvVidBtn")) openReviewVideo();
+    if (e.target.closest(".remind-open")) openReminder();
     const bg = e.target.closest("[data-bookg]"); if (bg) openBookGrammar(bg.dataset.bookg);
   });
 

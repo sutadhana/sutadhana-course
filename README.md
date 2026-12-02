@@ -10,6 +10,9 @@ spaced-repetition word review and a grammar guide. Plain static site (GitHub Pag
   lessons (each a list of texts and grammar items, `published` true/false) and teacher notes.
 - `data/library/` – shared texts, built from `tools/texts/*.py` by `tools/build_library.py`.
 - `data/grammar/index.json` – grammar guide, built by `tools/build_grammar.py`.
+- `data/library/freq.json` – how useful each word is (review order, key words), built by `tools/build_freq.py`.
+- `data/sync/<text>.json` – read-along timings of Mor's readings, built by `tools/build_readalong.py`.
+- `cal/review/` – daily review reminder calendar files, built by `tools/build_review_cal.py`.
 
 Unpublished lessons can be checked by adding `?preview` to the address.
 

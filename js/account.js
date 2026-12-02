@@ -6,7 +6,7 @@ import {
   getAuth, onAuthStateChanged, GoogleAuthProvider, signInWithPopup, signInWithRedirect, getRedirectResult,
   sendSignInLinkToEmail, isSignInWithEmailLink, signInWithEmailLink, signOut,
 } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
-import { getFirestore, doc, getDoc, setDoc } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
+import { getFirestore, doc, getDoc, setDoc, collection, getDocs } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
 
 const app = initializeApp({
   apiKey: "AIzaSyBAu6MDsABBSFzXErsd2cjEMkRO-jyYW5o",
@@ -199,6 +199,16 @@ function msgFor(e) {
   return "Something went wrong. Please try again.";
 }
 
+/* ---------------- for the app: who is signed in, and Mor's page (#/<group>/teacher) ----------------
+   readAll() lists every student's saved progress; the Firestore rules allow it to Mor's account only. */
+let authReady; const ready = new Promise((r) => { authReady = r; });
+window.sdAcct = {
+  ready,
+  user: () => (user ? { uid: user.uid, email: user.email || "" } : null),
+  signIn: () => openWin(),
+  readAll: async () => (await getDocs(collection(db, "users"))).docs.map((d) => ({ id: d.id, data: d.data().data || {} })),
+};
+
 /* ---------------- start ---------------- */
 if (isSignInWithEmailLink(auth, location.href)) {
   const email = ls.get(EMAIL_KEY);
@@ -212,4 +222,6 @@ onAuthStateChanged(auth, async (u) => {
   refreshButton();
   if (u && u.uid !== was) { try { await sync(); } catch (e) { setStatus("Couldn’t reach your account just now."); } }
   if (win && !win.hidden) openWin();
+  authReady();
+  if ((u && u.uid) !== was) dispatchEvent(new Event("sdauth"));
 });
