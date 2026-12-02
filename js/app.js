@@ -705,8 +705,10 @@
   const SPEEDS = [1, 0.85, 0.7];
   const mmss = (x) => { x = Math.max(0, Math.round(x || 0)); return Math.floor(x / 60) + ":" + String(x % 60).padStart(2, "0"); };
   function getSpeed() { try { const v = parseFloat(localStorage.getItem("sd:speed")); return SPEEDS.includes(v) ? v : 1; } catch (e) { return 1; } }
-  function stopAudio() { if (state.audio) { state.audio.pause(); state.audio = null; } }
-  const SEG_PLAY = `<svg width="12" height="12" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><polygon points="7 4 20 12 7 20 7 4"/></svg>`;
+  function stopAudio() { if (state.audio) { state.audio.pause(); if (state.audio._drop) state.audio._drop(); state.audio = null; } }
+  // turning circle on a Listen or play button while Mor's reading is still on its way
+  const spinSvg = (n) => `<svg class="spin" width="${n}" height="${n}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" aria-hidden="true"><path d="M21 12a9 9 0 1 1-6.2-8.56"/></svg>`;
+  const SEG_PLAY =`<svg width="12" height="12" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><polygon points="7 4 20 12 7 20 7 4"/></svg>`;
   const SEG_PAUSE = `<svg width="12" height="12" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><rect x="6" y="4" width="4" height="16" rx="1"/><rect x="14" y="4" width="4" height="16" rx="1"/></svg>`;
   function listenBar(t, lines) {
     const lp = lines && store.get("sd:lineloop", false);
@@ -729,7 +731,10 @@
   function wireListen(t, segs) {
     stopAudio();
     const a = new Audio(); a.preload = "none"; state.audio = a;
-    let loaded = false, loading = false;
+    // want: what was pressed before the recording had arrived ("all" or a box's range); it plays once it's in
+    let loaded = false, loadP = null, pct = 0, want = null, unlocked = false;
+    const ctrl = new AbortController();
+    a._drop = () => { if (!loaded) ctrl.abort(); if (a.src.startsWith("blob:")) URL.revokeObjectURL(a.src); };
     const btn = $("#lplay"), bar = $("#lbar"), time = $("#ltime"), sp = $("#lspeed");
     const total = () => a.duration && isFinite(a.duration) ? a.duration : t.audioDur || 0;
     const paint = () => {
@@ -745,26 +750,58 @@
     const paintSegBtns = () => {
       const playing = only && !a.paused;
       document.querySelectorAll("#text .boxplay").forEach((b) => {
-        const on = playing && only.box === +b.dataset.p;
-        b.innerHTML = (on ? SEG_PAUSE : SEG_PLAY) + `<span>${on ? "Pause" : "Listen"}</span>`; b.classList.toggle("on", on);
+        const p = +b.dataset.p, wait = !!want && want !== "all" && want.box === p, on = !wait && playing && only.box === p;
+        b.innerHTML = wait ? spinSvg(12) + "<span>Loading</span>" : (on ? SEG_PAUSE : SEG_PLAY) + `<span>${on ? "Pause" : "Listen"}</span>`;
+        b.classList.toggle("on", on); b.classList.toggle("wait", wait);
       });
     };
-    const setBtn = () => { const on = !a.paused; btn.innerHTML = on ? PAUSE_SVG : PLAY_SVG;
+    const setBtn = () => {
+      if (want) { btn.innerHTML = spinSvg(24); btn.setAttribute("aria-label", "Loading Mor’s reading"); btn.classList.add("busy"); paintSegBtns(); return; }
+      const on = !a.paused; btn.innerHTML = on ? PAUSE_SVG : PLAY_SVG; btn.classList.remove("busy");
       btn.setAttribute("aria-label", on ? "Pause" : "Play Mor’s reading"); $("#listen").classList.toggle("on", on); paintSegBtns(); };
-    // the whole file is fetched once (so it also works offline afterwards)
-    async function ensure() {
-      if (loaded || loading) return loaded;
-      loading = true; btn.classList.add("busy");
-      try {
-        const res = await fetch(t.audio + "?v=" + state.dataVersion);
-        if (!res.ok) throw new Error(res.status);
-        a.src = URL.createObjectURL(await res.blob()); loaded = true;
-        await new Promise((r) => { if (a.readyState >= 1) r(); else { a.addEventListener("loadedmetadata", r, { once: true }); setTimeout(r, 4000); } });
-      } catch (e) {
-        time.textContent = "Can’t load the recording right now";
-      }
-      loading = false; btn.classList.remove("busy");
-      return loaded;
+    const showLoading = () => { time.textContent = pct > 0 ? `Loading… ${pct}%` : "Loading…"; };
+    // The whole file is fetched once (so it also works offline afterwards).  It starts loading as soon as
+    // the text opens, so Listen usually plays at once; pressed before it has arrived, the button turns
+    // and the time shows how much has come, and it plays as soon as the recording is in.
+    function ensure() {
+      if (loaded) return Promise.resolve(true);
+      if (loadP) return loadP;
+      loadP = (async () => {
+        try {
+          const res = await fetch(t.audio + "?v=" + state.dataVersion, { signal: ctrl.signal });
+          if (!res.ok) throw new Error(res.status);
+          const size = +res.headers.get("content-length") || 0, type = res.headers.get("content-type") || "audio/mp4";
+          let blob;
+          if (size && res.body && res.body.getReader) {
+            const rd = res.body.getReader(), parts = []; let got = 0;
+            for (;;) {
+              const { done, value } = await rd.read(); if (done) break;
+              parts.push(value); got += value.length;
+              const p = Math.min(99, Math.floor(got / size * 100));
+              if (p !== pct) { pct = p; if (want && state.audio === a) showLoading(); }
+            }
+            blob = new Blob(parts, { type });
+          } else blob = await res.blob();
+          if (state.audio !== a) return false;
+          a.preload = "auto"; a.src = URL.createObjectURL(blob);
+          await new Promise((r) => { if (a.readyState >= 1) r(); else { a.addEventListener("loadedmetadata", r, { once: true }); setTimeout(r, 4000); } });
+          loaded = true;
+        } catch (e) { loadP = null; }
+        return loaded;
+      })();
+      return loadP;
+    }
+    // iPhones only let a sound play later if its player was touched during the press itself
+    const unlock = () => { if (unlocked || a.src) return; unlocked = true; try { a.load(); } catch (e) {} };
+    async function request(w) {   // w: "all" (the big play button) or a box's range
+      if (loaded) { if (w === "all") playAll(); else playRange(w); return; }
+      if (want && (want === w || (w !== "all" && want !== "all" && want.box === w.box))) { want = null; setBtn(); paint(); return; }   // pressed again while loading: never mind
+      unlock(); want = w; setBtn(); showLoading();
+      const ok = await ensure();
+      if (state.audio !== a || want !== w) return;
+      want = null; setBtn(); paint();
+      if (!ok) { time.textContent = "Can’t load the recording right now"; return; }
+      if (w === "all") playAll(); else playRange(w);
     }
     // which line is being read: the last one that has started (it stays lit through the pause after it)
     const segAt = (x) => { let k = -1; if (!segs) return k; for (let i = 0; i < segs.length && segs[i][3] <= x + 0.05; i++) k = i; return k; };
@@ -793,19 +830,22 @@
       paint(); light(segAt(a.currentTime));
       if (!a.paused) raf = requestAnimationFrame(tick);
     }
-    async function playRange(r) {   // r = {a: first line, b: last line, box: passage or undefined}
-      if (!(await ensure()) || state.audio !== a) return;
+    function playRange(r) {   // r = {a: first line, b: last line, box: passage or undefined}
+      if (!loaded || state.audio !== a) return;
       clearTimeout(waitT);
       only = r; stopAt = segs[r.b][4] + 0.12;
       a.currentTime = Math.max(0, segs[r.a][3] - 0.08);
       a.playbackRate = getSpeed(); a.play().catch(() => {});
     }
-    a.playbackRate = getSpeed();
-    btn.onclick = async () => {
-      if (!a.paused) { a.pause(); return; }
-      if (!(await ensure()) || state.audio !== a) return;
-      clearTimeout(waitT); only = null; stopAt = null;   // the big button always plays on from here
+    function playAll() {   // the big button always plays on from here
+      if (!loaded || state.audio !== a) return;
+      clearTimeout(waitT); only = null; stopAt = null;
       a.playbackRate = getSpeed(); a.play().catch(() => {});
+    }
+    a.playbackRate = getSpeed();
+    btn.onclick = () => {
+      if (!a.paused) { a.pause(); return; }
+      request("all");
     };
     a.addEventListener("play", () => { setBtn(); cancelAnimationFrame(raf); raf = requestAnimationFrame(tick); });
     a.addEventListener("pause", setBtn);
@@ -822,6 +862,8 @@
       try { localStorage.setItem("sd:speed", next); } catch (e) {}
       a.playbackRate = next; sp.textContent = next + "×";
     };
+    // start fetching the recording right away (not when the phone asks to save data)
+    if (!(navigator.connection && navigator.connection.saveData)) setTimeout(() => { if (state.audio === a) ensure(); }, 300);
     if (!segs) return;
     const text = $("#text");
     ["wheel", "touchmove", "keydown"].forEach((ev) => addEventListener(ev, () => { userScroll = Date.now(); }, { passive: true }));
@@ -832,7 +874,7 @@
       if (!r) return;
       // the same line or box again while it plays: pause
       if (only && !a.paused && only.a === r.a && only.b === r.b && only.box === r.box) { a.pause(); clearTimeout(waitT); return; }
-      playRange(r);
+      request(r);
     });
     const lp = $("#lineLoop");
     lp.onclick = () => {

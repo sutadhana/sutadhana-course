@@ -14,7 +14,10 @@ and the `version` in `data/groups/index.json` when data changes.
 
 ## Builders
 
-- New audio for a text: `python3 tools/build_readalong.py <text id>` makes the read-along
+- New audio for a text: first make it the size of the others (speech at 64k keeps the page quick; Mor's
+  originals are about three times bigger and took seconds to load):
+  `ffmpeg -i <his file> -c:a aac -b:a 64k -ac 1 -ar 48000 -movflags +faststart audio/<text id>.m4a`.
+  Then `python3 tools/build_readalong.py <text id>` makes the read-along
   timings (`data/sync/<text>.json`); look at any lines it reports.
 - New texts in the library: `python3 tools/build_freq.py <dpd-db>/db/backup_tsv` (which words
   the review shows first, and the next lesson's key words).

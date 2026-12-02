@@ -377,7 +377,8 @@ details.earlier[open] summary::before{transform:rotate(90deg)}
 .lplay{flex:none;width:52px;height:52px;border-radius:50%;border:0;background:var(--accent);color:var(--accent-ink);display:grid;place-items:center;cursor:pointer;padding:0}
 .lplay:hover{background:var(--accent-hover)}
 .lplay svg{margin-left:2px}.listen.on .lplay svg{margin-left:0}
-.lplay.busy{opacity:.6;cursor:progress}
+.lplay.busy{cursor:progress}
+.spin{animation:ptr-spin .8s linear infinite}
 .lbody{flex:1;min-width:0}
 .ltop{display:flex;justify-content:space-between;align-items:baseline;gap:10px;flex-wrap:wrap;margin-bottom:6px}
 .ltitle{display:inline-flex;align-items:center;gap:7px;font-size:1.05rem}
@@ -786,6 +787,7 @@ html.ptr-on, html.ptr-on body{overscroll-behavior-y:contain}
 .boxplay{display:inline-flex;align-items:center;gap:6px;min-height:30px;padding:2px 12px 2px 9px;border:1px solid var(--line);border-radius:999px;background:var(--bg);color:var(--accent);cursor:pointer;font-size:.88rem;line-height:1}
 .boxplay:hover{border-color:var(--accent)}
 .boxplay.on{background:var(--accent);border-color:var(--accent);color:var(--accent-ink)}
+.boxplay.wait{border-color:var(--accent);cursor:progress}
 @media print{.boxplay{display:none}}
 @media print{.pali .rline.on{background:none;box-shadow:none}}
 
