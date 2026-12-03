@@ -311,6 +311,7 @@
         ${tab("review", "Review", `#/${g.id}/review`, dueCount ? `<span class="due" aria-label="${dueCount} cards due">${dueCount}</span>` : "")}
         ${tab("grammar", "Grammar", `#/${g.id}/grammar`)}
         ${tab("library", "Library", `#/${g.id}/library`)}
+        ${tab("more", "More", `#/${g.id}/more`)}
       </nav></div>`;
     paintSwitch();
   }
@@ -492,6 +493,7 @@
         return `${head}<a class="${cls}" href="#/${state.group.id}/grammar/${esc(it.grammar)}"><span class="dot">${k}</span>
           <span class="t"><b>${esc(it.label || GRAMMAR_TITLES[it.grammar] || it.grammar)}</b><small>Mor’s grammar guide</small></span><span class="arr" aria-hidden="true">›</span></a>`;
       }
+      if (!it.text && it.url) return `${head}<a class="${cls}" href="${esc(it.url)}" target="_blank" rel="noopener"><span class="dot">${k}</span><span class="t"><b>${esc(it.label || "")}</b>${it.detail ? `<small>${esc(it.detail)}</small>` : ""}</span><span class="arr" aria-hidden="true">↗</span></a>`;
       if (!it.text) return `${head}<div class="${cls}"><span class="dot">${k}</span><span class="t"><b>${esc(it.label || "")}</b>${it.detail ? `<small>${esc(it.detail)}</small>` : ""}</span></div>`;
       const m = meta(it.text), part = partLabel(it, unitOf(m.titleEn));
       return `${head}<a class="${cls}" href="${href(m)}"><span class="dot">${k}</span><span class="t"><b lang="pi">${esc(m.title)}${part ? ` <span class="part">${part}</span>` : ""}</b>
@@ -1732,6 +1734,21 @@
     }));
   }
 
+  /* ---------------- more: charts, the book and other course files (data/more.json) ---------------- */
+  async function viewMore() {
+    const g = state.group;
+    const m = await load("more.json");
+    await headerWithDue("more");
+    const ICON = { PDF: `<svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5M9 13h6M9 17h4"/></svg>`,
+      Folder: `<svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></svg>` };
+    const rows = (m.items || []).map((x) => ({ ...x, url: x.url === "@book" ? g.book : x.url === "@materials" ? g.materials : x.url })).filter((x) => x.url);
+    $("#main").innerHTML = `<div class="head"><h1>More</h1><p class="sub">${esc(m.intro || "")}</p></div>
+      <div class="boxes morelist">${rows.map((x) => `<a class="row morerow" href="${esc(x.url)}" target="_blank" rel="noopener">
+        <span class="mico">${ICON[x.kind] || ICON.PDF}</span>
+        <span class="t"><b>${esc(x.title)}</b><span>${esc(x.detail || "")}</span></span>
+        <span class="meta">${esc(x.kind || "")}</span><span class="arr" aria-hidden="true">↗</span></a>`).join("")}</div>`;
+  }
+
   /* ---------------- home page (learn.sutadhana.com): belongs to no group ---------------- */
   function viewHome(idx, missing) {
     document.title = "Sutadhana · Pāḷi course learning platform";
@@ -1918,6 +1935,7 @@
       else if (v === "grammar") await viewGrammar(parts[2]);
       else if (v === "bookgrammar") await viewBookGrammar(parts[2], parts[3]);
       else if (v === "library") await viewLibrary(q.get("tab"));
+      else if (v === "more") await viewMore();
       else if (v === "glossary") await viewGlossary(parts[2], q.get("print") === "1");
       else if (v === "dana-options" && PREVIEW) await viewDanaOptions();
       else await viewGroup();

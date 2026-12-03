@@ -1,0 +1,29 @@
+{
+ "intro": "Charts and books to keep at hand during the course.",
+ "items": [
+  {
+   "title": "Tipiṭaka Outline",
+   "detail": "The three baskets of the Pāḷi Canon and their collections, on one page",
+   "url": "https://1drv.ms/b/c/6c1280ffd770ad5b/IQAk_pyUtQywQLqbAIaE_KTlAQDEt8tnDFvIET4BYS-wEAo?e=aD4tuj",
+   "kind": "PDF"
+  },
+  {
+   "title": "Pāḷi Cases with Examples",
+   "detail": "The cases at a glance, each with examples",
+   "url": "https://1drv.ms/b/c/6c1280ffd770ad5b/IQAPbDNauqueT7Qrp7ZLU27kATfx1o0fis8hcGDjVqeXbvY?e=tm3mK3",
+   "kind": "PDF"
+  },
+  {
+   "title": "A New Course in Reading Pāḷi",
+   "detail": "The whole course book, by James W. Gair and W. S. Karunatillake",
+   "url": "@book",
+   "kind": "PDF"
+  },
+  {
+   "title": "Course materials folder",
+   "detail": "All the course files in one place",
+   "url": "@materials",
+   "kind": "Folder"
+  }
+ ]
+}

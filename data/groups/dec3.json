@@ -21,13 +21,34 @@
   "danaStyle": "d"
  },
  "earlier": [],
- "lessons": [],
+ "lessons": [
+  {
+   "n": 1,
+   "date": "2026-12-03",
+   "title": "The Tipiṭaka and the sounds of Pāḷi",
+   "published": true,
+   "recording": "https://us06web.zoom.us/rec/share/KELi7dMHAsVbhmXN57f5O0SoKH-03ObTwvFyooNmsR6_FZzyHlX90u_0U5pS8hTa.v0FBWOKUSsZqg4fj",
+   "items": [
+    {
+     "label": "Tipiṭaka Outline",
+     "detail": "The three baskets of the Pāḷi Canon, on one page",
+     "url": "https://1drv.ms/b/c/6c1280ffd770ad5b/IQAk_pyUtQywQLqbAIaE_KTlAQDEt8tnDFvIET4BYS-wEAo?e=aD4tuj"
+    },
+    {
+     "grammar": "phonetics",
+     "label": "Pāḷi Phonetics: the vowels and the first two rows of consonants"
+    }
+   ],
+   "next": ""
+  }
+ ],
  "notes": {},
  "next": {
-  "n": 1,
+  "n": 2,
   "items": [
    {
-    "grammar": "phonetics"
+    "grammar": "phonetics",
+    "label": "Pāḷi Phonetics: the consonants, from the third row"
    }
   ]
  },
