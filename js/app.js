@@ -1649,9 +1649,13 @@
       pa.addEventListener("pause", () => { if (paBtn) paint(paBtn, false); });
       pa.addEventListener("play", () => { if (paBtn) paint(paBtn, true); });
       $("#main").querySelectorAll(".gram-body table.t-practice").forEach((tb, ti) => {
-        const base = PRAC_AUDIO[ti]; if (!base) return;
+        const base = PRAC_AUDIO[ti];
         [...tb.rows].forEach((tr, ri) => {
-          if (tr.classList.contains("gp-new")) return;   // not recorded yet
+          // small number on the left, counting from 1 in each pair of cases
+          const td = tr.cells[0], row = document.createElement("div"), txt = document.createElement("div"), num = document.createElement("span");
+          row.className = "gp-row"; txt.className = "gp-txt"; num.className = "gp-num"; num.textContent = ri + 1;
+          txt.append(...td.childNodes); row.append(num, txt); td.append(row);
+          if (!base || tr.classList.contains("gp-new")) { row.classList.add("no-play"); return; }   // not recorded yet
           const b = document.createElement("button");
           b.type = "button"; b.className = "gp-play";
           paint(b, false);
@@ -1662,9 +1666,7 @@
             stopAudio();
             paBtn = b; pa.src = src; pa.currentTime = 0; pa.play().catch(() => {});
           };
-          const td = tr.cells[0], row = document.createElement("div"), txt = document.createElement("div");
-          row.className = "gp-row"; txt.className = "gp-txt";
-          txt.append(...td.childNodes); row.append(b, txt); td.append(row);
+          txt.before(b);
         });
       });
       window.addEventListener("hashchange", () => pa.pause(), { once: true });
