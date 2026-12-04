@@ -1210,6 +1210,7 @@
     $("#gmBody").innerHTML = `<div class="eyebrow">${esc(chap)}</div><h2 id="gmTitle">${sec.titleHtml || esc(sec.title)}</h2>
       <div class="gram-body">${sec.html}</div>
       <div class="gm-foot"><a href="#/${state.gid}/grammar/${sec.id}" data-full="1">Open in the grammar guide →</a></div>`;
+    glueGw($("#gmBody"));
     const m = $("#gmodal"), box = $("#gmodal .gmodal-box");
     m.hidden = false; document.body.classList.add("modal-open");
     box.scrollTop = 0;
@@ -1228,6 +1229,19 @@
         }, 120);
       }
     }
+  }
+  // a clickable word and the punctuation right after it stay on one line (no lone full stop on the next line)
+  function glueGw(root) {
+    root.querySelectorAll(".gram-body button.gw").forEach((b) => {
+      const t = b.nextSibling;
+      if (!t || t.nodeType !== 3) return;
+      const m = t.data.match(/^[.,;:!?’”)\]…]+/);
+      if (!m) return;
+      const s = document.createElement("span");
+      s.className = "nw";
+      b.before(s); s.append(b, document.createTextNode(m[0]));
+      t.data = t.data.slice(m[0].length);
+    });
   }
   // the simplified case chart (buddha) as a pop-up, with the rows of the cases being practised marked
   async function openCaseTable(names) {
@@ -1609,6 +1623,7 @@
       try { localStorage.setItem("sd:gscale", steps[i2]); } catch (e) {}
       $("#gmain").style.setProperty("--gs", steps[i2]);
     });
+    glueGw($("#main"));
     // practice sentences: a box beside each one for the student's own translation
     if (sec.id === "practicing-cases") {
       $("#main").querySelectorAll(".gram-body table.t-practice").forEach((tb, ti) => {
@@ -1626,7 +1641,7 @@
       });
       $("#main").querySelector(".gram-body").insertAdjacentHTML("afterbegin", `<p class="gp-note">Write your translation next to each sentence. It’s saved <span class="only-dev">on this device</span><span class="only-acct">to your account</span>.</p>`);
       // Mor's reading of each sentence: a play button beside it (tables with recordings so far)
-      const PRAC_AUDIO = { 0: "cases-1" };
+      const PRAC_AUDIO = { 0: "cases-1", 1: "cases-2", 2: "cases-3", 3: "cases-4" };
       const pa = new Audio(); pa.preload = "none";
       let paBtn = null;
       const paint = (b, on) => { b.classList.toggle("on", on); b.innerHTML = on ? SEG_PAUSE : SEG_PLAY; b.setAttribute("aria-label", on ? "Pause" : "Listen to this sentence"); };
@@ -1646,8 +1661,9 @@
             stopAudio();
             paBtn = b; pa.src = src; pa.currentTime = 0; pa.play().catch(() => {});
           };
-          tr.cells[0].classList.add("has-play");
-          tr.cells[0].prepend(b);
+          const td = tr.cells[0], row = document.createElement("div"), txt = document.createElement("div");
+          row.className = "gp-row"; txt.className = "gp-txt";
+          txt.append(...td.childNodes); row.append(b, txt); td.append(row);
         });
       });
       window.addEventListener("hashchange", () => pa.pause(), { once: true });

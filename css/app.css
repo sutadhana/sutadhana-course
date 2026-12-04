@@ -836,8 +836,10 @@ html.ptr-on, html.ptr-on body{overscroll-behavior-y:contain}
 .gram-body table:has(td.c-yel) tr:first-child td{border-bottom:3px solid color-mix(in srgb,var(--ink) 60%,transparent)}
 .gram-body table:has(td.c-yel) tr:not(:first-child) td{padding-top:12px;padding-bottom:12px}
 /* practising the cases: Mor's reading of each sentence, and the case table link */
-.t-practice td.has-play p{display:inline}
-.gp-play{display:inline-grid;place-items:center;width:30px;height:30px;margin:0 10px 0 0;border-radius:50%;border:1px solid var(--accent);background:var(--surface);color:var(--accent);cursor:pointer;vertical-align:middle;padding:0 0 0 2px;flex:none}
+.gp-row{display:flex;align-items:center;gap:10px}
+.gp-txt{flex:1;min-width:0}
+.gram-body .nw{white-space:nowrap}
+.gp-play{display:inline-grid;place-items:center;width:30px;height:30px;margin:0;border-radius:50%;border:1px solid var(--accent);background:var(--surface);color:var(--accent);cursor:pointer;vertical-align:middle;padding:0 0 0 2px;flex:none}
 .gp-play:hover{background:var(--soft)}
 .gp-play.on{background:var(--accent);color:var(--accent-ink);padding:0}
 .gram-body p.gp-tbl{margin:-.2em 0 .7em}
