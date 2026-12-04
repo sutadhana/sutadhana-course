@@ -1651,6 +1651,7 @@
       $("#main").querySelectorAll(".gram-body table.t-practice").forEach((tb, ti) => {
         const base = PRAC_AUDIO[ti]; if (!base) return;
         [...tb.rows].forEach((tr, ri) => {
+          if (tr.classList.contains("gp-new")) return;   // not recorded yet
           const b = document.createElement("button");
           b.type = "button"; b.className = "gp-play";
           paint(b, false);
