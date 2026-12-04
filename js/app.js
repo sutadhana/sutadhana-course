@@ -1641,7 +1641,7 @@
       });
       $("#main").querySelector(".gram-body").insertAdjacentHTML("afterbegin", `<p class="gp-note">Write your translation next to each sentence. It’s saved <span class="only-dev">on this device</span><span class="only-acct">to your account</span>.</p>`);
       // Mor's reading of each sentence: a play button beside it (tables with recordings so far)
-      const PRAC_AUDIO = { 0: "cases-1", 1: "cases-2", 2: "cases-3", 3: "cases-4" };
+      const PRAC_AUDIO = { 0: "cases-1", 1: "cases-2", 2: "cases-3", 3: "cases-4" }, PRAC_AUDIO_V = 2;
       const pa = new Audio(); pa.preload = "none";
       let paBtn = null;
       const paint = (b, on) => { b.classList.toggle("on", on); b.innerHTML = on ? SEG_PAUSE : SEG_PLAY; b.setAttribute("aria-label", on ? "Pause" : "Listen to this sentence"); };
@@ -1659,7 +1659,8 @@
           const b = document.createElement("button");
           b.type = "button"; b.className = "gp-play";
           paint(b, false);
-          const src = `audio/${base}-${String(ri + 1).padStart(2, "0")}.m4a`;
+          // ?v=: bump PRAC_AUDIO_V whenever a recording is replaced, so browsers don't play a saved old copy
+          const src = `audio/${base}-${String(ri + 1).padStart(2, "0")}.m4a?v=${PRAC_AUDIO_V}`;
           b.onclick = () => {
             if (paBtn === b && !pa.paused) { pa.pause(); return; }
             if (paBtn && paBtn !== b) paint(paBtn, false);
