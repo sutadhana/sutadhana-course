@@ -829,3 +829,18 @@ html.ptr-on, html.ptr-on body{overscroll-behavior-y:contain}
 /* more */
 .morelist{margin-top:18px}
 .morerow .mico{flex:none;width:44px;height:44px;border-radius:12px;background:var(--soft);color:var(--accent);display:grid;place-items:center}
+/* case tables: clearer lines between the rows and columns */
+.gram-body table:has(td.c-yel){border:2px solid color-mix(in srgb,var(--ink) 45%,transparent)}
+.gram-body table:has(td.c-yel) td{border-color:color-mix(in srgb,var(--ink) 28%,transparent)}
+.gram-body table:has(td.c-yel) tr+tr td{border-top:2px solid color-mix(in srgb,var(--ink) 45%,transparent)}
+.gram-body table:has(td.c-yel) tr:first-child td{border-bottom:3px solid color-mix(in srgb,var(--ink) 60%,transparent)}
+.gram-body table:has(td.c-yel) tr:not(:first-child) td{padding-top:12px;padding-bottom:12px}
+/* practising the cases: Mor's reading of each sentence, and the case table link */
+.t-practice td.has-play p{display:inline}
+.gp-play{display:inline-grid;place-items:center;width:30px;height:30px;margin:0 10px 0 0;border-radius:50%;border:1px solid var(--accent);background:var(--surface);color:var(--accent);cursor:pointer;vertical-align:middle;padding:0 0 0 2px;flex:none}
+.gp-play:hover{background:var(--soft)}
+.gp-play.on{background:var(--accent);color:var(--accent-ink);padding:0}
+.gram-body p.gp-tbl{margin:-.2em 0 .7em}
+.gp-tbl a{color:var(--copper);font-weight:600;text-decoration:none;border-bottom:1px solid color-mix(in srgb,var(--copper) 40%,transparent)}
+.gp-tbl a:hover{border-bottom-color:var(--copper)}
+.gp-tbl a span{font-weight:400;margin-right:4px}

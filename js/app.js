@@ -1229,6 +1229,26 @@
       }
     }
   }
+  // the simplified case chart (buddha) as a pop-up, with the rows of the cases being practised marked
+  async function openCaseTable(names) {
+    const gr = await load("grammar/index.json");
+    const sec = gr.sections.find((x) => x.id === "cases");
+    if (!sec) return;
+    const end = sec.html.indexOf("</table></div>");
+    const html = end > 0 ? sec.html.slice(0, end + 14) : sec.html;
+    $("#gmBody").innerHTML = `<div class="eyebrow">Grammar guide</div><h2 id="gmTitle">The case table</h2>
+      <div class="gram-body">${html}</div>
+      <div class="gm-foot"><a href="#/${state.gid}/grammar/cases" data-full="1">Open in the grammar guide →</a></div>`;
+    const m = $("#gmodal"), box = $("#gmodal .gmodal-box");
+    box.querySelectorAll(".gram-body tr").forEach((tr) => {
+      const c = tr.cells[1] && tr.cells[1].textContent.trim().toLowerCase();
+      if (c && names.includes(c)) tr.classList.add("gfocus");
+    });
+    m.hidden = false; document.body.classList.add("modal-open");
+    box.scrollTop = 0;
+    requestAnimationFrame(() => m.classList.add("show"));
+    $("#gmClose").focus({ preventScroll: true });
+  }
   // which cell of a declension table holds this case / number / gender / person
   function tableGrid(table) {
     const grid = [];
@@ -1605,6 +1625,38 @@
         });
       });
       $("#main").querySelector(".gram-body").insertAdjacentHTML("afterbegin", `<p class="gp-note">Write your translation next to each sentence. It’s saved <span class="only-dev">on this device</span><span class="only-acct">to your account</span>.</p>`);
+      // Mor's reading of each sentence: a play button beside it (tables with recordings so far)
+      const PRAC_AUDIO = { 0: "cases-1" };
+      const pa = new Audio(); pa.preload = "none";
+      let paBtn = null;
+      const paint = (b, on) => { b.classList.toggle("on", on); b.innerHTML = on ? SEG_PAUSE : SEG_PLAY; b.setAttribute("aria-label", on ? "Pause" : "Listen to this sentence"); };
+      pa.addEventListener("ended", () => { if (paBtn) paint(paBtn, false); paBtn = null; });
+      pa.addEventListener("pause", () => { if (paBtn) paint(paBtn, false); });
+      pa.addEventListener("play", () => { if (paBtn) paint(paBtn, true); });
+      $("#main").querySelectorAll(".gram-body table.t-practice").forEach((tb, ti) => {
+        const base = PRAC_AUDIO[ti]; if (!base) return;
+        [...tb.rows].forEach((tr, ri) => {
+          const b = document.createElement("button");
+          b.type = "button"; b.className = "gp-play";
+          paint(b, false);
+          const src = `audio/${base}-${String(ri + 1).padStart(2, "0")}.m4a`;
+          b.onclick = () => {
+            if (paBtn === b && !pa.paused) { pa.pause(); return; }
+            if (paBtn && paBtn !== b) paint(paBtn, false);
+            stopAudio();
+            paBtn = b; pa.src = src; pa.currentTime = 0; pa.play().catch(() => {});
+          };
+          tr.cells[0].classList.add("has-play");
+          tr.cells[0].prepend(b);
+        });
+      });
+      window.addEventListener("hashchange", () => pa.pause(), { once: true });
+      // under each case title: the case table, as a pop-up
+      $("#main").querySelectorAll(".gram-body h3.gh-case").forEach((h) => {
+        const names = h.textContent.toLowerCase().match(/nominative|accusative|instrumental|ablative|dative|genitive|locative|vocative/g) || [];
+        h.insertAdjacentHTML("afterend", `<p class="gp-tbl"><a href="#" data-casetbl="${names.join(" ")}"><span aria-hidden="true">▦</span> See the case table</a></p>`);
+      });
+      $("#main").querySelectorAll("a[data-casetbl]").forEach((a) => a.onclick = (e) => { e.preventDefault(); openCaseTable(a.dataset.casetbl.split(" ")); });
     }
     if (sid) window.scrollTo(0, 0);
   }
