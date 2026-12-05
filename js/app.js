@@ -294,7 +294,7 @@
     let idx; try { idx = await load("groups/index.json"); } catch (e) { return; }
     const row = $("#top .top-in"); if (!row || $("#gswitch")) return;
     const d = document.createElement("div"); d.id = "gswitch"; d.className = "gswitch";
-    d.innerHTML = `<span>For Mor:</span>${idx.groups.map((x) => `<a href="#/${esc(x.id)}"${x.id === state.gid ? ' aria-current="page"' : ""}>${esc(x.name)}</a>`).join("")}`;
+    d.innerHTML = `${idx.groups.map((x) => `<a href="#/${esc(x.id)}"${x.id === state.gid ? ' aria-current="page"' : ""}>${esc(x.name)}</a>`).join("")}`;
     row.appendChild(d);
   }
   addEventListener("sdauth", paintSwitch);
