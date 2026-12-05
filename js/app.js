@@ -713,7 +713,6 @@
   const SEG_PLAY =`<svg width="12" height="12" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><polygon points="7 4 20 12 7 20 7 4"/></svg>`;
   const SEG_PAUSE = `<svg width="12" height="12" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><rect x="6" y="4" width="4" height="16" rx="1"/><rect x="14" y="4" width="4" height="16" rx="1"/></svg>`;
   function listenBar(t, lines) {
-    const lp = lines && store.get("sd:lineloop", false);
     return `<div class="listen${lines ? " has-lines" : ""}" id="listen">
       <div class="lrow">
       <button class="lplay" id="lplay" aria-label="Play Mor’s reading">${PLAY_SVG}</button>
@@ -723,8 +722,6 @@
       </div>
       <button class="chip lspeed" id="lspeed" aria-label="Playback speed">${getSpeed()}×</button>
       </div>
-      ${lines ? `<div class="lmodes"><button class="chip lchip" id="lineLoop" type="button" aria-pressed="${lp}">Repeat</button>
-        <span class="lhint">Each passage also has its own <b>Listen</b>\u00a0button.</span></div>` : ""}
     </div>`;
   }
   /* Mor's reading.  With read-along data (segs: [passage, first token, last token, start s, end s]
@@ -823,11 +820,7 @@
     function tick() {
       if (state.audio !== a) return;
       if (stopAt != null && a.currentTime >= stopAt) {
-        const r = only; stopAt = null; a.pause();
-        if (store.get("sd:lineloop", false) && r) {   // "Repeat": the same line or box again, after a short breath
-          clearTimeout(waitT);
-          waitT = setTimeout(() => { if (state.audio === a && only === r && a.paused) playRange(r); }, 900);
-        }
+        stopAt = null; a.pause();
       }
       paint(); light(segAt(a.currentTime));
       if (!a.paused) raf = requestAnimationFrame(tick);
@@ -835,7 +828,10 @@
     function playRange(r) {   // r = {a: first line, b: last line, box: passage or undefined}
       if (!loaded || state.audio !== a) return;
       clearTimeout(waitT);
-      only = r; stopAt = segs[r.b][4] + 0.12;
+      // play on to just before the next passage begins (the timings' end of a line can come too early
+      // and cut off the last word); the last passage plays to the end of the recording
+      const nx = segs[r.b + 1];
+      only = r; stopAt = nx ? Math.max(segs[r.b][4] + 0.12, nx[3] - 0.25) : null;
       a.currentTime = Math.max(0, segs[r.a][3] - 0.08);
       a.playbackRate = getSpeed(); a.play().catch(() => {});
     }
@@ -878,12 +874,6 @@
       if (only && !a.paused && only.a === r.a && only.b === r.b && only.box === r.box) { a.pause(); clearTimeout(waitT); return; }
       request(r);
     });
-    const lp = $("#lineLoop");
-    lp.onclick = () => {
-      const on = lp.getAttribute("aria-pressed") !== "true";
-      lp.setAttribute("aria-pressed", on); store.set("sd:lineloop", on);
-      if (!on) clearTimeout(waitT);
-    };
   }
 
   // where a new sentence should start on its own line: after . ? ! — but not around
@@ -954,6 +944,16 @@
         });
         close(); }
       let lead = "";   // an opening quote just before a read-along line goes inside it, after its play button
+      // each read-along line ends on its last word (timings sometimes name the comma after it),
+      // so every line closes and only the line being read lights up
+      const lineEnd = {};
+      (sync || []).forEach(([sp, a, b], k) => {
+        if (sp !== pi) return;
+        let e = Math.min(b, p.t.length - 1);
+        while (e > a && !(p.t[e] && p.t[e].length > 1)) e--;
+        lineEnd[e] = k;
+      });
+      let open = false;
       const toks = p.t.map((tok, ti) => {
         if (tok.length < 2) {
           let s = tok[0];
@@ -970,11 +970,11 @@
         const wn = notes.find((n) => n.p === pi && n.w && n.w.toLowerCase() === tok[1]);
         let html = `<span class="${cls}" role="button" tabindex="0" data-k="${esc(tok[1])}" data-p="${pi}" data-t="${ti}" lang="pi">${esc(tok[0])}</span>${wn ? `<button class="nmark" data-note="${esc(wn.text)}" aria-label="Teacher’s note">i</button>` : ""}`;
         // a line of the reading: its play button stays with its first word
-        const sa = segStart[pi + ":" + ti], sb = segEnd[pi + ":" + ti];
-        if (sa != null) { html = `<span class="rline" data-s="${sa}">${lead ? `<span class="punct">${esc(lead)}</span>` : ""}${html}`; lead = ""; }
-        if (sb != null) html += `</span>`;
+        const sa = segStart[pi + ":" + ti], sb = lineEnd[ti];
+        if (sa != null) { html = `${open ? "</span>" : ""}<span class="rline" data-s="${sa}">${lead ? `<span class="punct">${esc(lead)}</span>` : ""}${html}`; lead = ""; open = true; }
+        if (sb != null && open) { html += `</span>`; open = false; }
         return html;
-      }).join("");
+      }).join("") + (open ? "</span>" : "");
       const out = item && !inRange(item, pi);
       const mark = item && item.to && pi === item.to ? `<div class="stopmark"><span>We stopped here in Lesson ${lesson.n}</span></div>`
         : item && item.from && pi === item.from - 1 ? `<div class="stopmark start" id="pickup"><span>${upcoming ? "We pick up here next lesson" : "Picking up here in Lesson " + lesson.n}</span></div>` : "";
