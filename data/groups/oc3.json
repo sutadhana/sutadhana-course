@@ -247,20 +247,36 @@
     }
    ],
    "next": ""
+  },
+  {
+   "n": 18,
+   "date": "2026-12-05",
+   "title": "Happiness and the Triple Gem",
+   "published": true,
+   "items": [
+    {
+     "text": "ncrp-4-2-3"
+    },
+    {
+     "text": "ws1-tiratana-vandana",
+     "to": 2
+    },
+    {
+     "label": "The Triple Gem",
+     "detail": "The qualities of the Buddha, Dhamma and Saṅgha, with translations and explanations from the Visuddhimagga",
+     "url": "https://learn.sutadhana.com/files/tiratanaguna.pdf"
+    }
+   ],
+   "next": ""
   }
  ],
  "notes": {},
  "next": {
-  "n": 18,
+  "n": 19,
   "items": [
    {
-    "text": "ncrp-4-2-3"
-   },
-   {
-    "text": "ws1-tiratana-vandana"
-   },
-   {
-    "text": "ncrp-5-1-3"
+    "text": "ws1-tiratana-vandana",
+    "from": 3
    }
   ]
  },
