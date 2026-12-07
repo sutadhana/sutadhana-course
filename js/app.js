@@ -77,6 +77,7 @@
           if (tok.length > 1) wordKeys(t.words[tok[1]]).forEach((k) => out.add(k));
         }));
       }
+      for (const r of l.review || []) out.add(r.lemma.toLowerCase() + "|" + formKind(r.label));
     }
     return (seenCache[key] = out);
   }
@@ -197,6 +198,15 @@
           }
         }));
       }
+      // words from the grammar guide (practice sentences, conjugation tables) given with the lesson:
+      // review: [{ lemma, meaning, form, label, line, ctx, ref, parse }] (same card ids as the texts use)
+      for (const r of l.review || []) {
+        const base = { lesson: l.n, lemma: r.lemma, form: r.form || r.lemma, ctx: r.ctx || "", line: r.line || r.form || r.lemma, ref: r.ref || "Grammar guide" };
+        const mid = "m:" + r.lemma;
+        if (r.meaning && !cards.has(mid)) cards.set(mid, { id: mid, kind: "meaning", meaning: r.meaning, ...base });
+        const pid = "p:" + (r.form || "").toLowerCase() + "|" + r.label;
+        if (r.parse && r.label && !cards.has(pid)) cards.set(pid, { id: pid, kind: "parse", label: r.label, meaning: r.meaning, ...base });
+      }
     }
     return [...cards.values()];
   }
@@ -219,10 +229,10 @@
   const KEY_WORDS = 20;
   const nextDeckCache = {};
   async function nextDeck(g, nx) {
-    const key = [g.id, nx.n, JSON.stringify(nx.items), state.dataVersion, PREVIEW].join("|");
+    const key = [g.id, nx.n, JSON.stringify(nx.items), JSON.stringify(nx.review || []), state.dataVersion, PREVIEW].join("|");
     if (nextDeckCache[key]) return nextDeckCache[key];
     const before = new Set((await buildDeck(visibleLessons(g).filter((l) => l.n < nx.n))).map((c) => c.id));
-    const deck = (await buildDeck([{ n: nx.n, items: nx.items }])).filter((c) => !before.has(c.id));
+    const deck = (await buildDeck([{ n: nx.n, items: nx.items, review: nx.review }])).filter((c) => !before.has(c.id));
     return (nextDeckCache[key] = await orderDeck(deck, false));
   }
   const keyDeck = (deck) => deck.filter((k) => k.kind === "meaning").slice(0, KEY_WORDS);
@@ -1105,9 +1115,12 @@
   const pop = () => $("#pop");
   function showPop(btn) {
     const p = pop();
-    p.innerHTML = btn.classList.contains("gw") ? `<span class="lbl pl" lang="pi">${esc(btn.dataset.label)}</span>${esc(btn.dataset.note)}` : `<span class="lbl">${esc(btn.dataset.label || "Mor’s note")}</span>${esc(btn.dataset.note)}`;
+    const isGw = btn.classList.contains("gw");
+    // practice-sentence words: the Pāḷi word large and bold, its English in brackets below
+    p.innerHTML = isGw ? `<span class="gw-pl" lang="pi">${esc(btn.dataset.label)}</span><span class="gw-en">(${esc(btn.dataset.note)})</span>` : `<span class="lbl">${esc(btn.dataset.label || "Mor’s note")}</span>${esc(btn.dataset.note)}`;
+    p.classList.toggle("gwpop", isGw);
     p.hidden = false;
-    const r = btn.getBoundingClientRect(), pw = Math.min(320, innerWidth - 24);
+    const r = btn.getBoundingClientRect(), pw = Math.min(isGw ? 420 : 320, innerWidth - 24);
     p.style.maxWidth = pw + "px";
     let left = Math.min(Math.max(12, r.left - 20), innerWidth - pw - 12);
     p.style.left = left + "px";
@@ -1244,15 +1257,16 @@
     });
   }
   // the simplified case chart (buddha) as a pop-up, with the rows of the cases being practised marked
-  async function openCaseTable(names) {
+  // also the present tense of gacchati (the first table of the verb conjugation section), the same way
+  async function openCaseTable(names, secId = "cases", title = "The case table") {
     const gr = await load("grammar/index.json");
-    const sec = gr.sections.find((x) => x.id === "cases");
+    const sec = gr.sections.find((x) => x.id === secId);
     if (!sec) return;
     const end = sec.html.indexOf("</table></div>");
     const html = end > 0 ? sec.html.slice(0, end + 14) : sec.html;
-    $("#gmBody").innerHTML = `<div class="eyebrow">Grammar guide</div><h2 id="gmTitle">The case table</h2>
+    $("#gmBody").innerHTML = `<div class="eyebrow">Grammar guide</div><h2 id="gmTitle">${title}</h2>
       <div class="gram-body">${html}</div>
-      <div class="gm-foot"><a href="#/${state.gid}/grammar/cases" data-full="1">Open in the grammar guide →</a></div>`;
+      <div class="gm-foot"><a href="#/${state.gid}/grammar/${secId}" data-full="1">Open in the grammar guide →</a></div>`;
     const m = $("#gmodal"), box = $("#gmodal .gmodal-box");
     box.querySelectorAll(".gram-body tr").forEach((tr) => {
       const c = tr.cells[1] && tr.cells[1].textContent.trim().toLowerCase();
@@ -1674,9 +1688,10 @@
       // under each case title: the case table, as a pop-up
       $("#main").querySelectorAll(".gram-body h3.gh-case").forEach((h) => {
         const names = h.textContent.toLowerCase().match(/nominative|accusative|instrumental|ablative|dative|genitive|locative|vocative/g) || [];
-        h.insertAdjacentHTML("afterend", `<p class="gp-tbl"><a href="#" data-casetbl="${names.join(" ")}"><span aria-hidden="true">▦</span> See the case table</a></p>`);
+        h.insertAdjacentHTML("afterend", `<p class="gp-tbl"><a href="#" data-casetbl="${names.join(" ")}"><span aria-hidden="true">▦</span> See the case table</a><a href="#" data-conjtbl="1"><span aria-hidden="true">▦</span> See the verb gacchati</a></p>`);
       });
       $("#main").querySelectorAll("a[data-casetbl]").forEach((a) => a.onclick = (e) => { e.preventDefault(); openCaseTable(a.dataset.casetbl.split(" ")); });
+      $("#main").querySelectorAll("a[data-conjtbl]").forEach((a) => a.onclick = (e) => { e.preventDefault(); openCaseTable([], "present", "The present tense: gacchati"); });
     }
     if (sid) window.scrollTo(0, 0);
   }

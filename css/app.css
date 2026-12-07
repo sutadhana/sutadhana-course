@@ -848,3 +848,14 @@ html.ptr-on, html.ptr-on body{overscroll-behavior-y:contain}
 .gp-tbl a{color:var(--copper);font-weight:600;text-decoration:none;border-bottom:1px solid color-mix(in srgb,var(--copper) 40%,transparent)}
 .gp-tbl a:hover{border-bottom-color:var(--copper)}
 .gp-tbl a span{font-weight:400;margin-right:4px}
+/* Emphasis that is unmistakably bold: Calibri Light has no real bold (browsers only thicken it a little),
+   so bold words and endings use the regular Calibri family's bold. Titles keep their own weight. */
+:root{--bold:Calibri,"Carlito","Segoe UI",system-ui,sans-serif}
+.gram-body b,.gram-body strong,.gram-body td.gcell,.s-lemma b,.q-line b,.q-line .w.tgt{font-family:var(--bold);font-weight:800}
+.gram-body .ttl b,.gram-body .gex-h b{font-family:inherit;font-weight:700}
+/* practice-sentence words: a bigger pop-up, the Pāḷi word bold, its English in brackets */
+.pop.gwpop{font-size:1.3rem;line-height:1.4;padding:14px 18px;border-radius:14px}
+.gwpop .gw-pl{display:block;font-family:var(--bold);font-weight:800;font-size:1.12em;margin-bottom:2px}
+.gwpop .gw-en{display:block}
+/* the case table and gacchati links side by side, wrapping on phones */
+.gram-body p.gp-tbl{display:flex;flex-wrap:wrap;gap:6px 22px}

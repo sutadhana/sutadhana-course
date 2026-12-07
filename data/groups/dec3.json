@@ -40,15 +40,183 @@
     }
    ],
    "next": ""
+  },
+  {
+   "n": 2,
+   "date": "2026-12-07",
+   "title": "The sounds of Pāḷi, the present tense and the cases",
+   "published": true,
+   "items": [
+    {
+     "grammar": "phonetics",
+     "label": "Pāḷi Phonetics: the consonants, from the third row"
+    },
+    {
+     "grammar": "present",
+     "label": "Verb Conjugation (Present Tense Indicative)"
+    },
+    {
+     "grammar": "cases",
+     "label": "The Case System – Noun Inflection"
+    },
+    {
+     "grammar": "practicing-cases",
+     "label": "Practicing the Cases: nominative & accusative, sentences 1–2"
+    }
+   ],
+   "next": "",
+   "review": [
+    {
+     "lemma": "purisa",
+     "meaning": "person",
+     "form": "puriso",
+     "label": "masculine noun · nominative singular",
+     "line": "puriso gāmaṃ gacchati.",
+     "ctx": "a person (the subject)",
+     "ref": "Practicing the Cases",
+     "parse": true
+    },
+    {
+     "lemma": "gāma",
+     "meaning": "village",
+     "form": "gāmaṃ",
+     "label": "masculine noun · accusative singular",
+     "line": "puriso gāmaṃ gacchati.",
+     "ctx": "to the village (the object)",
+     "ref": "Practicing the Cases",
+     "parse": true
+    },
+    {
+     "lemma": "gacchati",
+     "meaning": "goes",
+     "form": "gacchati",
+     "label": "verb · present, 3rd person singular",
+     "line": "puriso gāmaṃ gacchati.",
+     "ctx": "goes",
+     "ref": "Practicing the Cases",
+     "parse": true
+    },
+    {
+     "lemma": "buddha",
+     "meaning": "the Buddha, the Awakened One",
+     "form": "Buddho",
+     "label": "masculine noun · nominative singular",
+     "line": "Buddho Ānandaṃ āmanteti.",
+     "ctx": "the Buddha (the subject)",
+     "ref": "Practicing the Cases",
+     "parse": true
+    },
+    {
+     "lemma": "ānanda",
+     "meaning": "Ānanda, the Buddha’s attendant",
+     "form": "Ānandaṃ",
+     "label": "masculine noun · accusative singular",
+     "line": "Buddho Ānandaṃ āmanteti.",
+     "ctx": "Ānanda (the object)",
+     "ref": "Practicing the Cases",
+     "parse": true
+    },
+    {
+     "lemma": "āmanteti",
+     "meaning": "calls; invites",
+     "form": "āmanteti",
+     "label": "verb · present, 3rd person singular",
+     "line": "Buddho Ānandaṃ āmanteti.",
+     "ctx": "calls",
+     "ref": "Practicing the Cases",
+     "parse": true
+    },
+    {
+     "lemma": "passati",
+     "meaning": "sees",
+     "form": "passati",
+     "label": "verb · present, 3rd person singular",
+     "line": "so passati.",
+     "ctx": "he sees",
+     "ref": "Verb Conjugation"
+    },
+    {
+     "lemma": "so",
+     "meaning": "he",
+     "form": "so",
+     "label": "pronoun · masculine nominative singular",
+     "line": "so gacchati.",
+     "ctx": "he goes",
+     "ref": "Verb Conjugation"
+    },
+    {
+     "lemma": "sā",
+     "meaning": "she",
+     "form": "sā",
+     "label": "pronoun · feminine nominative singular",
+     "line": "sā gacchati.",
+     "ctx": "she goes",
+     "ref": "Verb Conjugation"
+    },
+    {
+     "lemma": "te",
+     "meaning": "they (masculine)",
+     "form": "te",
+     "label": "pronoun · masculine nominative plural",
+     "line": "te gacchanti.",
+     "ctx": "they go",
+     "ref": "Verb Conjugation"
+    },
+    {
+     "lemma": "tā",
+     "meaning": "they (feminine)",
+     "form": "tā",
+     "label": "pronoun · feminine nominative plural",
+     "line": "tā gacchanti.",
+     "ctx": "they go",
+     "ref": "Verb Conjugation"
+    },
+    {
+     "lemma": "tvaṃ",
+     "meaning": "you (one person)",
+     "form": "tvaṃ",
+     "label": "pronoun, 2nd person · nominative singular",
+     "line": "tvaṃ gacchasi.",
+     "ctx": "you go",
+     "ref": "Verb Conjugation"
+    },
+    {
+     "lemma": "tumhe",
+     "meaning": "you (all)",
+     "form": "tumhe",
+     "label": "pronoun, 2nd person · nominative plural",
+     "line": "tumhe gacchatha.",
+     "ctx": "you (all) go",
+     "ref": "Verb Conjugation"
+    },
+    {
+     "lemma": "ahaṃ",
+     "meaning": "I",
+     "form": "ahaṃ",
+     "label": "pronoun, 1st person · nominative singular",
+     "line": "ahaṃ gacchāmi.",
+     "ctx": "I go",
+     "ref": "Verb Conjugation"
+    },
+    {
+     "lemma": "mayaṃ",
+     "meaning": "we",
+     "form": "mayaṃ",
+     "label": "pronoun, 1st person · nominative plural",
+     "line": "mayaṃ gacchāma.",
+     "ctx": "we go",
+     "ref": "Verb Conjugation"
+    }
+   ]
   }
  ],
  "notes": {},
  "next": {
-  "n": 2,
+  "n": 3,
   "items": [
    {
-    "grammar": "phonetics",
-    "label": "Pāḷi Phonetics: the consonants, from the third row"
+    "grammar": "practicing-cases",
+    "label": "Practicing the Cases: nominative & accusative, from sentence 3"
    }
   ]
  },
