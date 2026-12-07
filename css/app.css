@@ -849,8 +849,8 @@ html.ptr-on, html.ptr-on body{overscroll-behavior-y:contain}
 .gp-tbl a:hover{border-bottom-color:var(--copper)}
 .gp-tbl a span{font-weight:400;margin-right:4px}
 /* Emphasis that is unmistakably bold: Calibri Light has no real bold (browsers only thicken it a little),
-   so bold words and endings use the regular Calibri family's bold. Titles keep their own weight. */
-:root{--bold:Calibri,"Carlito","Segoe UI",system-ui,sans-serif}
+   so bold words and endings use Carlito bold (the Calibri look, loaded with the page, so it is bold on every device). Titles keep their own weight. */
+:root{--bold:"Carlito",Calibri,"Segoe UI",system-ui,sans-serif}
 .gram-body b,.gram-body strong,.gram-body td.gcell,.s-lemma b,.q-line b,.q-line .w.tgt{font-family:var(--bold);font-weight:800}
 .gram-body .ttl b,.gram-body .gex-h b{font-family:inherit;font-weight:700}
 /* practice-sentence words: a bigger pop-up, the Pāḷi word bold, its English in brackets */
