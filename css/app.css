@@ -854,7 +854,7 @@ html.ptr-on, html.ptr-on body{overscroll-behavior-y:contain}
 .gram-body b,.gram-body strong,.gram-body td.gcell,.s-lemma b,.q-line b,.q-line .w.tgt{font-family:var(--bold);font-weight:800}
 .gram-body .ttl b,.gram-body .gex-h b{font-family:inherit;font-weight:700}
 /* practice-sentence words: a bigger pop-up, the Pāḷi word bold, its English in brackets */
-.pop.gwpop{font-size:1.3rem;line-height:1.4;padding:14px 18px;border-radius:14px}
+.pop.gwpop{font-size:1.5rem;line-height:1.4;padding:16px 20px;border-radius:14px}
 .gwpop .gw-pl{display:block;font-family:var(--bold);font-weight:800;font-size:1.12em;margin-bottom:2px}
 .gwpop .gw-en{display:block}
 /* the case table and gacchati links side by side, wrapping on phones */
