@@ -1688,7 +1688,7 @@
       // under each case title: the case table, as a pop-up
       $("#main").querySelectorAll(".gram-body h3.gh-case").forEach((h) => {
         const names = h.textContent.toLowerCase().match(/nominative|accusative|instrumental|ablative|dative|genitive|locative|vocative/g) || [];
-        h.insertAdjacentHTML("afterend", `<p class="gp-tbl"><a href="#" data-casetbl="${names.join(" ")}"><span aria-hidden="true">▦</span> See the case table</a><a href="#" data-conjtbl="1"><span aria-hidden="true">▦</span> See the verb gacchati</a></p>`);
+        h.insertAdjacentHTML("afterend", `<p class="gp-tbl"><a href="#" data-casetbl="${names.join(" ")}"><span aria-hidden="true">▦</span> See the case table</a><a href="#" data-conjtbl="1"><span aria-hidden="true">▦</span> See the verb conjugation <small class="gp-sub">(present tense)</small></a></p>`);
       });
       $("#main").querySelectorAll("a[data-casetbl]").forEach((a) => a.onclick = (e) => { e.preventDefault(); openCaseTable(a.dataset.casetbl.split(" ")); });
       $("#main").querySelectorAll("a[data-conjtbl]").forEach((a) => a.onclick = (e) => { e.preventDefault(); openCaseTable([], "present", "The present tense: gacchati"); });

@@ -859,3 +859,4 @@ html.ptr-on, html.ptr-on body{overscroll-behavior-y:contain}
 .gwpop .gw-en{display:block}
 /* the case table and gacchati links side by side, wrapping on phones */
 .gram-body p.gp-tbl{display:flex;flex-wrap:wrap;gap:6px 22px}
+.gp-tbl a small.gp-sub{font-size:.8em;font-weight:400}
