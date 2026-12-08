@@ -209,33 +209,15 @@
     }
    ],
    "recording": "https://us06web.zoom.us/rec/share/dC8sPIJwzIffhIvanyybpKgCg-qZDknHKzs1UnQk9htUVYSAKr_GWVjsymMugbo.zXpT1hJ7p7Ci12Xk"
-  },
-  {
-   "n": 3,
-   "date": "2026-12-08",
-   "title": "Homage to the Triple Gem and the Shopkeeper",
-   "published": true,
-   "recording": "https://us06web.zoom.us/rec/share/bNqQooDJyxyRrbcGArRcPJ2ozim3Kea5etaLdC_e6uHIQaKGAERinEoPbe-RUjiG.3DoTbLw6-mkvO3tO",
-   "items": [
-    {
-     "text": "ws1-tiratana-vandana"
-    },
-    {
-     "text": "ncrp-2-1-2"
-    }
-   ],
-   "next": ""
   }
  ],
  "notes": {},
  "next": {
-  "n": 4,
+  "n": 3,
   "items": [
    {
-    "text": "ncrp-5-1-3"
-   },
-   {
-    "text": "ws1-kn5-16"
+    "grammar": "practicing-cases",
+    "label": "Practicing the Cases: nominative & accusative, from sentence 3"
    }
   ]
  },
