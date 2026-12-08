@@ -322,8 +322,8 @@ main:focus{outline:none}
 .lmain .num{flex:none;width:52px;text-align:center}
 .lmain .num small{display:block;font-size:.7rem;letter-spacing:.1em;color:var(--muted)}
 .lmain .num b{display:block;font-size:1.7rem;font-weight:400;line-height:1}
-.lmain .t{flex:1;min-width:0}.lmain .t b{display:block;font-weight:400;font-size:1.25rem;line-height:1.25}
-.lmain .t span{display:block;color:var(--muted);font-size:.98rem}
+.lmain .t{flex:1;min-width:0}.lmain .t b{display:block;font-weight:400;font-size:1.25rem;line-height:1.25;text-wrap:balance}
+.lmain .t span{display:block;color:var(--muted);font-size:.98rem;text-wrap:balance}
 .lmain .meta{flex:none;text-align:right;color:var(--muted);font-size:.9rem;line-height:1.4}
 .lmain .arr{flex:none;color:var(--accent);font-size:1.4rem}
 .recbtn{flex:none;border:0;cursor:pointer;font:inherit;display:inline-flex;align-items:center;justify-content:center;gap:8px;margin:0 16px 0 0;padding:9px 16px;min-height:44px;border-radius:999px;background:var(--accent);color:var(--accent-ink);text-decoration:none;font-size:1rem}
