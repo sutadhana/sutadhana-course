@@ -27,19 +27,19 @@ const PIV=[298,140];
 function rot(p,deg,w=1){const a=-deg*w*Math.PI/180,dx=p[0]-PIV[0],dy=p[1]-PIV[1];
   return [PIV[0]+dx*Math.cos(a)-dy*Math.sin(a),PIV[1]+dx*Math.sin(a)+dy*Math.cos(a)]}
 const G=[
- {id:"guttural",name:"Guttural",pali:"kaṇṭhaja",c:"#7a55b0",L:"k kh g gh ṅ",spot:[214,156],
+ {id:"guttural",name:"Guttural",pali:"kaṇṭhaja",c:"#2d302e",L:"k kh g gh ṅ",spot:[214,156],
   txt:"The <b>back (root) of the tongue</b> rises at the very back of the mouth, by the throat, and presses against the <b>soft palate</b>. The tip stays down.",
   lab:[["back of the tongue",[214,172],[176,236],"middle"],["soft palate",[246,148],[262,104],"middle"]]},
- {id:"palatal",name:"Palatal",pali:"tāluja",c:"#178f7d",L:"c ch j jh ñ",spot:[170,148],
+ {id:"palatal",name:"Palatal",pali:"tāluja",c:"#2d302e",L:"c ch j jh ñ",spot:[170,148],
   txt:"The <b>middle of the tongue</b> rises and presses against the <b>hard palate</b>. The tip stays behind the lower teeth.",
   lab:[["middle of the tongue",[176,164],[176,236],"middle"],["hard palate",[176,145],[176,104],"middle"]]},
- {id:"retroflex",name:"Retroflex",pali:"muddhaja",c:"#c4660f",L:"ṭ ṭh ḍ ḍh ṇ",spot:[134,152],
+ {id:"retroflex",name:"Retroflex",pali:"muddhaja",c:"#2d302e",L:"ṭ ṭh ḍ ḍh ṇ",spot:[134,152],
   txt:"The <b>tip curls up and back</b> and touches the roof, just <b>behind the gum ridge</b>.",
   lab:[["tip curled back",[128,176],[176,236],"middle"],["roof, behind the gum ridge",[140,146],[176,104],"middle"]]},
- {id:"dental",name:"Dental",pali:"dantaja",c:"#2a66b8",L:"t th d dh n",spot:[87,194],
+ {id:"dental",name:"Dental",pali:"dantaja",c:"#2d302e",L:"t th d dh n",spot:[87,194],
   txt:"The <b>tip of the tongue</b> touches the <b>back of the upper front teeth</b>, right at their edge.",
   lab:[["tip of the tongue",[96,197],[150,236],"middle"],["upper teeth",[90,172],[124,104],"middle"]]},
- {id:"labial",name:"Labial",pali:"oṭṭhaja",c:"#c23a66",L:"p ph b bh m",spot:[62,196],
+ {id:"labial",name:"Labial",pali:"oṭṭhaja",c:"#2d302e",L:"p ph b bh m",spot:[62,196],
   txt:"<b>Both lips</b> close and press together. The tongue rests.",
   lab:[["lips",[56,196],[40,250],"middle"]]}
 ];
@@ -136,7 +136,7 @@ function render(c,st,now){
   c.qa(".jaw").forEach(e=>e.setAttribute("transform",`rotate(${(-s.jaw).toFixed(2)} ${PIV[0]} ${PIV[1]})`));
   c.q(".lo").setAttribute("transform",`translate(0,${(-4.2*s.lip).toFixed(2)})`);
   c.q(".up").setAttribute("transform",`translate(0,${(2.2*s.lip).toFixed(2)})`);
-  const pulse=.78+.22*Math.sin(now/170);
+  const pulse=now?.78+.22*Math.sin(now/170):1;
   c.q(".glow").setAttribute("opacity",(h*pulse).toFixed(2));
   c.q(".dot").setAttribute("opacity",h.toFixed(2));
   const lb=c.q(".labs"); if(lb) lb.setAttribute("opacity",(.25+.75*h).toFixed(2));
@@ -178,7 +178,7 @@ function openPanel(i){
   }
   if(cur) live.delete(cur);
   const pali={guttural:"kaṇṭhaja",palatal:"tāluja",retroflex:"muddhaja",dental:"dantaja",labial:"oṭṭhaja"}[g.id];
-  panel.style.setProperty("--mc",g.c);
+
   panel.innerHTML=`<div class="mth-head"><div><b class="mth-p">${pali}</b><span class="mth-e">${g.name.toLowerCase()}</span></div>
     <button type="button" class="mth-x" aria-label="Close">×</button></div>
     <div class="mth-big">${svgFor(g,"26 74 284 252",true)}</div>
@@ -210,18 +210,17 @@ function enhance(){
       const k=ROWS[(r.cells[0].querySelector("p")||{}).textContent?.trim()];
       if(k!==undefined){
         const g=G[k];
-        td.innerHTML=`<button type="button" class="mth-btn" data-k="${k}" aria-label="${g.name}: show how it is made" style="--mc:${g.c}">${svgFor(g,"36 112 222 156",false)}<span class="mth-zoom" aria-hidden="true"><svg viewBox="0 0 16 16"><path d="M9.5 2.5h4v4M13.5 2.5 9 7M6.5 13.5h-4v-4M2.5 13.5 7 9" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg></span></button>`;
+        td.innerHTML=`<button type="button" class="mth-btn" data-k="${k}" aria-label="${g.name}: show how it is made">${svgFor(g,"36 112 222 156",false)}<span class="mth-zoom" aria-hidden="true"><svg viewBox="0 0 16 16"><path d="M9.5 2.5h4v4M13.5 2.5 9 7M6.5 13.5h-4v-4M2.5 13.5 7 9" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg></span></button>`;
         // on a phone the table scrolls sideways, so a second picture sits under the group's name
         const name=r.cells[0]; const sm=document.createElement("div"); sm.className="mth-in";
-        sm.innerHTML=td.innerHTML; name.appendChild(sm);
+        sm.innerHTML=td.innerHTML.replace(/<svg viewBox="36[\s\S]*?<\/svg><span/, svgFor(g,"36 112 222 156",false)+"<span"); name.appendChild(sm);
         [td.firstChild,sm.firstChild].forEach(b=>{
           b.onclick=()=>{ if(b.classList.contains("on")) closePanel(); else openPanel(k); };
-          const c=mk(b,g); c.off=k*.35; live.add(c); io.observe(b);
+          render(mk(b,g),{s:C[g.id],h:1,v:0},0);   // still picture at the closure; only the large one moves
         });
       }
       r.appendChild(td);
     });
-    go();
   });
 }
 const main=document.getElementById("main");

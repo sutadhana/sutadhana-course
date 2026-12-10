@@ -861,15 +861,16 @@ html.ptr-on, html.ptr-on body{overscroll-behavior-y:contain}
 .gram-body p.gp-tbl{display:flex;flex-wrap:wrap;gap:6px 22px}
 .gp-tbl a small.gp-sub{font-size:.8em;font-weight:400}
 /* mouth diagrams beside the consonant table (js/mouth.js) */
-.gram-body td.mth-td{border:0;background:transparent;padding:3px 0 3px 12px;vertical-align:middle}
-.mth-btn{position:relative;display:block;width:86px;padding:0;border:1.5px solid var(--line);border-radius:12px;overflow:hidden;background:#fbfaf8;cursor:zoom-in;transition:transform .15s,box-shadow .15s,border-color .15s}
+.gram-body table.mth-tbl{background:transparent}.gram-body table.mth-tbl td{background:var(--surface)}
+.gram-body table.mth-tbl td.mth-td{border:0;background:transparent;padding:1px 0 1px 12px;vertical-align:middle}
+.mth-btn{--mc:var(--ink);position:relative;display:block;width:112px;padding:0;border:1.5px solid var(--line);border-radius:12px;overflow:hidden;background:transparent;cursor:zoom-in;transition:transform .15s,box-shadow .15s,border-color .15s}
 .mth-btn>svg{display:block;width:100%;height:auto}
 .mth-btn:hover{transform:scale(1.06);box-shadow:0 6px 16px -8px rgba(0,0,0,.35);border-color:var(--mc)}
 .mth-btn:focus-visible{outline:3px solid var(--mc);outline-offset:2px}
 .mth-btn.on{border-color:var(--mc);box-shadow:0 0 0 2px var(--mc)}
-.mth-zoom{position:absolute;right:4px;bottom:4px;width:20px;height:20px;border-radius:50%;background:var(--mc);color:#fff;display:grid;place-items:center;box-shadow:0 1px 3px rgba(0,0,0,.3)}
+.mth-zoom{position:absolute;right:4px;bottom:4px;width:21px;height:21px;border-radius:50%;background:var(--ink);color:var(--bg);display:grid;place-items:center;box-shadow:0 1px 3px rgba(0,0,0,.3)}
 .mth-zoom svg{width:12px;height:12px}
-.mth-panel{position:fixed;top:16px;right:16px;bottom:16px;left:55%;z-index:40;background:var(--surface);border:1px solid var(--line);border-radius:20px;box-shadow:0 24px 60px -24px rgba(0,0,0,.45);padding:16px 18px;display:flex;flex-direction:column;gap:10px;opacity:0;transform:translateX(24px);transition:opacity .2s,transform .2s;overflow:auto}
+.mth-panel{--mc:var(--ink);position:fixed;top:16px;right:16px;bottom:16px;left:55%;z-index:40;background:var(--surface);border:1px solid var(--line);border-radius:20px;box-shadow:0 24px 60px -24px rgba(0,0,0,.45);padding:16px 18px;display:flex;flex-direction:column;gap:10px;opacity:0;transform:translateX(24px);transition:opacity .2s,transform .2s;overflow:auto}
 .mth-panel.on{opacity:1;transform:none}
 .mth-panel.mth-sheet{left:8px;right:8px;top:auto;bottom:8px;max-height:88vh;transform:translateY(24px)}
 .mth-panel.mth-sheet.on{transform:none}
@@ -882,8 +883,8 @@ html.ptr-on, html.ptr-on body{overscroll-behavior-y:contain}
 .mth-panel.mth-sheet .mth-big svg{max-height:56vh}
 .mth-lt{display:flex;justify-content:center;gap:18px;font-size:1.7rem;font-weight:700;color:var(--mc)}
 .mth-nav{display:flex;justify-content:center;gap:10px;padding-bottom:2px}
-.mth-nav button{width:14px;height:14px;border-radius:50%;border:2px solid var(--d);background:transparent;cursor:pointer;padding:0}
+.mth-nav button{--d:var(--ink);width:14px;height:14px;border-radius:50%;border:2px solid var(--d);background:transparent;cursor:pointer;padding:0}
 .mth-nav button[aria-current]{background:var(--d)}
 .mth-in{display:none}
-@media (max-width:600px){.gram-body td.mth-td{display:none}.mth-in{display:block;margin:6px auto 2px;width:max-content}.mth-btn{width:70px}.mth-zoom{width:17px;height:17px;right:3px;bottom:3px}.mth-zoom svg{width:10px;height:10px}}
+@media (max-width:600px){.gram-body td.mth-td{display:none}.mth-in{display:block;margin:6px auto 2px;width:max-content}.mth-btn{width:84px}.mth-zoom{width:17px;height:17px;right:3px;bottom:3px}.mth-zoom svg{width:10px;height:10px}}
 @media (prefers-reduced-motion:reduce){.mth-btn,.mth-panel{transition:none}}
