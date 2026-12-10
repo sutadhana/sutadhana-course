@@ -209,15 +209,486 @@
     }
    ],
    "recording": "https://us06web.zoom.us/rec/share/dC8sPIJwzIffhIvanyybpKgCg-qZDknHKzs1UnQk9htUVYSAKr_GWVjsymMugbo.zXpT1hJ7p7Ci12Xk"
+  },
+  {
+   "n": 3,
+   "date": "2026-12-10",
+   "title": "The instrumental and the ablative",
+   "published": true,
+   "items": [
+    {
+     "grammar": "practicing-cases",
+     "label": "Practicing the Cases: nominative & accusative, sentences 3–19"
+    },
+    {
+     "grammar": "cases",
+     "label": "The Case System: the instrumental and the ablative"
+    },
+    {
+     "grammar": "practicing-cases",
+     "label": "Practicing the Cases: instrumental & ablative, sentences 1–2"
+    }
+   ],
+   "next": "",
+   "review": [
+    {
+     "lemma": "ānanda",
+     "meaning": "Ānanda, the Buddha’s attendant",
+     "form": "Ānando",
+     "label": "masculine noun · nominative singular",
+     "line": "Ānando Buddhaṃ pucchati.",
+     "ctx": "Ānanda (the subject)",
+     "ref": "Practicing the Cases",
+     "parse": true
+    },
+    {
+     "lemma": "buddha",
+     "meaning": "the Buddha, the Awakened One",
+     "form": "Buddhaṃ",
+     "label": "masculine noun · accusative singular",
+     "line": "Ānando Buddhaṃ pucchati.",
+     "ctx": "the Buddha (the object)",
+     "ref": "Practicing the Cases",
+     "parse": true
+    },
+    {
+     "lemma": "pucchati",
+     "meaning": "asks; questions",
+     "form": "pucchati",
+     "label": "verb · present, 3rd person singular",
+     "line": "Ānando Buddhaṃ pucchati.",
+     "ctx": "asks",
+     "ref": "Practicing the Cases",
+     "parse": true
+    },
+    {
+     "lemma": "jana",
+     "meaning": "people",
+     "form": "janā",
+     "label": "masculine noun · nominative plural",
+     "line": "janā saccaṃ bhāsanti.",
+     "ctx": "people (the subject)",
+     "ref": "Practicing the Cases",
+     "parse": true
+    },
+    {
+     "lemma": "sacca",
+     "meaning": "truth",
+     "form": "saccaṃ",
+     "label": "neuter noun · accusative singular",
+     "line": "janā saccaṃ bhāsanti.",
+     "ctx": "the truth (the object)",
+     "ref": "Practicing the Cases",
+     "parse": true
+    },
+    {
+     "lemma": "bhāsati",
+     "meaning": "speaks",
+     "form": "bhāsanti",
+     "label": "verb · present, 3rd person plural",
+     "line": "janā saccaṃ bhāsanti.",
+     "ctx": "speak",
+     "ref": "Practicing the Cases",
+     "parse": true
+    },
+    {
+     "lemma": "rukkha",
+     "meaning": "tree",
+     "form": "rukkhaṃ",
+     "label": "masculine noun · accusative singular",
+     "line": "puriso rukkhaṃ passati.",
+     "ctx": "a tree (the object)",
+     "ref": "Practicing the Cases",
+     "parse": true
+    },
+    {
+     "lemma": "purisa",
+     "meaning": "person",
+     "form": "purise",
+     "label": "masculine noun · accusative plural",
+     "line": "Buddho purise deseti.",
+     "ctx": "people (the object)",
+     "ref": "Practicing the Cases",
+     "parse": true
+    },
+    {
+     "lemma": "deseti",
+     "meaning": "teaches",
+     "form": "deseti",
+     "label": "verb · present, 3rd person singular",
+     "line": "Buddho purise deseti.",
+     "ctx": "teaches",
+     "ref": "Practicing the Cases",
+     "parse": true
+    },
+    {
+     "lemma": "dhamma",
+     "meaning": "dhamma",
+     "form": "dhammaṃ",
+     "label": "masculine noun · accusative singular",
+     "line": "tumhe dhammaṃ paṭipajjatha.",
+     "ctx": "the Dhamma (the object)",
+     "ref": "Practicing the Cases",
+     "parse": true
+    },
+    {
+     "lemma": "paṭipajjati",
+     "meaning": "practices",
+     "form": "paṭipajjatha",
+     "label": "verb · present, 2nd person plural",
+     "line": "tumhe dhammaṃ paṭipajjatha.",
+     "ctx": "you (all) practice",
+     "ref": "Practicing the Cases",
+     "parse": true
+    },
+    {
+     "lemma": "samaṇa",
+     "meaning": "renunciant",
+     "form": "samaṇe",
+     "label": "masculine noun · accusative plural",
+     "line": "Ānando samaṇe passati.",
+     "ctx": "renunciants (the object)",
+     "ref": "Practicing the Cases",
+     "parse": true
+    },
+    {
+     "lemma": "kamma",
+     "meaning": "action; work",
+     "form": "kammaṃ",
+     "label": "neuter noun · accusative singular",
+     "line": "tvaṃ kammaṃ karosi.",
+     "ctx": "the work (the object)",
+     "ref": "Practicing the Cases",
+     "parse": true
+    },
+    {
+     "lemma": "karoti",
+     "meaning": "makes; does",
+     "form": "karosi",
+     "label": "verb · present, 2nd person singular",
+     "line": "tvaṃ kammaṃ karosi.",
+     "ctx": "you do",
+     "ref": "Practicing the Cases",
+     "parse": true
+    },
+    {
+     "lemma": "dāna",
+     "meaning": "gift; donation",
+     "form": "dānaṃ",
+     "label": "neuter noun · accusative singular",
+     "line": "mayaṃ dānaṃ dadāma.",
+     "ctx": "a gift (the object)",
+     "ref": "Practicing the Cases",
+     "parse": true
+    },
+    {
+     "lemma": "dadāti",
+     "meaning": "gives",
+     "form": "dadāma",
+     "label": "verb · present, 1st person plural",
+     "line": "mayaṃ dānaṃ dadāma.",
+     "ctx": "we give",
+     "ref": "Practicing the Cases",
+     "parse": true
+    },
+    {
+     "lemma": "thera",
+     "meaning": "elder",
+     "form": "thero",
+     "label": "masculine noun · nominative singular",
+     "line": "thero rāgaṃ pajahati.",
+     "ctx": "the elder (the subject)",
+     "ref": "Practicing the Cases",
+     "parse": true
+    },
+    {
+     "lemma": "rāga",
+     "meaning": "lust; craving",
+     "form": "rāgaṃ",
+     "label": "masculine noun · accusative singular",
+     "line": "thero rāgaṃ pajahati.",
+     "ctx": "craving (the object)",
+     "ref": "Practicing the Cases",
+     "parse": true
+    },
+    {
+     "lemma": "pajahati",
+     "meaning": "abandons; lets go of",
+     "form": "pajahati",
+     "label": "verb · present, 3rd person singular",
+     "line": "thero rāgaṃ pajahati.",
+     "ctx": "abandons",
+     "ref": "Practicing the Cases",
+     "parse": true
+    },
+    {
+     "lemma": "rāga",
+     "meaning": "lust; craving",
+     "form": "rāgo",
+     "label": "masculine noun · nominative singular",
+     "line": "rāgo sokaṃ janeti.",
+     "ctx": "craving (the subject)",
+     "ref": "Practicing the Cases",
+     "parse": true
+    },
+    {
+     "lemma": "soka",
+     "meaning": "sorrow",
+     "form": "sokaṃ",
+     "label": "masculine noun · accusative singular",
+     "line": "rāgo sokaṃ janeti.",
+     "ctx": "sorrow (the object)",
+     "ref": "Practicing the Cases",
+     "parse": true
+    },
+    {
+     "lemma": "janeti",
+     "meaning": "generates; produces",
+     "form": "janeti",
+     "label": "verb · present, 3rd person singular",
+     "line": "rāgo sokaṃ janeti.",
+     "ctx": "produces",
+     "ref": "Practicing the Cases",
+     "parse": true
+    },
+    {
+     "lemma": "paṇḍita",
+     "meaning": "a wise one",
+     "form": "paṇḍitaṃ",
+     "label": "masculine noun · accusative singular",
+     "line": "mayaṃ paṇḍitaṃ gacchāma.",
+     "ctx": "to a wise one (the object)",
+     "ref": "Practicing the Cases",
+     "parse": true
+    },
+    {
+     "lemma": "gacchati",
+     "meaning": "goes",
+     "form": "gacchāma",
+     "label": "verb · present, 1st person plural",
+     "line": "mayaṃ paṇḍitaṃ gacchāma.",
+     "ctx": "we go",
+     "ref": "Practicing the Cases",
+     "parse": true
+    },
+    {
+     "lemma": "pāpa",
+     "meaning": "bad action",
+     "form": "pāpaṃ",
+     "label": "neuter noun · accusative singular",
+     "line": "so pāpaṃ na karoti.",
+     "ctx": "bad action (the object)",
+     "ref": "Practicing the Cases",
+     "parse": true
+    },
+    {
+     "lemma": "na",
+     "meaning": "no; not",
+     "form": "na",
+     "label": "indeclinable",
+     "line": "so pāpaṃ na karoti.",
+     "ctx": "not",
+     "ref": "Practicing the Cases"
+    },
+    {
+     "lemma": "karoti",
+     "meaning": "makes; does",
+     "form": "karoti",
+     "label": "verb · present, 3rd person singular",
+     "line": "so pāpaṃ na karoti.",
+     "ctx": "does",
+     "ref": "Practicing the Cases",
+     "parse": true
+    },
+    {
+     "lemma": "sāvaka",
+     "meaning": "disciple",
+     "form": "sāvakā",
+     "label": "masculine noun · nominative plural",
+     "line": "sāvakā kilese pajahanti.",
+     "ctx": "disciples (the subject)",
+     "ref": "Practicing the Cases",
+     "parse": true
+    },
+    {
+     "lemma": "kilesa",
+     "meaning": "impurity; defilement",
+     "form": "kilese",
+     "label": "masculine noun · accusative plural",
+     "line": "sāvakā kilese pajahanti.",
+     "ctx": "defilements (the object)",
+     "ref": "Practicing the Cases",
+     "parse": true
+    },
+    {
+     "lemma": "pajahati",
+     "meaning": "abandons; lets go of",
+     "form": "pajahanti",
+     "label": "verb · present, 3rd person plural",
+     "line": "sāvakā kilese pajahanti.",
+     "ctx": "abandon",
+     "ref": "Practicing the Cases",
+     "parse": true
+    },
+    {
+     "lemma": "paṇḍita",
+     "meaning": "a wise one",
+     "form": "paṇḍitā",
+     "label": "masculine noun · nominative plural",
+     "line": "paṇḍitā adosaṃ bhāventi.",
+     "ctx": "wise ones (the subject)",
+     "ref": "Practicing the Cases",
+     "parse": true
+    },
+    {
+     "lemma": "adosa",
+     "meaning": "non-hatred; kindness",
+     "form": "adosaṃ",
+     "label": "masculine noun · accusative singular",
+     "line": "paṇḍitā adosaṃ bhāventi.",
+     "ctx": "kindness (the object)",
+     "ref": "Practicing the Cases",
+     "parse": true
+    },
+    {
+     "lemma": "bhāveti",
+     "meaning": "develops",
+     "form": "bhāventi",
+     "label": "verb · present, 3rd person plural",
+     "line": "paṇḍitā adosaṃ bhāventi.",
+     "ctx": "develop",
+     "ref": "Practicing the Cases",
+     "parse": true
+    },
+    {
+     "lemma": "adosa",
+     "meaning": "non-hatred; kindness",
+     "form": "adoso",
+     "label": "masculine noun · nominative singular",
+     "line": "adoso pamodaṃ janeti.",
+     "ctx": "kindness (the subject)",
+     "ref": "Practicing the Cases",
+     "parse": true
+    },
+    {
+     "lemma": "pamoda",
+     "meaning": "joy; happiness",
+     "form": "pamodaṃ",
+     "label": "masculine noun · accusative singular",
+     "line": "adoso pamodaṃ janeti.",
+     "ctx": "joy (the object)",
+     "ref": "Practicing the Cases",
+     "parse": true
+    },
+    {
+     "lemma": "sabba",
+     "meaning": "all; every",
+     "form": "sabba",
+     "label": "adjective · in a compound",
+     "line": "sabba-rasaṃ dhamma-raso jināti.",
+     "ctx": "every (taste)",
+     "ref": "Practicing the Cases"
+    },
+    {
+     "lemma": "rasa",
+     "meaning": "taste",
+     "form": "rasaṃ",
+     "label": "masculine noun · accusative singular",
+     "line": "sabba-rasaṃ dhamma-raso jināti.",
+     "ctx": "every taste (the object)",
+     "ref": "Practicing the Cases",
+     "parse": true
+    },
+    {
+     "lemma": "rasa",
+     "meaning": "taste",
+     "form": "raso",
+     "label": "masculine noun · nominative singular",
+     "line": "sabba-rasaṃ dhamma-raso jināti.",
+     "ctx": "the taste of the Dhamma (the subject)",
+     "ref": "Practicing the Cases",
+     "parse": true
+    },
+    {
+     "lemma": "jināti",
+     "meaning": "conquers; defeats",
+     "form": "jināti",
+     "label": "verb · present, 3rd person singular",
+     "line": "sabba-rasaṃ dhamma-raso jināti.",
+     "ctx": "conquers",
+     "ref": "Practicing the Cases",
+     "parse": true
+    },
+    {
+     "lemma": "sota",
+     "meaning": "ear",
+     "form": "sotena",
+     "label": "neuter noun · instrumental singular",
+     "line": "sotena saddaṃ suṇāti.",
+     "ctx": "with the ear (the means)",
+     "ref": "Practicing the Cases",
+     "parse": true
+    },
+    {
+     "lemma": "sadda",
+     "meaning": "sound",
+     "form": "saddaṃ",
+     "label": "masculine noun · accusative singular",
+     "line": "sotena saddaṃ suṇāti.",
+     "ctx": "a sound (the object)",
+     "ref": "Practicing the Cases",
+     "parse": true
+    },
+    {
+     "lemma": "suṇāti",
+     "meaning": "hears",
+     "form": "suṇāti",
+     "label": "verb · present, 3rd person singular",
+     "line": "sotena saddaṃ suṇāti.",
+     "ctx": "hears",
+     "ref": "Practicing the Cases",
+     "parse": true
+    },
+    {
+     "lemma": "kāya",
+     "meaning": "body",
+     "form": "kāyena",
+     "label": "masculine noun · instrumental singular",
+     "line": "kāyena sucaritaṃ karotha.",
+     "ctx": "with the body (the means)",
+     "ref": "Practicing the Cases",
+     "parse": true
+    },
+    {
+     "lemma": "sucarita",
+     "meaning": "good action",
+     "form": "sucaritaṃ",
+     "label": "neuter noun · accusative singular",
+     "line": "kāyena sucaritaṃ karotha.",
+     "ctx": "good action (the object)",
+     "ref": "Practicing the Cases",
+     "parse": true
+    },
+    {
+     "lemma": "karoti",
+     "meaning": "makes; does",
+     "form": "karotha",
+     "label": "verb · present, 2nd person plural",
+     "line": "kāyena sucaritaṃ karotha.",
+     "ctx": "you (all) do",
+     "ref": "Practicing the Cases",
+     "parse": true
+    }
+   ]
   }
  ],
  "notes": {},
  "next": {
-  "n": 3,
+  "n": 4,
   "items": [
    {
     "grammar": "practicing-cases",
-    "label": "Practicing the Cases: nominative & accusative, from sentence 3"
+    "label": "Practicing the Cases: instrumental & ablative, from sentence 3"
    }
   ]
  },
