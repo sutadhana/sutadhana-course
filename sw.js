@@ -1,7 +1,7 @@
 /* Offline support: always try the network first (so updates show at once),
    and fall back to the saved copy when there is no connection. */
-const CACHE = "sutadhana-v8";
-const SHELL = ["./", "index.html", "css/app.css", "js/app.js", "js/fsrs.js", "js/account.js", "manifest.webmanifest",
+const CACHE = "sutadhana-v9";
+const SHELL = ["./", "index.html", "css/app.css", "js/app.js", "js/fsrs.js", "js/account.js", "js/mouth.js", "manifest.webmanifest",
   "assets/icon.svg", "assets/icon-192.png", "assets/apple-touch-icon.png"];
 
 self.addEventListener("install", (e) => {
