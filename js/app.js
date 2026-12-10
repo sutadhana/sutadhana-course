@@ -708,7 +708,15 @@
   }
 
   /* ---------------- reader ---------------- */
-  const myTr = (tid, pi) => store.get(`sd:mytr:${tid}:${pi}`, "") || "";
+  // "My translation" is kept per box.  A text whose long passages were split into boxes (t.boxOf: the
+  // passage each box came from) keeps them under new keys; what was written for the old, longer passage
+  // shows in the first of its boxes until the student edits it.
+  const myTrKey = (t, pi) => t.boxOf ? `sd:mytr:${t.id}:b${pi}` : `sd:mytr:${t.id}:${pi}`;
+  const myTr = (t, pi) => {
+    const v = store.get(myTrKey(t, pi), "");
+    if (v || !t.boxOf || t.boxOf.indexOf(t.boxOf[pi]) !== pi) return v || "";
+    return store.get(`sd:mytr:${t.id}:${t.boxOf[pi]}`, "") || "";
+  };
   const textScale = () => Number(store.get("sd:textscale", 1)) || 1;
   const hints = () => store.get("sd:hints", { subj: false, verb: false });
   // ---- Listening: Mor's reading of the text ----
@@ -977,7 +985,7 @@
         }
         const w = t.words[tok[1]];
         const cls = ["w", w.role || "", isNew(w) ? "new" : ""].join(" ").trim();
-        const wn = notes.find((n) => n.p === pi && n.w && n.w.toLowerCase() === tok[1]);
+        const wn = notes.find((n) => n.p === pi && n.w && n.w.toLowerCase() === tok[1].split("~")[0]);
         let html = `<span class="${cls}" role="button" tabindex="0" data-k="${esc(tok[1])}" data-p="${pi}" data-t="${ti}" lang="pi">${esc(tok[0])}</span>${wn ? `<button class="nmark" data-note="${esc(wn.text)}" aria-label="Teacher’s note">i</button>` : ""}`;
         // a line of the reading: its play button stays with its first word
         const sa = segStart[pi + ":" + ti], sb = lineEnd[ti];
@@ -995,11 +1003,11 @@
         <div class="pali">${toks}</div>
         <div class="tgls">
           <button class="tgl" data-tr="${pi}" aria-expanded="false">Show translation</button>
-          <button class="tgl" data-my="${pi}" aria-expanded="false">${myTr(tid, pi) ? "My translation ✓" : "My translation"}</button>
+          <button class="tgl" data-my="${pi}" aria-expanded="false">${myTr(t, pi) ? "My translation ✓" : "My translation"}</button>
         </div>
         <div class="mytr" id="my${pi}" hidden>
           <label for="myta${pi}" class="sr">My translation of passage ${pi + 1}</label>
-          <textarea id="myta${pi}" data-myta="${pi}" rows="3" placeholder="Write your own translation here…">${esc(myTr(tid, pi))}</textarea>
+          <textarea id="myta${pi}" data-myta="${pi}" rows="3" placeholder="Write your own translation here…">${esc(myTr(t, pi))}</textarea>
           <div class="mytr-st" id="myst${pi}">Saved <span class="only-dev">on this device</span><span class="only-acct">to your account</span> as you type.</div>
         </div>
         <div class="eng" id="tr${pi}" hidden>${esc(p.en)}</div></section>`;
@@ -1090,7 +1098,7 @@
         clearTimeout(tm);
         tm = setTimeout(() => {
           const pi = ta.dataset.myta, v = ta.value;
-          store.set(`sd:mytr:${tid}:${pi}`, v);
+          store.set(myTrKey(t, +pi), v);
           $("#myst" + pi).innerHTML = `Saved <span class="only-dev">on this device</span><span class="only-acct">to your account</span>.`;
           const btn = $(`[data-my="${pi}"]`); if (btn) btn.textContent = v.trim() ? "My translation ✓" : "My translation";
         }, 400);
@@ -1138,7 +1146,7 @@
     document.querySelectorAll(".w.on").forEach((x) => x.classList.remove("on"));
     btn.classList.add("on");
     const w = t.words[btn.dataset.k];
-    const wn = notes.find((n) => n.p === +btn.dataset.p && n.w && n.w.toLowerCase() === btn.dataset.k);
+    const wn = notes.find((n) => n.p === +btn.dataset.p && n.w && n.w.toLowerCase() === btn.dataset.k.split("~")[0]);
     const cards = loadCards();
     const learned = (w.heads || []).map((h) => cards["m:" + h.lemma]);
     const deckLine = !w.heads?.length ? "" : learned.every((c) => isLearned(c)) ? "Well learned" :

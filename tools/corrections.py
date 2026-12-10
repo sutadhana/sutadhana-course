@@ -7,6 +7,7 @@ Every step is safe to run twice."""
 import glob, json, os, re, sys
 
 sys.path.insert(0, os.path.dirname(__file__))
+import sense_fixes, boxes  # noqa: E402
 from corrections_lib import (para_text, set_para, replace_text, add_word, edit_word,  # noqa: E402
                              edit_part)
 
@@ -833,6 +834,7 @@ def used(d):
 
 
 def apply(d):
+    boxes.unsplit(d)                    # corrections below name passages by their number in the book
     before = used(d)
     if d["id"].startswith("ncrp-"):
         ncrp(d)
@@ -844,13 +846,15 @@ def apply(d):
     everything(d)
     for k in before - used(d):          # words this run replaced (Xṃ -> Xñ and the like)
         d["words"].pop(k, None)
+    sense_fixes.apply(d)                # the dictionary sense that fits the text (sense_fixes.py)
+    boxes.apply(d)                      # long passages in smaller boxes (boxes.py)
     return d
 
 
 def main():
     n = 0
     for f in sorted(glob.glob(os.path.join(LIB, "*.json"))):
-        if f.endswith(("index.json", "concordance.json")):
+        if f.endswith(("index.json", "concordance.json", "freq.json")):
             continue
         with open(f, encoding="utf-8") as fh:
             raw = fh.read()

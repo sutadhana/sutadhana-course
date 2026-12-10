@@ -1,0 +1,2551 @@
+{
+"ops": [
+{
+"text": "ncrp-1-1-3",
+"key": "akusalā",
+"part": null,
+"set": {
+"dpdId": "246",
+"dpd": "unhealthy; unwholesome; unskilful; unbeneficial; kammically unprofitable",
+"lit": null,
+"more": [
+"(of a person or animal) unskilful; incompetent; inexperienced",
+"(nt) unbeneficial actions; unskilful deeds; the unwholesome"
+]
+}
+},
+{
+"text": "ncrp-1-1-4",
+"key": "akusalānaṃ",
+"part": null,
+"set": {
+"dpdId": "246",
+"dpd": "unhealthy; unwholesome; unskilful; unbeneficial; kammically unprofitable",
+"lit": null,
+"more": [
+"(of a person or animal) unskilful; incompetent; inexperienced",
+"(nt) unbeneficial actions; unskilful deeds; the unwholesome"
+]
+}
+},
+{
+"text": "ncrp-4-2-1",
+"key": "adhamma-kammāni",
+"part": "adhamma",
+"set": {
+"dpdId": "3055",
+"dpd": "unlawful; illegal"
+}
+},
+{
+"text": "ncrp-4-2-1",
+"key": "adhamma-kammāni",
+"part": "kamma",
+"set": {
+"dpdId": "20237",
+"dpd": "(vinaya) legal act; legal procedure; formal action"
+}
+},
+{
+"text": "ncrp-4-2-1",
+"key": "dhamma-kammāni",
+"part": "dhamma",
+"set": {
+"dpdId": "34634",
+"dpd": "law; case; rule; legal process"
+}
+},
+{
+"text": "ncrp-4-2-1",
+"key": "dhamma-kammāni",
+"part": "kamma",
+"set": {
+"dpdId": "20237",
+"dpd": "(vinaya) legal act; legal procedure; formal action"
+}
+},
+{
+"text": "ncrp-4-2-1",
+"key": "avinaya-kammāni",
+"part": "kamma",
+"set": {
+"dpdId": "20237",
+"dpd": "(vinaya) legal act; legal procedure; formal action"
+}
+},
+{
+"text": "ncrp-4-2-1",
+"key": "vinaya-kammāni",
+"part": "kamma",
+"set": {
+"dpdId": "20237",
+"dpd": "(vinaya) legal act; legal procedure; formal action"
+}
+},
+{
+"text": "ncrp-4-2-1",
+"key": "vinaya-kammāni",
+"part": null,
+"set": {
+"dpdId": "68092",
+"dpd": "legal act in accordance with the discipline",
+"lit": null,
+"more": [
+"legal act; legal action; disciplinary procedure"
+]
+}
+},
+{
+"text": "ncrp-7-2-1",
+"key": "bhedā",
+"part": null,
+"set": {
+"dpdId": "78718",
+"dpd": "breakup; dissolution; destruction (of)",
+"lit": null,
+"more": [
+"death",
+"schism; split; breakup; disunion",
+"(adj) breaking; splitting; tearing",
+"(adj) disturbing; upsetting; violating",
+"(adj) like; type of; consisting of; having",
+"variety; distinction; difference",
+"(adj) distinguished (by)",
+"(adj) consisting of; comprised of"
+]
+}
+},
+{
+"text": "ncrp-4-2-4",
+"key": "atthaññū",
+"part": null,
+"set": {
+"dpdId": "79994",
+"dpd": "who knows what is good; who understands what is beneficial",
+"lit": null,
+"more": [
+"who knows the meaning; who understands the sense"
+]
+}
+},
+{
+"text": "ncrp-4-2-4",
+"key": "atthaññū",
+"part": "attha",
+"set": {
+"dpdId": "2598",
+"dpd": "benefit; profit; good; welfare"
+}
+},
+{
+"text": "ncrp-7-1-2",
+"key": "khv’assa",
+"part": "assa",
+"set": {
+"dpdId": "9916",
+"dpd": "to him; for him"
+}
+},
+{
+"text": "ncrp-5-1-4",
+"key": "dhamma-cariyā",
+"part": "dhamma",
+"set": {
+"dpdId": "34633",
+"dpd": "virtue; moral behaviour"
+}
+},
+{
+"text": "ncrp-4-2-1",
+"key": "bhaṇḍana-jātā",
+"part": "jāta",
+"set": {
+"dpdId": "28179",
+"dpd": "became; become"
+}
+},
+{
+"text": "ncrp-4-2-1",
+"key": "kalaha-jātā",
+"part": "jāta",
+"set": {
+"dpdId": "28179",
+"dpd": "became; become"
+}
+},
+{
+"text": "ncrp-6-2-2",
+"key": "jātaṃ",
+"part": null,
+"set": {
+"dpdId": "28180",
+"dpd": "grown; arisen",
+"lit": "born",
+"more": [
+"born; born (in); born (from)",
+"became; become",
+"happened; occurred; took place",
+"natural; naturally produced; naturally occurring",
+"in a state of; characteristic of; become",
+"(nt) type; class; variety; kind (of)",
+"(masc) type; class; variety; kind (of)",
+"productive (of plant life); not barren"
+]
+}
+},
+{
+"text": "ncrp-5-2-1",
+"key": "añjali-karaṇīyo",
+"part": "karaṇīya",
+"set": {
+"dpdId": "20466",
+"dpd": "should be done; must be done; ought to be made; to be observed"
+}
+},
+{
+"text": "ncrp-4-2-2",
+"key": "usu-kārā",
+"part": "kāra",
+"set": {
+"dpdId": "21289",
+"dpd": "doer; maker; agent"
+}
+},
+{
+"text": "ncrp-6-2-1",
+"key": "kātuṃ",
+"part": null,
+"set": {
+"dpdId": "20934",
+"dpd": "to do; to perform",
+"lit": null,
+"more": [
+"to make"
+]
+}
+},
+{
+"text": "ncrp-3-1-2",
+"key": "luddho",
+"part": null,
+"set": {
+"dpdId": "55897",
+"dpd": "greedy; covetous",
+"lit": "had greed",
+"more": [
+"who is greedy; who wants",
+"(masc) greedy person; who wants"
+]
+}
+},
+{
+"text": "ncrp-7-1-1",
+"key": "luddho",
+"part": null,
+"set": {
+"dpdId": "55897",
+"dpd": "greedy; covetous",
+"lit": "had greed",
+"more": [
+"who is greedy; who wants",
+"(masc) greedy person; who wants"
+]
+}
+},
+{
+"text": "ncrp-6-1-2",
+"key": "maccharino",
+"part": null,
+"set": {
+"dpdId": "50671",
+"dpd": "miser; cheapskate; stingy person",
+"lit": null,
+"more": [
+"(adj) selfish; stingy; covetous; envious (about)"
+]
+}
+},
+{
+"text": "ncrp-6-1-2",
+"key": "macchariṃ",
+"part": null,
+"set": {
+"dpdId": "50671",
+"dpd": "miser; cheapskate; stingy person",
+"lit": null,
+"more": [
+"(adj) selfish; stingy; covetous; envious (about)"
+]
+}
+},
+{
+"text": "ncrp-6-1-3",
+"key": "me",
+"part": null,
+"set": {
+"dpdId": "53165",
+"dpd": "to me; for me",
+"lit": null,
+"more": [
+"myself; me (object)",
+"by me",
+"from me",
+"my; mine",
+"when I; since I"
+]
+}
+},
+{
+"text": "ncrp-4-2-3",
+"key": "pabbajita-sukhañ",
+"part": "pabbajita",
+"set": {
+"dpdId": "42476",
+"dpd": "monk; monastic; renunciant; renunciate"
+}
+},
+{
+"text": "ncrp-6-1-3",
+"key": "paccupaṭṭhito",
+"part": null,
+"set": {
+"dpdId": "39536",
+"dpd": "set up; prepared; ready",
+"lit": "stood back near",
+"more": [
+"present (towards); standing by",
+"in attendance; serving; waiting on",
+"offered; served; presented",
+"stood by; stood near",
+"established; in place"
+]
+}
+},
+{
+"text": "ncrp-6-1-3",
+"key": "paññapente",
+"part": null,
+"set": {
+"dpdId": "78545",
+"dpd": "(of a seat, water, etc.) preparing; setting out",
+"lit": "causing to actively know",
+"more": [
+"(of a rule) proscribing; regulating; laying down",
+"teaching; preaching; advocating",
+"defining as; stating; asserting; declaring; describing"
+]
+}
+},
+{
+"text": "ncrp-6-1-3",
+"key": "patiṭṭhāpente",
+"part": null,
+"set": {
+"dpdId": "78292",
+"dpd": "setting up; installing",
+"lit": "causing to stand back",
+"more": [
+"causing to establish"
+]
+}
+},
+{
+"text": "ncrp-6-1-3",
+"key": "phālente",
+"part": null,
+"set": {
+"dpdId": "78291",
+"dpd": "(of wood) splitting; chopping",
+"lit": "causing to split",
+"more": [
+"splitting; bursting open"
+]
+}
+},
+{
+"text": "ncrp-6-1-5",
+"key": "piyaṃ",
+"part": null,
+"set": {
+"dpdId": "46171",
+"dpd": "liked; pleasant; agreeable",
+"lit": null,
+"more": [
+"dear (to); beloved (by); loved (by)",
+"(nt) friend; dear one; loved one",
+"(nt) love; friendship",
+"(masc) husband; lover; partner"
+]
+}
+},
+{
+"text": "ncrp-7-2-2",
+"key": "pākaṭāni",
+"part": null,
+"set": {
+"dpdId": "45221",
+"dpd": "unconcealed; in the open; clearly seen",
+"lit": null,
+"more": [
+"famous; well known; wide-spread",
+"made open; openly revealed"
+]
+}
+},
+{
+"text": "ncrp-4-1-1",
+"key": "surā-meraya-pānā",
+"part": "pāna",
+"set": {
+"dpdId": "45549",
+"dpd": "drinking; sipping"
+}
+},
+{
+"text": "ncrp-5-1-4",
+"key": "majja-pānā",
+"part": "pāna",
+"set": {
+"dpdId": "45549",
+"dpd": "drinking; sipping"
+}
+},
+{
+"text": "ncrp-7-1-3",
+"key": "surā-meraya-pānañ",
+"part": "pāna",
+"set": {
+"dpdId": "45549",
+"dpd": "drinking; sipping"
+}
+},
+{
+"text": "ncrp-5-2-2",
+"key": "pāṇ’upetaṃ",
+"part": "pāṇa",
+"set": {
+"dpdId": "45348",
+"dpd": "life"
+}
+},
+{
+"text": "ncrp-6-2-4",
+"key": "pāṇ’upetaṃ",
+"part": "pāṇa",
+"set": {
+"dpdId": "45348",
+"dpd": "life"
+}
+},
+{
+"text": "ncrp-5-1-2",
+"key": "puthu-sippena",
+"part": "puthu",
+"set": {
+"dpdId": "46670",
+"dpd": "many; different; various"
+}
+},
+{
+"text": "ncrp-4-2-1",
+"key": "samā",
+"part": null,
+"set": {
+"dpdId": "78632",
+"dpd": "moral; righteous; ethical; upright",
+"lit": "even",
+"more": [
+"(adj) level; even; balanced",
+"(adj) like; equal (to); same (as); identical (to)",
+"(nt) similarity; equality",
+"altogether; in total",
+"(nt) even ground; level terrain",
+"(masc) peace; tranquillity; serenity (of)"
+]
+}
+},
+{
+"text": "ncrp-3-2-1",
+"key": "samattā",
+"part": null,
+"set": {
+"dpdId": "59286",
+"dpd": "adopted; accepted; taken upon oneself; (comm) fulfilled",
+"lit": "taken together",
+"more": [
+"completed; finished",
+"perfect; consummate; faultless",
+"(nt) conclusion; outcome",
+"(nt) equality, evenness, normal state"
+]
+}
+},
+{
+"text": "ncrp-7-1-1",
+"key": "samattā",
+"part": null,
+"set": {
+"dpdId": "59286",
+"dpd": "adopted; accepted; taken upon oneself; (comm) fulfilled",
+"lit": "taken together",
+"more": [
+"completed; finished",
+"perfect; consummate; faultless",
+"(nt) conclusion; outcome",
+"(nt) equality, evenness, normal state"
+]
+}
+},
+{
+"text": "ncrp-4-2-1",
+"key": "saṃvut’indriyā",
+"part": "saṃvuta",
+"set": {
+"dpdId": "61964",
+"dpd": "restrained; controlled; moderated (in); (comm) closed"
+}
+},
+{
+"text": "ncrp-4-2-2",
+"key": "selo",
+"part": null,
+"set": {
+"dpdId": "64992",
+"dpd": "rock; stone",
+"lit": null,
+"more": [
+"(adj) rock; rocky; stone; stony",
+"crystal; gem; sapphire"
+]
+}
+},
+{
+"text": "ncrp-7-2-1",
+"key": "sevitabbo",
+"part": null,
+"set": {
+"dpdId": "65067",
+"dpd": "should be practised; should be followed; should be undertaken",
+"lit": "to be associated",
+"more": [
+"should be associated with; should be affiliated with; should be partaken of",
+"should be served",
+"(nt) in reference to MN114 Sevitabbāsevitabbasutta"
+]
+}
+},
+{
+"text": "ncrp-7-2-1",
+"key": "sevitabbā",
+"part": null,
+"set": {
+"dpdId": "65067",
+"dpd": "should be practised; should be followed; should be undertaken",
+"lit": "to be associated",
+"more": [
+"should be associated with; should be affiliated with; should be partaken of",
+"should be served",
+"(nt) in reference to MN114 Sevitabbāsevitabbasutta"
+]
+}
+},
+{
+"text": "ncrp-4-2-4",
+"key": "sammā-sambuddho",
+"part": "sammā",
+"set": {
+"dpdId": "60789",
+"dpd": "perfectly; rightly; correctly; properly"
+}
+},
+{
+"text": "ncrp-6-1-4",
+"key": "sammā-sambuddho",
+"part": "sammā",
+"set": {
+"dpdId": "60789",
+"dpd": "perfectly; rightly; correctly; properly"
+}
+},
+{
+"text": "ncrp-6-2-1",
+"key": "soṇa",
+"part": null,
+"set": {
+"dpdId": "89424",
+"dpd": "name of an arahant monk; great disciple of the Buddha; foremost monk in having energy aroused; Soṇa Koḷivisa",
+"lit": "dog",
+"more": [
+"dog"
+]
+}
+},
+{
+"text": "ncrp-6-1-3",
+"key": "uddhanāni",
+"part": null,
+"set": {
+"dpdId": "78288",
+"dpd": "fireplace; fire pit",
+"lit": "placing up",
+"more": [
+"blacksmith's fire; forge; oven; kiln"
+]
+}
+},
+{
+"text": "ncrp-3-1-2",
+"key": "ādiyati",
+"part": null,
+"set": {
+"dpdId": "11589",
+"dpd": "steals; takes",
+"lit": null,
+"more": [
+"takes; grasps",
+"obeys; follows; accepts"
+]
+}
+},
+{
+"text": "ncrp-3-2-1",
+"key": "ādiyati",
+"part": null,
+"set": {
+"dpdId": "11589",
+"dpd": "steals; takes",
+"lit": null,
+"more": [
+"takes; grasps",
+"obeys; follows; accepts"
+]
+}
+},
+{
+"text": "ncrp-7-1-1",
+"key": "ādiyati",
+"part": null,
+"set": {
+"dpdId": "11589",
+"dpd": "steals; takes",
+"lit": null,
+"more": [
+"takes; grasps",
+"obeys; follows; accepts"
+]
+}
+},
+{
+"text": "ncrp-5-1-1",
+"key": "ṭhānaṃ",
+"part": null,
+"set": {
+"dpdId": "29042",
+"dpd": "possibility; case; (comm) reason",
+"lit": "standing",
+"more": [
+"(physical) place",
+"reason; grounds; basis; cause",
+"group; division",
+"state; condition",
+"position; station; role",
+"thing; fact; item; subject",
+"context; circumstance; setting; situation",
+"(in debate) one's position; premise"
+]
+}
+},
+{
+"text": "ncrp-5-1-2",
+"key": "bhuñjati",
+"part": null,
+"set": {
+"dpdId": "83013",
+"dpd": "receives revenue (from); lives at the expense (of)",
+"lit": null,
+"more": [
+"eats; consumes",
+"(of sensual objects) uses; enjoys; partakes (of); indulges (in)"
+]
+}
+},
+{
+"text": "ncrp-2-1-2",
+"key": "adhiṭṭhāti",
+"part": null,
+"set": {
+"dpdId": "3205",
+"dpd": "determines; orders; arranges; manages; supervises",
+"lit": "stands above",
+"more": [
+"stands firmly; takes a stand; makes up one's mind; determines",
+"concentrates; focuses; fixes attention (on)"
+]
+}
+},
+{
+"text": "ws7-mn37",
+"key": "abhijānāti",
+"part": null,
+"set": {
+"dpd": "directly knows; understands experientially; knows for oneself",
+"lit": "completely knows"
+}
+},
+{
+"text": "ws7-mn37",
+"key": "abhiññāya",
+"part": null,
+"set": {
+"dpd": "directly knows; understands experientially; knows for oneself",
+"lit": "completely knows"
+}
+},
+{
+"text": "ws9-dhp-9",
+"key": "abhiññāya",
+"part": null,
+"set": {
+"dpd": "directly knows; understands experientially; knows for oneself",
+"lit": "completely knows"
+}
+},
+{
+"text": "ws9-mn36",
+"key": "abhijānāmi",
+"part": null,
+"set": {
+"dpd": "clearly remembers; accurately recalls",
+"lit": "completely knows"
+}
+},
+{
+"text": "ws10-mettabhavana",
+"key": "abyāpajjho",
+"part": null,
+"set": {
+"dpd": "free from ill will; not malicious; kind-hearted",
+"lit": "not gone wrong state"
+}
+},
+{
+"text": "ws10-mettabhavana",
+"key": "abyāpajjhā",
+"part": null,
+"set": {
+"dpd": "free from ill will; not malicious; kind-hearted",
+"lit": "not gone wrong state"
+}
+},
+{
+"text": "ncrp-1-1-4",
+"key": "akusalānaṃ",
+"part": null,
+"set": {
+"dpdId": "246",
+"dpd": "unhealthy; unwholesome; unskilful; unbeneficial; kammically unprofitable",
+"lit": null,
+"more": [
+"(of a person or animal) unskilful; incompetent; inexperienced",
+"(nt) unbeneficial actions; unskilful deeds; the unwholesome"
+]
+}
+},
+{
+"text": "ws3-an6-20",
+"key": "akusalānaṃ",
+"part": null,
+"set": {
+"dpd": "unhealthy; unwholesome; unskilful; unbeneficial; kammically unprofitable",
+"lit": null
+}
+},
+{
+"text": "ws9-sn43-12",
+"key": "akusalānaṃ",
+"part": null,
+"set": {
+"dpd": "unhealthy; unwholesome; unskilful; unbeneficial; kammically unprofitable",
+"lit": null
+}
+},
+{
+"text": "ws9-sn45-8",
+"key": "akusalānaṃ",
+"part": null,
+"set": {
+"dpd": "unhealthy; unwholesome; unskilful; unbeneficial; kammically unprofitable",
+"lit": null
+}
+},
+{
+"text": "ws9-mn139",
+"key": "akusalehi",
+"part": null,
+"set": {
+"dpd": "unhealthy; unwholesome; unskilful; unbeneficial; kammically unprofitable",
+"lit": null
+}
+},
+{
+"text": "ws9-mn36",
+"key": "akusalehi",
+"part": null,
+"set": {
+"dpd": "unhealthy; unwholesome; unskilful; unbeneficial; kammically unprofitable",
+"lit": null
+}
+},
+{
+"text": "ws9-sn45-8",
+"key": "akusalehi",
+"part": null,
+"set": {
+"dpd": "unhealthy; unwholesome; unskilful; unbeneficial; kammically unprofitable",
+"lit": null
+}
+},
+{
+"text": "ws10-mettabhavana",
+"key": "anariyā",
+"part": null,
+"set": {
+"dpd": "unawakened being; not an arahant",
+"lit": "not noble"
+}
+},
+{
+"text": "ws5-dhp-5",
+"key": "asatā",
+"part": null,
+"set": {
+"dpd": "not existing; not being; not present",
+"lit": null
+}
+},
+{
+"text": "ws9-mn10-dhammanupassi",
+"key": "asantaṃ",
+"part": null,
+"set": {
+"dpd": "not existing; not being; not present",
+"lit": null
+}
+},
+{
+"text": "ws6-an3-16",
+"key": "asaṃvutaṃ",
+"part": null,
+"set": {
+"dpd": "unrestrained; uncontrolled; unguarded (in)",
+"lit": null
+}
+},
+{
+"text": "ws6-dhp-6",
+"key": "asaṃvutaṃ",
+"part": null,
+"set": {
+"dpd": "unrestrained; uncontrolled; unguarded (in)",
+"lit": null
+}
+},
+{
+"text": "ws6-sn35-240",
+"key": "asaṃvutaṃ",
+"part": null,
+"set": {
+"dpd": "unrestrained; uncontrolled; unguarded (in)",
+"lit": null
+}
+},
+{
+"text": "ws1-an4-28",
+"key": "asaṃkiṇṇā",
+"part": null,
+"set": {
+"dpd": "uncorrupted; unadulterated; unsullied",
+"lit": "not sprinkled together"
+}
+},
+{
+"text": "ws8-sn12-1",
+"key": "bhavo",
+"part": null,
+"set": {
+"dpd": "being; becoming; existence",
+"lit": null
+}
+},
+{
+"text": "ws8-sn12-23",
+"key": "bhavo",
+"part": null,
+"set": {
+"dpd": "being; becoming; existence",
+"lit": null
+}
+},
+{
+"text": "ws7-dhp-7",
+"key": "bhūri",
+"part": null,
+"set": {
+"dpd": "wisdom; discernment",
+"lit": null
+}
+},
+{
+"text": "ws10-an4-67",
+"key": "bhūtāni",
+"part": null,
+"set": {
+"dpd": "being; living being; entity",
+"lit": "become"
+}
+},
+{
+"text": "ws10-kn5-13",
+"key": "bhūtāni",
+"part": null,
+"set": {
+"dpd": "being; living being; entity",
+"lit": "become"
+}
+},
+{
+"text": "ws3-an6-20",
+"key": "byāpajjeyya",
+"part": null,
+"set": {
+"dpd": "goes the wrong way; gets lost",
+"lit": "goes wrong"
+}
+},
+{
+"text": "ws7-sn22-95",
+"key": "deve",
+"part": null,
+"set": {
+"dpd": "rain god; rain cloud",
+"lit": "god; i.e. Indra, god of the heavens"
+}
+},
+{
+"text": "ws8-an10-61",
+"key": "deve",
+"part": null,
+"set": {
+"dpd": "rain god; rain cloud",
+"lit": "god; i.e. Indra, god of the heavens"
+}
+},
+{
+"text": "ws8-sn12-23",
+"key": "deve",
+"part": null,
+"set": {
+"dpd": "rain god; rain cloud",
+"lit": "god; i.e. Indra, god of the heavens"
+}
+},
+{
+"text": "ws3-an6-20",
+"key": "dhammānaṃ",
+"part": null,
+"set": {
+"dpd": "quality; characteristic; trait; inherent quality",
+"lit": null
+}
+},
+{
+"text": "ws9-mn70",
+"key": "dhammānaṃ",
+"part": null,
+"set": {
+"dpd": "quality; characteristic; trait; inherent quality",
+"lit": null
+}
+},
+{
+"text": "ws9-sn43-12",
+"key": "dhammānaṃ",
+"part": null,
+"set": {
+"dpd": "quality; characteristic; trait; inherent quality",
+"lit": null
+}
+},
+{
+"text": "ws9-sn45-8",
+"key": "dhammānaṃ",
+"part": null,
+"set": {
+"dpd": "quality; characteristic; trait; inherent quality",
+"lit": null
+}
+},
+{
+"text": "ws4-dhp-4",
+"key": "dhammañ",
+"part": null,
+"set": {
+"dpd": "teaching; discourse; doctrine",
+"lit": null
+}
+},
+{
+"text": "ws9-mn139",
+"key": "dhammehi",
+"part": null,
+"set": {
+"dpd": "mental states",
+"lit": null
+}
+},
+{
+"text": "ws9-mn36",
+"key": "dhammehi",
+"part": null,
+"set": {
+"dpd": "mental states",
+"lit": null
+}
+},
+{
+"text": "ws9-sn45-8",
+"key": "dhammehi",
+"part": null,
+"set": {
+"dpd": "mental states",
+"lit": null
+}
+},
+{
+"text": "ws9-an8-53",
+"key": "dhāreyyāsi",
+"part": null,
+"set": {
+"dpd": "bears in mind; keeps in mind; remembers (something about)",
+"lit": "carries"
+}
+},
+{
+"text": "ws9-dhp-9",
+"key": "dhīrā",
+"part": null,
+"set": {
+"dpd": "wise man; sage; intelligent person",
+"lit": null
+}
+},
+{
+"text": "ws8-an10-61",
+"key": "duccaritāni",
+"part": null,
+"set": {
+"dpd": "misconduct; misbehaviour; bad behaviour (by)",
+"lit": null
+}
+},
+{
+"text": "ws8-an10-61",
+"key": "duccaritānaṃ",
+"part": null,
+"set": {
+"dpd": "misconduct; misbehaviour; bad behaviour (by)",
+"lit": null
+}
+},
+{
+"text": "ws9-an8-53",
+"key": "ekā",
+"part": null,
+"set": {
+"dpd": "alone; single; solitary",
+"lit": null
+}
+},
+{
+"text": "ws2-mn117-vaca",
+"key": "dhammā",
+"part": null,
+"set": {
+"dpd": "quality; characteristic; trait; inherent quality",
+"lit": null
+}
+},
+{
+"text": "ws3-mn117-sankappa",
+"key": "dhammā",
+"part": null,
+"set": {
+"dpd": "quality; characteristic; trait; inherent quality",
+"lit": null
+}
+},
+{
+"text": "ws3-an6-20",
+"key": "dhammā",
+"part": null,
+"set": {
+"dpd": "mental states",
+"lit": null
+}
+},
+{
+"text": "ws5-dhp-5",
+"key": "dhammā",
+"part": null,
+"set": {
+"dpd": "matter; thing; phenomenon",
+"lit": null
+}
+},
+{
+"text": "ws6-an3-16",
+"key": "dhammā",
+"part": null,
+"set": {
+"dpd": "mental states",
+"lit": null
+}
+},
+{
+"text": "ws6-sn35-240",
+"key": "dhammā",
+"part": null,
+"set": {
+"dpd": "mental states",
+"lit": null
+}
+},
+{
+"text": "ws8-mn38",
+"key": "dhammā",
+"part": null,
+"set": {
+"dpd": "mental states",
+"lit": null
+}
+},
+{
+"text": "ws6-sn35-23",
+"key": "dhammā",
+"part": null,
+"set": {
+"dpd": "mental phenomena; thoughts",
+"lit": null
+}
+},
+{
+"text": "ws6-sn35-28",
+"key": "dhammā",
+"part": null,
+"set": {
+"dpd": "mental phenomena; thoughts",
+"lit": null
+}
+},
+{
+"text": "ws6-sn35-247",
+"key": "dhammā",
+"part": null,
+"set": {
+"dpd": "mental states",
+"lit": null
+}
+},
+{
+"text": "ws7-mn37",
+"key": "dhammā",
+"part": null,
+"set": {
+"dpd": "matter; thing; phenomenon",
+"lit": null
+}
+},
+{
+"text": "ws8-kimvadi-sattha",
+"key": "dhammā",
+"part": null,
+"set": {
+"dpd": "matter; thing; phenomenon",
+"lit": null
+}
+},
+{
+"text": "ws9-an8-53",
+"key": "dhammā",
+"part": null,
+"set": {
+"dpd": "matter; thing; phenomenon",
+"lit": null
+}
+},
+{
+"text": "ws9-dhp-9",
+"key": "dhammā",
+"part": null,
+"set": {
+"dpd": "matter; thing; phenomenon",
+"lit": null
+}
+},
+{
+"text": "ws8-dhp-8",
+"key": "dhammam",
+"part": null,
+"set": {
+"dpd": "teaching; discourse; doctrine",
+"lit": null
+}
+},
+{
+"text": "ws9-mn70",
+"key": "dhāreti",
+"part": null,
+"set": {
+"dpd": "bears in mind; keeps in mind; remembers (something about)",
+"lit": "carries"
+},
+"ctx": "bears in mind; retains"
+},
+{
+"text": "ws7-sn36-6",
+"key": "aññatra",
+"part": null,
+"set": {
+"dpd": "apart (from); aside (from); other (than); except (for); without",
+"lit": null
+},
+"ctx": "apart from"
+},
+{
+"text": "ws9-mn36",
+"key": "aññatra",
+"part": null,
+"set": {
+"dpd": "apart (from); aside (from); other (than); except (for); without",
+"lit": null
+},
+"ctx": "apart from"
+},
+{
+"text": "ws9-sn54-11",
+"key": "aññatra",
+"part": null,
+"set": {
+"dpd": "apart (from); aside (from); other (than); except (for); without",
+"lit": null
+},
+"ctx": "except"
+},
+{
+"text": "ws9-an6-55",
+"key": "guṇe",
+"part": null,
+"set": {
+"dpd": "string; thread; tie",
+"lit": null
+}
+},
+{
+"text": "ws10-an4-67",
+"key": "ha",
+"part": null,
+"set": {
+"dpd": "indeed; truly; verily; and so",
+"lit": null
+}
+},
+{
+"text": "ws8-kimvadi-sattha",
+"key": "hetuṃ",
+"part": null,
+"set": {
+"dpd": "reason (for); cause (for); condition (for); sake (of)",
+"lit": null
+}
+},
+{
+"text": "ws3-an6-20",
+"key": "karaṇīyaṃ",
+"part": null,
+"set": {
+"dpd": "should be done; must be done; ought to be made; to be observed",
+"lit": "to be done"
+}
+},
+{
+"text": "ws5-sn22-59",
+"key": "karaṇīyaṃ",
+"part": null,
+"set": {
+"dpd": "should be done; must be done; ought to be made; to be observed",
+"lit": "to be done"
+}
+},
+{
+"text": "ws6-sn35-28",
+"key": "karaṇīyaṃ",
+"part": null,
+"set": {
+"dpd": "should be done; must be done; ought to be made; to be observed",
+"lit": "to be done"
+}
+},
+{
+"text": "ws7-mn37",
+"key": "karaṇīyaṃ",
+"part": null,
+"set": {
+"dpd": "should be done; must be done; ought to be made; to be observed",
+"lit": "to be done"
+}
+},
+{
+"text": "ws9-sn43-1",
+"key": "karaṇīyaṃ",
+"part": null,
+"set": {
+"dpd": "should be done; must be done; ought to be made; to be observed",
+"lit": "to be done"
+}
+},
+{
+"text": "ws9-sn43-12",
+"key": "karaṇīyaṃ",
+"part": null,
+"set": {
+"dpd": "should be done; must be done; ought to be made; to be observed",
+"lit": "to be done"
+}
+},
+{
+"text": "ws4-sn56-25",
+"key": "karaṇīyo",
+"part": null,
+"set": {
+"dpd": "should be done; must be done; ought to be made; to be observed",
+"lit": "to be done"
+}
+},
+{
+"text": "ws4-sn56-29",
+"key": "karaṇīyo",
+"part": null,
+"set": {
+"dpd": "should be done; must be done; ought to be made; to be observed",
+"lit": "to be done"
+}
+},
+{
+"text": "ws2-mn103",
+"key": "kallaṃ",
+"part": null,
+"set": {
+"dpd": "proper; valid; legitimate",
+"lit": null
+}
+},
+{
+"text": "ws5-sn22-59",
+"key": "kallaṃ",
+"part": null,
+"set": {
+"dpd": "proper; valid; legitimate",
+"lit": null
+}
+},
+{
+"text": "ws9-an6-55",
+"key": "kammaññā",
+"part": null,
+"set": {
+"dpd": "(of an instrument) playable",
+"lit": "workable"
+}
+},
+{
+"text": "ws10-an11-15",
+"key": "kamati",
+"part": null,
+"set": {
+"dpd": "goes (into); enters (into); penetrates; has an effect (on)",
+"lit": null
+}
+},
+{
+"text": "ws9-sn45-8",
+"key": "kappeti",
+"part": null,
+"set": {
+"dpd": "(of life) lives; leads; goes about",
+"lit": "causes to be suitable"
+}
+},
+{
+"text": "ws9-mn70",
+"key": "khamanti",
+"part": null,
+"set": {
+"dpd": "seems good (to); is acceptable (to); is suitable (for); is pleasing (to)",
+"lit": "endures"
+}
+},
+{
+"text": "ws9-mn139",
+"key": "kāmehi",
+"part": null,
+"set": {
+"dpd": "(objects of) pleasure; sensual pleasure; sexual pleasure; sensual temptation",
+"lit": null
+}
+},
+{
+"text": "ws9-mn36",
+"key": "kāmehi",
+"part": null,
+"set": {
+"dpd": "(objects of) pleasure; sensual pleasure; sexual pleasure; sensual temptation",
+"lit": null
+}
+},
+{
+"text": "ws9-sn45-8",
+"key": "kāmehi",
+"part": null,
+"set": {
+"dpd": "(objects of) pleasure; sensual pleasure; sexual pleasure; sensual temptation",
+"lit": null
+}
+},
+{
+"text": "ws9-an6-55",
+"key": "kusalo",
+"part": null,
+"set": {
+"dpd": "skilled; clever; competent; expert; adept (in)",
+"lit": null
+}
+},
+{
+"text": "ws8-an10-61",
+"key": "koṭi",
+"part": null,
+"set": {
+"dpd": "point; end point",
+"lit": null
+}
+},
+{
+"text": "ws9-an8-53",
+"key": "kūṭ’āgāra-sālāyaṃ",
+"part": null,
+"set": {
+"dpd": "name of monastery outside Vesālī",
+"lit": "peaked building hall"
+}
+},
+{
+"text": "ws5-sn22-59",
+"key": "labbhati",
+"part": null,
+"set": {
+"dpd": "is possible to get (to)",
+"lit": "is got"
+}
+},
+{
+"text": "ws5-sn22-59",
+"key": "labbhetha",
+"part": null,
+"set": {
+"dpd": "is possible to get (to)",
+"lit": "is got"
+}
+},
+{
+"text": "ws2-mn95",
+"key": "musā",
+"part": null,
+"set": {
+"dpd": "false; untrue; untruthful",
+"lit": "by falsehood"
+}
+},
+{
+"text": "ws9-dhp-9",
+"key": "nibbānaṃ",
+"part": null,
+"set": {
+"dpd": "(of mental defilement) complete quenching; total emancipation; complete cooling",
+"lit": "blowing away"
+}
+},
+{
+"text": "ws9-sn38-1",
+"key": "nibbānaṃ",
+"part": null,
+"set": {
+"dpd": "(of mental defilement) complete quenching; total emancipation; complete cooling",
+"lit": "blowing away"
+}
+},
+{
+"text": "ws9-sn38-1",
+"key": "nibbānassa",
+"part": null,
+"set": {
+"dpd": "(of mental defilement) complete quenching; total emancipation; complete cooling",
+"lit": "blowing away"
+}
+},
+{
+"text": "ws9-sn47-43",
+"key": "nibbānassa",
+"part": null,
+"set": {
+"dpd": "(of mental defilement) complete quenching; total emancipation; complete cooling",
+"lit": "blowing away"
+}
+},
+{
+"text": "ws3-an6-20",
+"key": "nikkhante",
+"part": null,
+"set": {
+"dpd": "elapsed; passed; finished; over",
+"lit": "gone out"
+}
+},
+{
+"text": "ws3-an6-20",
+"key": "nikkhantāya",
+"part": null,
+"set": {
+"dpd": "elapsed; passed; finished; over",
+"lit": "gone out"
+}
+},
+{
+"text": "ws10-mn31",
+"key": "nikkhipitvā",
+"part": null,
+"set": {
+"dpd": "sets aside; lays aside; keeps; saves; stores (something in)",
+"lit": "throws down"
+}
+},
+{
+"text": "ws6-dhp-6",
+"key": "pabbataṃ",
+"part": null,
+"set": {
+"dpd": "mountain; hill",
+"lit": null
+}
+},
+{
+"text": "ws5-sn5-10",
+"key": "paccesi",
+"part": null,
+"set": {
+"dpd": "believes; assumes (to be); takes as",
+"lit": "goes back"
+}
+},
+{
+"text": "ws1-an4-28",
+"key": "pacchimāya",
+"part": null,
+"set": {
+"dpd": "west; western",
+"lit": "last; behind"
+}
+},
+{
+"text": "ws7-sn36-12",
+"key": "pacchimā",
+"part": null,
+"set": {
+"dpd": "west; western",
+"lit": "last; behind"
+}
+},
+{
+"text": "ws9-dn16",
+"key": "pacchimā",
+"part": null,
+"set": {
+"dpd": "last; final",
+"lit": null
+},
+"ctx": "last"
+},
+{
+"text": "ws10-dhp-10",
+"key": "padaṃ",
+"part": null,
+"set": {
+"dpd": "place; position; state",
+"lit": null
+},
+"ctx": "state"
+},
+{
+"text": "ws8-dhp-8",
+"key": "padaṃ",
+"part": null,
+"set": {
+"dpd": "place; position; state",
+"lit": null
+},
+"ctx": "state"
+},
+{
+"text": "ws10-mn31",
+"key": "paccupaṭṭhitaṃ",
+"part": null,
+"set": {
+"dpd": "established; in place",
+"lit": "stood back near"
+}
+},
+{
+"text": "ws9-mn10-dhammanupassi",
+"key": "paccupaṭṭhitā",
+"part": null,
+"set": {
+"dpd": "established; in place",
+"lit": "stood back near"
+}
+},
+{
+"text": "ws9-sn43-12",
+"key": "paggaṇhāti",
+"part": null,
+"set": {
+"dpd": "applies effort; strives on; goes for it; endeavours",
+"lit": "grasps forward"
+}
+},
+{
+"text": "ws9-sn45-8",
+"key": "paggaṇhāti",
+"part": null,
+"set": {
+"dpd": "applies effort; strives on; goes for it; endeavours",
+"lit": "grasps forward"
+}
+},
+{
+"text": "ws9-mn10",
+"key": "pallaṅkaṃ",
+"part": null,
+"set": {
+"dpd": "cross-legged sitting position; meditation posture",
+"lit": null
+}
+},
+{
+"text": "ws10-mettabhavana",
+"key": "pariharāmi",
+"part": null,
+"set": {
+"dpd": "takes care (of); looks after; maintains",
+"lit": "carries around"
+}
+},
+{
+"text": "ws10-mettabhavana",
+"key": "pariharantu",
+"part": null,
+"set": {
+"dpd": "takes care (of); looks after; maintains",
+"lit": "carries around"
+}
+},
+{
+"text": "ws9-mn118",
+"key": "paripūreti",
+"part": null,
+"set": {
+"dpd": "fulfils; completes; accomplishes",
+"lit": "causes to fill all around"
+}
+},
+{
+"text": "ws9-mn118",
+"key": "paripūrenti",
+"part": null,
+"set": {
+"dpd": "fulfils; completes; accomplishes",
+"lit": "causes to fill all around"
+}
+},
+{
+"text": "ws10-dhp-10",
+"key": "pasanno",
+"part": null,
+"set": {
+"dpd": "pleased (with); full of faith (in); devoted (to)",
+"lit": "settled forward"
+}
+},
+{
+"text": "ws10-kn5-13",
+"key": "paṇītaṃ",
+"part": null,
+"set": {
+"dpd": "fine; refined; excellent; superior; sublime",
+"lit": "led forward"
+}
+},
+{
+"text": "ws5-sn22-59",
+"key": "paṇītaṃ",
+"part": null,
+"set": {
+"dpd": "fine; refined; excellent; superior; sublime",
+"lit": "led forward"
+}
+},
+{
+"text": "ws7-sn22-95",
+"key": "paṇītā",
+"part": null,
+"set": {
+"dpd": "fine; refined; excellent; superior; sublime",
+"lit": "led forward"
+}
+},
+{
+"text": "ws6-an3-16",
+"key": "paṭipajjati",
+"part": null,
+"set": {
+"dpd": "practices; follows a course of action; follows a method",
+"lit": null
+}
+},
+{
+"text": "ws6-sn35-240",
+"key": "paṭipajjatha",
+"part": null,
+"set": {
+"dpd": "practices; follows a course of action; follows a method",
+"lit": null
+}
+},
+{
+"text": "ws10-an4-67",
+"key": "paṭikkamantu",
+"part": null,
+"set": {
+"dpd": "goes away; retreats (from)",
+"lit": "goes back"
+}
+},
+{
+"text": "ws2-mn95",
+"key": "paññapema",
+"part": null,
+"set": {
+"dpd": "defines as; states; asserts; declares",
+"lit": "causes to actively know"
+}
+},
+{
+"text": "ws9-dhp-9",
+"key": "phusanti",
+"part": null,
+"set": {
+"dpd": "(of meditation attainments or Nibbāna) experiences; reaches; attains; achieves",
+"lit": "touches"
+}
+},
+{
+"text": "ws9-dhp-9",
+"key": "phusāmi",
+"part": null,
+"set": {
+"dpd": "(of meditation attainments or Nibbāna) experiences; reaches; attains; achieves",
+"lit": "touches"
+}
+},
+{
+"text": "ws2-mn58",
+"key": "piyā",
+"part": null,
+"set": {
+"dpd": "liked; pleasant; agreeable",
+"lit": null
+}
+},
+{
+"text": "ws1-an4-28",
+"key": "porāṇā",
+"part": null,
+"set": {
+"dpd": "ancient; of old",
+"lit": null
+}
+},
+{
+"text": "ws7-sn36-12",
+"key": "puthū",
+"part": null,
+"set": {
+"dpd": "many; different; various",
+"lit": null
+}
+},
+{
+"text": "ws5-sn5-10",
+"key": "pāpimā",
+"part": null,
+"set": {
+"dpd": "evil one; evil personified; epithet of Māra",
+"lit": "having evil quality"
+}
+},
+{
+"text": "ws6-sn35-240",
+"key": "pāpimā",
+"part": null,
+"set": {
+"dpd": "evil one; evil personified; epithet of Māra",
+"lit": "having evil quality"
+}
+},
+{
+"text": "ws8-ugghosanagatha",
+"key": "pāpimato",
+"part": null,
+"set": {
+"dpd": "evil one; evil personified; epithet of Māra",
+"lit": "having evil quality"
+}
+},
+{
+"text": "ws10-an4-67",
+"key": "pāṇā",
+"part": null,
+"set": {
+"dpd": "being; living being",
+"lit": "breath"
+}
+},
+{
+"text": "ws10-mettabhavana",
+"key": "pāṇā",
+"part": null,
+"set": {
+"dpd": "being; living being",
+"lit": "breath"
+}
+},
+{
+"text": "ws10-kn5-13",
+"key": "saccena",
+"part": null,
+"set": {
+"dpd": "truth; epithet of Nibbāna",
+"lit": null
+}
+},
+{
+"text": "ws9-mn36",
+"key": "sakkassa",
+"part": null,
+"set": {
+"dpd": "Sakyan; man of the Sakyan race",
+"lit": null
+}
+},
+{
+"text": "ws7-dhp-7",
+"key": "santo",
+"part": null,
+"set": {
+"dpd": "virtuous man; good person; wise person; sage",
+"lit": null
+}
+},
+{
+"text": "ws10-dhp-10",
+"key": "santaṃ",
+"part": null,
+"set": {
+"dpd": "still; calm; at peace; tranquil",
+"lit": "calmed"
+},
+"ctx": "peaceful"
+},
+{
+"text": "ws7-sn36-3",
+"key": "santaṃ",
+"part": null,
+"set": {
+"dpd": "still; calm; at peace; tranquil",
+"lit": "calmed"
+},
+"ctx": "peaceful"
+},
+{
+"text": "ws7-sn36-6",
+"key": "samāno",
+"part": null,
+"set": {
+"dpd": "being; having; existing",
+"lit": null
+}
+},
+{
+"text": "ws9-mn70",
+"key": "samāno",
+"part": null,
+"set": {
+"dpd": "being; having; existing",
+"lit": null
+}
+},
+{
+"text": "ws3-an6-20",
+"key": "sati",
+"part": null,
+"set": {
+"dpd": "mindfulness; presence; recollection; awareness",
+"lit": null
+}
+},
+{
+"text": "ws6-sn35-247",
+"key": "sati",
+"part": null,
+"set": {
+"dpd": "mindfulness; presence; recollection; awareness",
+"lit": null
+}
+},
+{
+"text": "ws8-sn12-62",
+"key": "sati",
+"part": null,
+"set": {
+"dpd": "mindfulness; presence; recollection; awareness",
+"lit": null
+}
+},
+{
+"text": "ws9-dhp-9",
+"key": "sati",
+"part": null,
+"set": {
+"dpd": "mindfulness; presence; recollection; awareness",
+"lit": null
+}
+},
+{
+"text": "ws9-mn10-dhammanupassi",
+"key": "sati",
+"part": null,
+"set": {
+"dpd": "mindfulness; presence; recollection; awareness",
+"lit": null
+}
+},
+{
+"text": "ws9-mn118",
+"key": "sati",
+"part": null,
+"set": {
+"dpd": "mindfulness; presence; recollection; awareness",
+"lit": null
+}
+},
+{
+"text": "ws9-mn70",
+"key": "sati",
+"part": null,
+"set": {
+"dpd": "mindfulness; presence; recollection; awareness",
+"lit": null
+}
+},
+{
+"text": "ws9-sn43-1",
+"key": "sati",
+"part": null,
+"set": {
+"dpd": "mindfulness; presence; recollection; awareness",
+"lit": null
+}
+},
+{
+"text": "ws3-an6-20",
+"key": "satiñ",
+"part": null,
+"set": {
+"dpd": "mindfulness; presence; recollection; awareness",
+"lit": null
+}
+},
+{
+"text": "ws6-sn35-247",
+"key": "satiyā",
+"part": null,
+"set": {
+"dpd": "mindfulness; presence; recollection; awareness",
+"lit": null
+}
+},
+{
+"text": "ws10-an4-67",
+"key": "pāpam",
+"part": null,
+"set": {
+"dpd": "evil action; crime; sin; wrongdoing; misdeed (in)",
+"lit": null
+}
+},
+{
+"text": "ws8-an10-61",
+"key": "sucaritāni",
+"part": null,
+"set": {
+"dpd": "good conduct; good behaviour (by)",
+"lit": "well behaved"
+}
+},
+{
+"text": "ws8-an10-61",
+"key": "sucaritānaṃ",
+"part": null,
+"set": {
+"dpd": "good conduct; good behaviour (by)",
+"lit": "well behaved"
+}
+},
+{
+"text": "ws7-dhp-7",
+"key": "sukhena",
+"part": null,
+"set": {
+"dpd": "ease; comfort; happiness; pleasure; contentment",
+"lit": null
+}
+},
+{
+"text": "ws8-sn12-23",
+"key": "sukhassa",
+"part": null,
+"set": {
+"dpd": "ease; comfort; happiness; pleasure; contentment",
+"lit": null
+}
+},
+{
+"text": "ws9-mn36",
+"key": "sukhassa",
+"part": null,
+"set": {
+"dpd": "ease; comfort; happiness; pleasure; contentment",
+"lit": null
+}
+},
+{
+"text": "ws9-sn45-8",
+"key": "sukhassa",
+"part": null,
+"set": {
+"dpd": "ease; comfort; happiness; pleasure; contentment",
+"lit": null
+}
+},
+{
+"text": "ws7-sn22-95",
+"key": "sāro",
+"part": null,
+"set": {
+"dpd": "core; essence; substance; value (in)",
+"lit": null
+}
+},
+{
+"text": "ws9-mn29",
+"key": "sāraṃ",
+"part": null,
+"set": {
+"dpd": "hardwood; heartwood",
+"lit": null
+}
+},
+{
+"text": "ws5-sn22-59",
+"key": "tasmā",
+"part": null,
+"set": {
+"dpd": "therefore; that is why",
+"lit": "from that"
+}
+},
+{
+"text": "ws7-mn43",
+"key": "tasmā",
+"part": null,
+"set": {
+"dpd": "therefore; that is why",
+"lit": "from that"
+}
+},
+{
+"text": "ws9-kn3-73",
+"key": "tasmā",
+"part": null,
+"set": {
+"dpd": "therefore; that is why",
+"lit": "from that"
+}
+},
+{
+"text": "ws9-sn46-21",
+"key": "tasmā",
+"part": null,
+"set": {
+"dpd": "therefore; that is why",
+"lit": "from that"
+}
+},
+{
+"text": "ws1-an4-28",
+"key": "uttarāya",
+"part": null,
+"set": {
+"dpd": "northern; north",
+"lit": "higher"
+}
+},
+{
+"text": "ws7-sn36-12",
+"key": "uttarā",
+"part": null,
+"set": {
+"dpd": "northern; north",
+"lit": "higher"
+}
+},
+{
+"text": "ws8-sn12-1",
+"key": "upādānaṃ",
+"part": null,
+"set": {
+"dpd": "grasping; clinging; acquiring; appropriating; taking possession; identifying",
+"lit": "taking near"
+}
+},
+{
+"text": "ws8-sn12-23",
+"key": "upādānaṃ",
+"part": null,
+"set": {
+"dpd": "grasping; clinging; acquiring; appropriating; taking possession; identifying",
+"lit": "taking near"
+}
+},
+{
+"text": "ws8-sn12-23",
+"key": "upādānassa",
+"part": null,
+"set": {
+"dpd": "grasping; clinging; acquiring; appropriating; taking possession; identifying",
+"lit": "taking near"
+}
+},
+{
+"text": "ws9-sn43-1",
+"key": "upādāya",
+"part": null,
+"set": {
+"dpd": "on account (of); because (of); with reference (to)",
+"lit": "taking near"
+}
+},
+{
+"text": "ws9-sn43-12",
+"key": "upādāya",
+"part": null,
+"set": {
+"dpd": "on account (of); because (of); with reference (to)",
+"lit": "taking near"
+}
+},
+{
+"text": "ws9-mn36",
+"key": "uttari",
+"part": null,
+"set": {
+"dpd": "more; moreover; further (than); beyond",
+"lit": null
+}
+},
+{
+"text": "ws1-kn5-16",
+"key": "tapo",
+"part": null,
+"set": {
+"dpd": "spiritual practice; religious practice",
+"lit": "burning"
+}
+},
+{
+"text": "ws9-dhp-9",
+"key": "tapo",
+"part": null,
+"set": {
+"dpd": "spiritual practice; religious practice",
+"lit": "burning"
+}
+},
+{
+"text": "ws5-dhp-5",
+"key": "saṅkhārā",
+"part": null,
+"set": {
+"dpd": "mental formation; mental activity; thought processes; fourth of the five aggregates",
+"lit": "making together"
+}
+},
+{
+"text": "ws5-sn22-33",
+"key": "saṅkhārā",
+"part": null,
+"set": {
+"dpd": "mental formation; mental activity; thought processes; fourth of the five aggregates",
+"lit": "making together"
+}
+},
+{
+"text": "ws5-sn22-59",
+"key": "saṅkhārā",
+"part": null,
+"set": {
+"dpd": "mental formation; mental activity; thought processes; fourth of the five aggregates",
+"lit": "making together"
+}
+},
+{
+"text": "ws5-sn22-59",
+"key": "saṅkhāresu",
+"part": null,
+"set": {
+"dpd": "mental formation; mental activity; thought processes; fourth of the five aggregates",
+"lit": "making together"
+}
+},
+{
+"text": "ws5-sn22-81",
+"key": "saṅkhāre",
+"part": null,
+"set": {
+"dpd": "mental formation; mental activity; thought processes; fourth of the five aggregates",
+"lit": "making together"
+}
+},
+{
+"text": "ws5-sn22-59",
+"key": "veyyākaraṇasmiṃ",
+"part": null,
+"set": {
+"dpd": "detailed exposition; one of the nine kinds of suttas",
+"lit": null
+}
+},
+{
+"text": "ws6-sn35-28",
+"key": "veyyākaraṇasmiṃ",
+"part": null,
+"set": {
+"dpd": "detailed exposition; one of the nine kinds of suttas",
+"lit": null
+}
+},
+{
+"text": "ws3-dhp-3",
+"key": "verī",
+"part": null,
+"set": {
+"dpd": "enemy; foe; opponent; hostile person",
+"lit": null
+}
+},
+{
+"text": "ws3-dhp-3",
+"key": "verinaṃ",
+"part": null,
+"set": {
+"dpd": "enemy; foe; opponent; hostile person",
+"lit": null
+}
+},
+{
+"text": "ws6-sn35-247",
+"key": "viditvā",
+"part": null,
+"set": {
+"dpd": "having known; having perceived; having understood",
+"lit": null
+}
+},
+{
+"text": "ws9-kn3-73",
+"key": "viditvā",
+"part": null,
+"set": {
+"dpd": "having known; having perceived; having understood",
+"lit": null
+}
+},
+{
+"text": "ws9-mn118",
+"key": "vineyya",
+"part": null,
+"set": {
+"dpd": "removes; gets rid (of)",
+"lit": "leads away"
+}
+},
+{
+"text": "ws9-sn45-8",
+"key": "vineyya",
+"part": null,
+"set": {
+"dpd": "removes; gets rid (of)",
+"lit": "leads away"
+}
+},
+{
+"text": "ws9-sn47-35",
+"key": "vineyya",
+"part": null,
+"set": {
+"dpd": "removes; gets rid (of)",
+"lit": "leads away"
+}
+},
+{
+"text": "ws9-sn47-40",
+"key": "vineyya",
+"part": null,
+"set": {
+"dpd": "removes; gets rid (of)",
+"lit": "leads away"
+}
+},
+{
+"text": "ws9-sn47-9",
+"key": "vineyya",
+"part": null,
+"set": {
+"dpd": "removes; gets rid (of)",
+"lit": "leads away"
+}
+},
+{
+"text": "ws8-mn28",
+"key": "vuttaṃ",
+"part": null,
+"set": {
+"dpd": "said; told; spoken; mentioned",
+"lit": null
+}
+},
+{
+"text": "ws9-mn139",
+"key": "vuttaṃ",
+"part": null,
+"set": {
+"dpd": "said; told; spoken; mentioned",
+"lit": null
+}
+},
+{
+"text": "ws9-sn54-11",
+"key": "vuṭṭhito",
+"part": null,
+"set": {
+"dpd": "(of meditation) emerged (from); come out (of)",
+"lit": "stood up"
+}
+},
+{
+"text": "ws4-sn56-25",
+"key": "yogo",
+"part": null,
+"set": {
+"dpd": "effort; exertion; undertaking; task",
+"lit": "yoking"
+}
+},
+{
+"text": "ws4-sn56-29",
+"key": "yogo",
+"part": null,
+"set": {
+"dpd": "effort; exertion; undertaking; task",
+"lit": "yoking"
+}
+},
+{
+"text": "ws7-dhp-7",
+"key": "yogā",
+"part": null,
+"set": {
+"dpd": "meditation; contemplation",
+"lit": "yoking"
+}
+},
+{
+"text": "ws9-an8-53",
+"key": "yam",
+"part": null,
+"set": {
+"dpd": "whoever; whatever; whichever",
+"lit": null
+}
+},
+{
+"text": "ws5-sn22-59",
+"key": "ñāṇaṃ",
+"part": null,
+"set": {
+"dpd": "knowing (of); understanding (of); insight (into)",
+"lit": null
+}
+},
+{
+"text": "ws6-sn35-28",
+"key": "ñāṇaṃ",
+"part": null,
+"set": {
+"dpd": "knowing (of); understanding (of); insight (into)",
+"lit": null
+}
+},
+{
+"text": "ws8-sn12-23",
+"key": "ñāṇaṃ",
+"part": null,
+"set": {
+"dpd": "knowing (of); understanding (of); insight (into)",
+"lit": null
+}
+},
+{
+"text": "ws9-sn45-8",
+"key": "ñāṇaṃ",
+"part": null,
+"set": {
+"dpd": "knowing (of); understanding (of); insight (into)",
+"lit": null
+}
+},
+{
+"text": "ws8-sn12-23",
+"key": "ñāṇassa",
+"part": null,
+"set": {
+"dpd": "knowing (of); understanding (of); insight (into)",
+"lit": null
+}
+},
+{
+"text": "ws6-sn35-247",
+"key": "ākāsaṃ",
+"part": null,
+"set": {
+"dpd": "sky; air",
+"lit": "space"
+}
+},
+{
+"text": "ws7-sn36-2",
+"key": "yadi",
+"part": null,
+"set": {
+"dpd": "whether… or",
+"lit": null
+}
+}
+],
+"fields": {
+"adhiṭṭhāti 2": {
+"dpdId": "3204",
+"dpd": "concentrates; focuses; fixes attention (on)",
+"lit": "stands above",
+"more": [
+"stands firmly; takes a stand; makes up one's mind; determines",
+"determines; orders; arranges; manages; supervises"
+]
+},
+"no 1.1": {
+"dpdId": "38883",
+"dpd": "no; not",
+"lit": null,
+"more": [
+"(adds a question mark) surely?; didn't?; isn't it?; definitely?",
+"then; now; indeed",
+"(pron) us (object)",
+"(pron) by us; with us",
+"(pron) for us; to us",
+"(pron) our"
+]
+},
+"no 2.3": {
+"dpdId": "38888",
+"dpd": "for us; to us",
+"lit": null,
+"more": [
+"(ind) no; not",
+"(ind) (adds a question mark) surely?; didn't?; isn't it?; definitely?",
+"(ind) then; now; indeed",
+"us (object)",
+"by us; with us",
+"our"
+]
+},
+"dhamma 1.04": {
+"dpdId": "34629",
+"dpd": "mental phenomena; thoughts",
+"lit": null,
+"more": [
+"nature; character",
+"quality; characteristic; trait; inherent quality",
+"teaching; discourse; doctrine",
+"mental states",
+"matter; thing; phenomenon",
+"truth; reality; principle; truth behind the teaching",
+"virtue; moral behaviour",
+"law; case; rule; legal process"
+]
+},
+"evaṃ 1": {
+"dpdId": "18134",
+"dpd": "thus; this; like this; similarly; in the same manner; just as; such",
+"lit": null,
+"more": [
+"yes!; that is right!; correct!"
+]
+},
+"evaṃ 2": {
+"dpdId": "18135",
+"dpd": "yes!; that is right!; correct!",
+"lit": null,
+"more": [
+"thus; this; like this; similarly; in the same manner; just as; such"
+]
+}
+}
+}

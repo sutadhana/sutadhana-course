@@ -19,8 +19,18 @@ and the `version` in `data/groups/index.json` when data changes.
   `ffmpeg -i <his file> -c:a aac -b:a 64k -ac 1 -ar 48000 -movflags +faststart audio/<text id>.m4a`.
   Then `python3 tools/level_audio.py audio/<text id>.m4a` (same even loudness as all the other
   recordings, about -16.5 LUFS, gentle 1.5:1 compression and a limiter; quality before volume).
+  Then cut what Mor says before the Pāḷi (lesson and reading number, the title, "Dhammapada 78",
+  also verse numbers he says between verses): no box may play anything but its own Pāḷi.
+  `python3 tools/cut_audio.py audio/<text id>.m4a 0-<first Pāḷi − 0.35 s> [<start>-<end> …]`
+  (lossless: whole AAC frames are left out, in the pauses; find the spots with a Whisper pass).
   Then `python3 tools/build_readalong.py <text id>` makes the read-along
   timings (`data/sync/<text>.json`); look at any lines it reports.
+  Then `python3 tools/snap_boxes.py <text id>` puts each box's start in the pause before it, and
+  `python3 tools/check_boxes.py <text id>` listens to every box boundary and reports low scores.
+- Long passages are split into boxes in `tools/boxes.py` (question ends the first box, examples,
+  conclusion); `d["boxOf"]` lets "My translation" follow. Rebuild the read-along after a split.
+- The DPD sense shown for a word must fit the text: `tools/sense_fixes.json` (applied by
+  `tools/corrections.py`) holds the checked choices; check every new text's words the same way.
 - New texts in the library: `python3 tools/build_freq.py <dpd-db>/db/backup_tsv` (which words
   the review shows first, and the next lesson's key words).
 - New group: `python3 tools/build_review_cal.py` (calendar files for the daily review reminder)

@@ -1,5 +1,9 @@
 {
+<<<<<<< HEAD
  "version": "2026-12-10c",
+=======
+ "version": "2026-12-10b",
+>>>>>>> a4a8ea2 (First box starts with the Pāḷi; long passages split into boxes; DPD senses checked against every text)
  "current": "oc3",
  "groups": [
   {
