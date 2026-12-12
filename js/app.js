@@ -350,6 +350,12 @@
   }
   async function headerWithDue(active) {
     header(active, 0);
+    if (state.group && state.group.open && !state.deck) {
+      // the open page's deck reads every text of the book: don't hold the page for it, add the number when ready
+      const h = location.hash;
+      getDeck().then((dk) => { const n = dueInfo(dk).total; if (n && location.hash === h) header(active, n); }).catch(() => {});
+      return;
+    }
     try { const d = dueInfo(await getDeck()); header(active, d.total); } catch (e) { /* ignore */ }
   }
   function footer() {
@@ -947,8 +953,8 @@
     // a word is new unless the class met it in an earlier lesson (see seenInClass)
     let before = lesson ? lesson.n : null;
     if (before == null) { const home = visibleLessons(g).find((l) => lessonTexts(l).includes(tid)); before = home ? home.n : Infinity; }
-    const seen = await seenInClass(g, before);
-    const isNew = (w) => !metBefore(w, seen);
+    const seen = markNew ? await seenInClass(g, before) : null;   // the open page shows no new-word marks
+    const isNew = (w) => !!seen && !metBefore(w, seen);
 
     // read-along: when each line (or sentence) starts and ends in Mor's reading (data/sync/<text>.json)
     let sync = null;
@@ -1439,6 +1445,7 @@
   async function viewReviewHome() {
     const g = state.group;
     const done = visibleLessons(g), last = done[done.length - 1];
+    if (g.open && !state.deck) { header("review", 0); $("#main").innerHTML = `<p class="loading">Getting the words of all the readings ready…</p>`; }
     const allDeck = await getDeck(), all = dueInfo(allDeck);
     header("review", all.total);
     const nx = await nextLesson(g);
