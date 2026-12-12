@@ -1877,9 +1877,17 @@
     const known = last && idx.groups.some((x) => x.id === last);
     const standalone = matchMedia("(display-mode: standalone)").matches || navigator.standalone === true;
     if (known && standalone && !missing) { location.replace(`#/${last}`); return; }   // the saved app opens the student's own class page
-    await headerWithDue("lessons");
-    let due = 0; try { due = dueInfo(await getDeck()).total; } catch (e) { /* ignore */ }
-    const tile = (href, ic, title, sub, extra = "") => `<a class="row open-tile" href="${href}"><span class="mico">${ic}</span>
+    // shown at once; the number of cards due is added when the review deck is ready (it reads every text)
+    header("lessons", 0);
+    const shownHash = location.hash;
+    getDeck().then((dk) => {
+      const n = dueInfo(dk).total;
+      if (!n || location.hash !== shownHash) return;
+      header("lessons", n);
+      const b = $("#tileReview b"); if (b && !b.querySelector(".due")) b.insertAdjacentHTML("beforeend", ` <span class="due" aria-label="${n} cards due">${n}</span>`);
+    }).catch(() => {});
+    const due = 0;
+    const tile = (href, ic, title, sub, extra = "") => `<a class="row open-tile" href="${href}" id="tile${title.split(" ")[0]}"><span class="mico">${ic}</span>
       <span class="t"><b>${title}${extra}</b><span>${sub}</span></span><span class="arr" aria-hidden="true">›</span></a>`;
     const IC = {
       lib: `<svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M4 19V5a2 2 0 0 1 2-2h13v15H6a2 2 0 0 0-2 2zm0 0a2 2 0 0 0 2 2h13"/><path d="M8 7h7M8 11h5"/></svg>`,
