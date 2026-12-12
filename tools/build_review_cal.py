@@ -10,7 +10,7 @@ when a new group is added to data/groups/index.json.
 import json, pathlib
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
-groups = [g["id"] for g in json.loads((ROOT / "data/groups/index.json").read_text())["groups"]]
+groups = [g["id"] for g in json.loads((ROOT / "data/groups/index.json").read_text())["groups"]] + ["open"]   # "open": the page for everyone
 out = ROOT / "cal" / "review"
 out.mkdir(parents=True, exist_ok=True)
 
@@ -27,7 +27,7 @@ def fold(line):
     return "\r\n ".join(parts)
 
 for gid in groups:
-    page = f"https://learn.sutadhana.com/#/{gid}/review"
+    page = "https://learn.sutadhana.com/#/review" if gid == "open" else f"https://learn.sutadhana.com/#/{gid}/review"
     for h in range(24):
         for m in (0, 30):
             hm = f"{h:02d}{m:02d}"

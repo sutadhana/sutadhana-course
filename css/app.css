@@ -888,3 +888,14 @@ html.ptr-on, html.ptr-on body{overscroll-behavior-y:contain}
 .mth-in{display:none}
 @media (max-width:600px){.gram-body td.mth-td{display:none}.mth-in{display:block;margin:6px auto 2px;width:max-content}.mth-btn{width:84px}.mth-zoom{width:17px;height:17px;right:3px;bottom:3px}.mth-zoom svg{width:10px;height:10px}}
 @media (prefers-reduced-motion:reduce){.mth-btn,.mth-panel{transition:none}}
+/* the open page (learn.sutadhana.com): tiles for the library, review and grammar */
+.open-tiles{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+@media (max-width:640px){.open-tiles{grid-template-columns:1fr}}
+.open-tile .mico{flex:none;width:44px;height:44px;border-radius:12px;background:var(--soft);color:var(--accent);display:grid;place-items:center}
+.open-tile .t b .due{display:inline-block;min-width:22px;padding:0 7px;margin-left:6px;border-radius:999px;background:var(--copper);color:#FDFCF7;font-size:.8rem;line-height:22px;text-align:center;vertical-align:middle}
+.home-class{padding:0}
+.home-class summary{cursor:pointer;padding:16px 20px;font-size:1.05rem;color:var(--accent);list-style:none}
+.home-class summary::-webkit-details-marker{display:none}
+.home-class summary::after{content:" ›"}
+.home-class[open] summary::after{content:" ⌄"}
+.home-class .home-open{margin:0 16px 16px}

@@ -33,6 +33,29 @@
   const state = { dataVersion: "", group: null, gid: null, deck: null, lastReader: null, audio: null };
   const HP_ICON = `<svg class="hp" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M3 18v-6a9 9 0 0 1 18 0v6"/><path d="M21 19a2 2 0 0 1-2 2h-1v-6h3zM3 19a2 2 0 0 0 2 2h1v-6H3z"/></svg>`;
 
+  /* The open page (learn.sutadhana.com with nothing after it): for anyone, in a course group or not.
+     Library, reader, review and grammar, but no lessons and no recordings.  Its pages have no group
+     in the address (#/library, #/review …); inside the app it is the group "open". */
+  const OPEN = "open";
+  const OPEN_VIEWS = new Set(["read", "review", "grammar", "bookgrammar", "library", "more"]);
+  const gbase = (id) => id === OPEN ? "#/" : "#/" + id;
+  const gsub = (id) => id === OPEN ? "#/" : "#/" + id + "/";
+  async function openGroup() {
+    if (state.group && state.gid === OPEN) return state.group;
+    // the review follows the book: each book lesson's readings form one "lesson" of words
+    const lib = await load("library/index.json");
+    const lessons = [];
+    lib.filter((x) => x.id.startsWith("ncrp-") && x.bookLesson).forEach((x) => {
+      const n = +x.bookLesson;
+      let l = lessons.find((y) => y.n === n);
+      if (!l) lessons.push(l = { n, title: `Readings of book lesson ${n}`, items: [], published: true });
+      l.items.push({ text: x.id });
+    });
+    lessons.sort((a, b) => a.n - b.n);
+    const g = { id: OPEN, open: true, lessons, next: null, notes: {}, settings: { markNewWords: false } };
+    state.group = g; state.gid = OPEN; state.deck = null;
+    return g;
+  }
   async function getGroup(gid) {
     if (state.group && state.gid === gid) return state.group;
     const g = await load(`groups/${gid}.json`);
@@ -286,12 +309,12 @@
     if (GRAMMAR_IDS && !GRAMMAR_IDS.size) return html;
     return html.replace(GRAMMAR_RE, (m) => {
       if (CASES.includes(m) && src && src.t) {
-        return `<a class="glink" href="#/${state.gid}/grammar/cases" data-case="${m}" data-t="${esc(src.t)}" data-k="${esc(src.k)}" data-pi="${src.pi ?? ""}">${m}</a>`;
+        return `<a class="glink" href="${gsub(state.gid)}grammar/cases" data-case="${m}" data-t="${esc(src.t)}" data-k="${esc(src.k)}" data-pi="${src.pi ?? ""}">${m}</a>`;
       }
       let [, id, focus] = GRAMMAR_TERMS.find((t) => t[0] === m);
       if (id === "pronouns") [id, focus] = pronounTopic(label, lemma);
       if (GRAMMAR_IDS && !GRAMMAR_IDS.has(id)) return m;
-      return `<a class="glink" href="#/${state.gid}/grammar/${id}" data-gram="${id}"${focus ? ` data-focus="${esc(focus)}"` : ""}>${m}</a>`;
+      return `<a class="glink" href="${gsub(state.gid)}grammar/${id}" data-gram="${id}"${focus ? ` data-focus="${esc(focus)}"` : ""}>${m}</a>`;
     });
   }
 
@@ -314,14 +337,14 @@
     const g = state.group;
     const tab = (id, label, href, extra = "") => `<a href="${href}"${active === id ? ' aria-current="page"' : ""}>${label}${extra}</a>`;
     $("#top").innerHTML = `<div class="top-in">
-      <div class="brandrow"><a class="brand" href="#/${g.id}"><b>Sutadhana</b><span>Pāḷi course</span></a>
+      <div class="brandrow"><a class="brand" href="${gbase(g.id)}"><b>Sutadhana</b><span>Pāḷi course</span></a>
         <button class="tourbtn" id="tourBtn" type="button"><svg width="13" height="13" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><polygon points="7 4 20 12 7 20 7 4"/></svg><span class="t-long">Take a tour</span><span class="t-short">Tour</span></button></div>
       <nav class="tabs" aria-label="Sections">
-        ${tab("lessons", "Lessons", `#/${g.id}`)}
-        ${tab("review", "Review", `#/${g.id}/review`, dueCount ? `<span class="due" aria-label="${dueCount} cards due">${dueCount}</span>` : "")}
-        ${tab("grammar", "Grammar", `#/${g.id}/grammar`)}
-        ${tab("library", "Library", `#/${g.id}/library`)}
-        ${tab("more", "More", `#/${g.id}/more`)}
+        ${tab("lessons", g.open ? "Home" : "Lessons", `${gbase(g.id)}`)}
+        ${tab("review", "Review", `${gsub(g.id)}review`, dueCount ? `<span class="due" aria-label="${dueCount} cards due">${dueCount}</span>` : "")}
+        ${tab("grammar", "Grammar", `${gsub(g.id)}grammar`)}
+        ${tab("library", "Library", `${gsub(g.id)}library`)}
+        ${tab("more", "More", `${gsub(g.id)}more`)}
       </nav></div>`;
     paintSwitch();
   }
@@ -330,7 +353,7 @@
     try { const d = dueInfo(await getDeck()); header(active, d.total); } catch (e) { /* ignore */ }
   }
   function footer() {
-    $("#credit").innerHTML = `Word meanings from the <a href="https://www.dpdict.net" target="_blank" rel="noopener">Digital Pāḷi Dictionary</a> by Bodhirasa Bhikkhu, used under <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/" target="_blank" rel="noopener">CC BY-NC-SA 4.0</a>; grammar labels simplified and some meanings chosen to fit the passage. Translations are credited under each text. For participants of the course: please don’t share this site outside the group.`;
+    $("#credit").innerHTML = `Word meanings from the <a href="https://www.dpdict.net" target="_blank" rel="noopener">Digital Pāḷi Dictionary</a> by Bodhirasa Bhikkhu, used under <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/" target="_blank" rel="noopener">CC BY-NC-SA 4.0</a>; grammar labels simplified and some meanings chosen to fit the passage. Translations are credited under each text.${state.group && state.group.open ? "" : " For participants of the course: please don’t share this site outside the group."}`;
   }
   const fmtDate = (iso) => iso ? new Date(iso + "T12:00:00").toLocaleDateString("en-GB", { weekday: "short", day: "numeric", month: "long", year: "numeric" }) : "";
   const fmtShort = (iso) => iso ? new Date(iso + "T12:00:00").toLocaleDateString("en-GB", { weekday: "short", day: "numeric", month: "short" }) : "";
@@ -377,7 +400,7 @@
     const f = (d) => d.toISOString().replace(/[-:]/g, "").replace(/\.\d{3}/, "");
     const days = sc.weekdays.map((x) => ["SU", "MO", "TU", "WE", "TH", "FR", "SA"][x]).join(",");
     const rule = `RRULE:FREQ=WEEKLY;BYDAY=${days}` + (sc.until ? `;UNTIL=${sc.until.replace(/-/g, "")}T235959Z` : "");
-    const page = `https://learn.sutadhana.com/#/${g.id}`;
+    const page = `https://learn.sutadhana.com/${gbase(g.id)}`;
     const google = "https://calendar.google.com/calendar/render?action=TEMPLATE" +
       "&text=" + encodeURIComponent("Pāḷi class (Sutadhana)") +
       "&dates=" + f(a) + "/" + f(b) +
@@ -421,7 +444,7 @@
     const d = new Date(), ymd = `${d.getFullYear()}${String(d.getMonth() + 1).padStart(2, "0")}${String(d.getDate()).padStart(2, "0")}`;
     const t = (mm) => `${String(h).padStart(2, "0")}${String(mm).padStart(2, "0")}00`;
     const tz = Intl.DateTimeFormat().resolvedOptions().timeZone || "";
-    const page = `https://learn.sutadhana.com/#/${g.id}/review`;
+    const page = `https://learn.sutadhana.com/${gsub(g.id)}review`;
     const google = "https://calendar.google.com/calendar/render?action=TEMPLATE" +
       "&text=" + encodeURIComponent("Pāḷi word review (5 minutes)") +
       "&dates=" + ymd + "T" + t(m) + "/" + ymd + "T" + t(m + 5) + (tz ? "&ctz=" + encodeURIComponent(tz) : "") +
@@ -496,11 +519,11 @@
       }
       if (it.guide) {
         const roman = Object.keys(ROMAN).find((r) => ROMAN[r] === +it.guide) || it.guide;
-        return `${head}<a class="${cls}" href="#/${state.group.id}/bookgrammar/${esc(it.guide)}"><span class="dot">${k}</span>
+        return `${head}<a class="${cls}" href="${gsub(state.group.id)}bookgrammar/${esc(it.guide)}"><span class="dot">${k}</span>
           <span class="t"><b>Grammar Guide for the book · Grammar ${esc(roman)}</b><small>The grammar of Lesson ${esc(it.guide)}, in simple words</small></span><span class="arr" aria-hidden="true">›</span></a>`;
       }
       if (it.grammar) {
-        return `${head}<a class="${cls}" href="#/${state.group.id}/grammar/${esc(it.grammar)}"><span class="dot">${k}</span>
+        return `${head}<a class="${cls}" href="${gsub(state.group.id)}grammar/${esc(it.grammar)}"><span class="dot">${k}</span>
           <span class="t"><b>${esc(it.label || GRAMMAR_TITLES[it.grammar] || it.grammar)}</b><small>Mor’s grammar guide</small></span><span class="arr" aria-hidden="true">›</span></a>`;
       }
       if (!it.text && it.url) return `${head}<a class="${cls}" href="${esc(it.url)}" target="_blank" rel="noopener"><span class="dot">${k}</span><span class="t"><b>${esc(it.label || "")}</b>${it.detail ? `<small>${esc(it.detail)}</small>` : ""}</span><span class="arr" aria-hidden="true">↗</span></a>`;
@@ -516,7 +539,7 @@
     $("#gmBody").innerHTML = `<div class="eyebrow">A New Course in Reading Pāḷi</div><h2 id="gmTitle">Grammar ${esc(id)}</h2>
       <p style="margin:0 0 12px">In the book, <b>pages ${esc(b.pages)}</b>. Its sections, with the matching topic in Mor’s grammar guide:</p>
       <ol class="bookg-list">${b.sections.map(([t, gid]) => `<li><span>${esc(t)}</span>${gid ? `<a href="#" data-gram="${gid}">Grammar guide ›</a>` : ""}</li>`).join("")}</ol>
-      <p class="bookg-btns"><a class="btn primary" href="#/${g.id}/bookgrammar/${ROMAN[id]}">Grammar Guide for the book</a>${g.book ? `<a class="btn" href="${esc(g.book)}" target="_blank" rel="noopener">Open the book · pages ${esc(b.pages)}</a>` : ""}${g.materials ? `<a class="btn" href="${esc(g.materials)}" target="_blank" rel="noopener">Course materials folder</a>` : ""}</p>`;
+      <p class="bookg-btns"><a class="btn primary" href="${gsub(g.id)}bookgrammar/${ROMAN[id]}">Grammar Guide for the book</a>${g.book ? `<a class="btn" href="${esc(g.book)}" target="_blank" rel="noopener">Open the book · pages ${esc(b.pages)}</a>` : ""}${g.materials ? `<a class="btn" href="${esc(g.materials)}" target="_blank" rel="noopener">Course materials folder</a>` : ""}</p>`;
     const m = $("#gmodal");
     m.hidden = false; document.body.classList.add("modal-open");
     requestAnimationFrame(() => m.classList.add("show"));
@@ -534,7 +557,7 @@
     const play = `<svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M7 4.5v15l12.5-7.5z"/></svg>`;
     const card = (l) => `
       <div class="lcard${l.published ? "" : " draft"}">
-        <a class="lmain" href="#/${g.id}/lesson/${l.n}">
+        <a class="lmain" href="${gsub(g.id)}lesson/${l.n}">
           <div class="num"><small>LESSON</small><b>${l.n}</b></div>
           <div class="t"><b>${esc(l.title || "Lesson " + l.n)}</b><span class="dt-m">${fmtShort(l.date)}</span><span>${esc(l.items.map((i) => i.text ? titleOf(i.text) + (partLabel(i) ? ` (${partLabel(i, unitOf(titleOf(i.text)))})` : "") : i.label || (i.grammar && GRAMMAR_TITLES[i.grammar]) || "").filter(Boolean).join(" · "))}</span></div>
           <div class="meta">${fmtShort(l.date)}${l.published ? "" : "<br>Draft (preview)"}</div>
@@ -554,11 +577,11 @@
         <div class="prep-h"><div><h2 id="prepH" class="prep-title">Prepare for next\u00a0lesson</h2>
           <div class="prep-sub">Lesson\u00a0${nx.n}${when ? " · " + esc(when).replace(/ (\d+) (\S+)$/, " $1\u00a0$2") : ""}</div></div>
           <span class="prep-tag">Coming up</span></div>
-        <div class="prep-list">${itemRows(nx.items, meta, (m) => `#/${g.id}/read/${m.id}?lesson=${nx.n}`, "prep-row")}</div>
-        ${nDeck.length ? `<a class="rvbtn" href="#/${g.id}/review?lesson=${nx.n}${withKey ? "&key=1" : ""}"><span class="rv-ic" aria-hidden="true"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><rect x="3" y="6" width="13" height="15" rx="2"/><path d="M8 3h11a2 2 0 0 1 2 2v12"/></svg></span>
+        <div class="prep-list">${itemRows(nx.items, meta, (m) => `${gsub(g.id)}read/${m.id}?lesson=${nx.n}`, "prep-row")}</div>
+        ${nDeck.length ? `<a class="rvbtn" href="${gsub(g.id)}review?lesson=${nx.n}${withKey ? "&key=1" : ""}"><span class="rv-ic" aria-hidden="true"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><rect x="3" y="6" width="13" height="15" rx="2"/><path d="M8 3h11a2 2 0 0 1 2 2v12"/></svg></span>
           <span class="rv-t"><b>${withKey ? "Learn the key words" : "Learn the new words"}</b><small>${withKey ? `the ${KEY_WORDS} most useful, before class` : "before the class"}</small></span>${(withKey ? kDue : nDue) ? `<span class="rv-n" title="${withKey ? kDue : nDue} cards ready">${withKey ? kDue : nDue}</span>` : ""}
           <span class="rv-go" aria-hidden="true"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M9 5l7 7-7 7"/></svg></span></a>
-        ${withKey ? `<a class="rvmore" href="#/${g.id}/review?lesson=${nx.n}"><span>All the new words of this lesson</span><span class="rvmore-n">${nDue}<span aria-hidden="true"> ›</span></span></a>` : ""}
+        ${withKey ? `<a class="rvmore" href="${gsub(g.id)}review?lesson=${nx.n}"><span>All the new words of this lesson</span><span class="rvmore-n">${nDue}<span aria-hidden="true"> ›</span></span></a>` : ""}
         <p class="muted" style="font-size:.88rem;margin:2px 0 0">Read the texts, listen to them and try your own translation before class.</p>` : ""}
       </section>`;
     }
@@ -581,7 +604,7 @@
         <aside class="side">
           <div class="card"><div class="eyebrow">Word review</div>
             <div class="big">${d.total}</div><div class="muted">${d.total === 1 ? "card" : "cards"} to review today</div>
-            <a class="btn primary block" style="margin-top:14px" href="#/${g.id}/review?all=1">${d.total ? "Start review" : "Open review"}</a>
+            <a class="btn primary block" style="margin-top:14px" href="${gsub(g.id)}review?all=1">${d.total ? "Start review" : "Open review"}</a>
             <p class="muted" style="font-size:.85rem;margin:10px 0 0">Words from all the lessons we’ve covered so far. ${SAVED}</p>
             ${REMIND_BTN}</div>
           ${danaCard(g, g.settings?.danaStyle || "d")}
@@ -603,19 +626,19 @@
     const g = state.group;
     const l = g.lessons.find((x) => String(x.n) === String(n));
     await headerWithDue("lessons");
-    if (!l || (!l.published && !PREVIEW)) { $("#main").innerHTML = `<a class="back" href="#/${g.id}"><span aria-hidden="true" style="color:var(--accent)">←</span> All lessons</a><div class="notice">This lesson isn’t available yet.</div>`; return; }
+    if (!l || (!l.published && !PREVIEW)) { $("#main").innerHTML = `<a class="back" href="${gbase(g.id)}"><span aria-hidden="true" style="color:var(--accent)">←</span> All lessons</a><div class="notice">This lesson isn’t available yet.</div>`; return; }
     const lib = await load("library/index.json");
     const meta = (id) => lib.find((x) => x.id === id) || { id, titleEn: id };
-    const items0 = itemRows(l.items, meta, (m) => `#/${g.id}/read/${m.id}?lesson=${l.n}`, "row lrow");
+    const items0 = itemRows(l.items, meta, (m) => `${gsub(g.id)}read/${m.id}?lesson=${l.n}`, "row lrow");
     let k = 0;
     const items = l.items.map((i) => {
       k++;
       if (i.text) {
         const m = meta(i.text);
-        return `<a class="row" href="#/${g.id}/read/${m.id}?lesson=${l.n}"><div class="dot">${k}</div>
+        return `<a class="row" href="${gsub(g.id)}read/${m.id}?lesson=${l.n}"><div class="dot">${k}</div>
           <div class="t"><b>${esc(m.title)}${m.titleEn ? ` <span class="muted" style="display:inline;font-size:1rem">· ${esc(m.titleEn)}</span>` : ""}</b><span>${[m.source, m.ref].filter(Boolean).map(esc).join(" · ")}${m.audio ? ` · <span class="has-audio">${HP_ICON}Audio</span>` : ""}</span></div><div class="arr" aria-hidden="true">›</div></a>`;
       }
-      if (i.grammar) return `<a class="row" href="#/${g.id}/grammar/${esc(i.grammar)}"><div class="dot">${k}</div><div class="t"><b>${esc(i.label || GRAMMAR_TITLES[i.grammar] || i.grammar)}</b><span>Mor’s grammar guide</span></div><div class="arr" aria-hidden="true">›</div></a>`;
+      if (i.grammar) return `<a class="row" href="${gsub(g.id)}grammar/${esc(i.grammar)}"><div class="dot">${k}</div><div class="t"><b>${esc(i.label || GRAMMAR_TITLES[i.grammar] || i.grammar)}</b><span>Mor’s grammar guide</span></div><div class="arr" aria-hidden="true">›</div></a>`;
       return `<div class="row"><div class="dot">${k}</div><div class="t"><b>${esc(i.label)}</b>${i.detail ? `<span>${esc(i.detail)}</span>` : ""}</div></div>`;
     }).join("");
 
@@ -632,7 +655,7 @@
     const listHtml = (arr) => arr.length ? `<div class="wl">${arr.map((c) => `<div class="p">${esc(c.lemma)}</div><div class="m">${esc(c.meaning)}</div>`).join("")}</div>` : `<p class="muted">None.</p>`;
 
     $("#main").innerHTML = `
-      <a class="back" href="#/${g.id}"><span aria-hidden="true" style="color:var(--accent)">←</span> All lessons</a>
+      <a class="back" href="${gbase(g.id)}"><span aria-hidden="true" style="color:var(--accent)">←</span> All lessons</a>
       <div class="head"><div class="eyebrow">Lesson ${l.n}${l.date ? " · " + fmtDate(l.date) : ""}${l.published ? "" : " · draft"}</div>
         <h1>${esc(l.title || "Lesson " + l.n)}</h1></div>
       <div class="cols">
@@ -644,7 +667,7 @@
           ${l.next ? `<div class="notice"><b style="font-weight:700">For next time:</b> ${esc(l.next)}</div>` : ""}
         </div>
         <aside class="side"><div class="card">
-          ${l.published || PREVIEW ? `<a class="rvbtn" href="#/${g.id}/review?lesson=${l.n}">
+          ${l.published || PREVIEW ? `<a class="rvbtn" href="${gsub(g.id)}review?lesson=${l.n}">
             <span class="rv-ic" aria-hidden="true"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><rect x="3" y="6" width="13" height="15" rx="2"/><path d="M8 3h11a2 2 0 0 1 2 2v12"/></svg></span>
             <span class="rv-t"><b>Review vocabulary</b><small>from this lesson</small></span>
             ${lessonDue ? `<span class="rv-n" title="${lessonDue} cards ready">${lessonDue}</span>` : ""}
@@ -656,7 +679,7 @@
             <button aria-pressed="false" data-wl="seen">Seen before · ${seen.length}</button></div>
           <div id="wlNew">${listHtml(fresh)}</div><div id="wlSeen" hidden>${listHtml(seen)}</div>
           <p class="muted" style="font-size:.85rem;margin:10px 0 0">${l.published ? "These words are in your review." : "Words join the review when the lesson is published."}</p>
-          <div class="two-btns"><a class="btn" href="#/${g.id}/glossary/${l.n}?print=1">Save glossary as PDF</a>
+          <div class="two-btns"><a class="btn" href="${gsub(g.id)}glossary/${l.n}?print=1">Save glossary as PDF</a>
             <button class="btn" id="anki">Export to Anki</button></div>
         </div></aside>
       </div>`;
@@ -688,7 +711,7 @@
         <p class="muted">${[t.source, t.ref && t.ref.replace(/ /g, "\u00a0")].filter(Boolean).map(esc).join(" · ")}</p>
         <table class="gl"><thead><tr><th>Pāḷi</th><th>Grammar</th><th>Meaning</th></tr></thead><tbody>${rows.join("")}</tbody></table></section>`);
     }
-    $("#main").innerHTML = `<div class="noprint"><a class="back" href="#/${g.id}/lesson/${l.n}"><span aria-hidden="true" style="color:var(--accent)">←</span> Back to Lesson ${l.n}</a>
+    $("#main").innerHTML = `<div class="noprint"><a class="back" href="${gsub(g.id)}lesson/${l.n}"><span aria-hidden="true" style="color:var(--accent)">←</span> Back to Lesson ${l.n}</a>
         <p><button class="btn primary" id="doPrint">Save as PDF / print</button> <span class="muted" style="font-size:.9rem">In the print window, choose “Save as PDF”.</span></p></div>
       <div class="glossary"><div class="eyebrow">Sutadhana · Pāḷi course</div><h1>Lesson ${l.n} glossary</h1>
       <p class="sub">${esc(l.title || "")}${l.date ? " · " + fmtDate(l.date) : ""}</p>${sections.join("")}
@@ -1015,15 +1038,15 @@
 
     // previous / next text within the lesson, or within the library collection
     let prevNext = "";
-    const libBack = `#/${g.id}/library${workshop ? "?tab=workshop" : tid.startsWith("ncrp-") ? "" : "?tab=more"}`;
+    const libBack = `${gsub(g.id)}library${workshop ? "?tab=workshop" : tid.startsWith("ncrp-") ? "" : "?tab=more"}`;
     if (!lesson) {
       const lib = await load("library/index.json");
       const shelf = (x) => x.id.startsWith("ncrp-") ? "book" : x.collection === "workshop" ? "workshop" : "more";
       const ids = lib.filter((x) => shelf(x) === shelf({ id: tid, collection: t.collection })).map((x) => x.id), i = ids.indexOf(tid);
       const nm = (id) => (lib.find((x) => x.id === id) || {}).title || id;
       prevNext = `<div class="nav-next">
-        ${i > 0 ? `<a class="btn" href="#/${g.id}/read/${ids[i - 1]}">← <span lang="pi">${esc(nm(ids[i - 1]))}</span></a>` : "<span></span>"}
-        ${i >= 0 && i < ids.length - 1 ? `<a class="btn primary" href="#/${g.id}/read/${ids[i + 1]}">Next: <span lang="pi">${esc(nm(ids[i + 1]))}</span> →</a>` : `<a class="btn" href="${libBack}">Back to the library</a>`}
+        ${i > 0 ? `<a class="btn" href="${gsub(g.id)}read/${ids[i - 1]}">← <span lang="pi">${esc(nm(ids[i - 1]))}</span></a>` : "<span></span>"}
+        ${i >= 0 && i < ids.length - 1 ? `<a class="btn primary" href="${gsub(g.id)}read/${ids[i + 1]}">Next: <span lang="pi">${esc(nm(ids[i + 1]))}</span> →</a>` : `<a class="btn" href="${libBack}">Back to the library</a>`}
       </div>`;
     }
     if (lesson) {
@@ -1031,13 +1054,13 @@
       const lib = await load("library/index.json");
       const nm = (id) => (lib.find((x) => x.id === id) || {}).title || id;
       prevNext = `<div class="nav-next">
-        ${i > 0 ? `<a class="btn" href="#/${g.id}/read/${ids[i - 1]}?lesson=${lesson.n}">← <span lang="pi">${esc(nm(ids[i - 1]))}</span></a>` : "<span></span>"}
-        ${i >= 0 && i < ids.length - 1 ? `<a class="btn primary" href="#/${g.id}/read/${ids[i + 1]}?lesson=${lesson.n}">Next: <span lang="pi">${esc(nm(ids[i + 1]))}</span> →</a>` : upcoming ? `<a class="btn" href="#/${g.id}">Back to all lessons</a>` : `<a class="btn" href="#/${g.id}/lesson/${lesson.n}">Back to lesson ${lesson.n}</a>`}
+        ${i > 0 ? `<a class="btn" href="${gsub(g.id)}read/${ids[i - 1]}?lesson=${lesson.n}">← <span lang="pi">${esc(nm(ids[i - 1]))}</span></a>` : "<span></span>"}
+        ${i >= 0 && i < ids.length - 1 ? `<a class="btn primary" href="${gsub(g.id)}read/${ids[i + 1]}?lesson=${lesson.n}">Next: <span lang="pi">${esc(nm(ids[i + 1]))}</span> →</a>` : upcoming ? `<a class="btn" href="${gbase(g.id)}">Back to all lessons</a>` : `<a class="btn" href="${gsub(g.id)}lesson/${lesson.n}">Back to lesson ${lesson.n}</a>`}
       </div>`;
     }
 
     $("#main").innerHTML = `
-      ${gfrom ? `<a class="back" href="#/${g.id}/bookgrammar/${esc(gfrom)}"><span aria-hidden="true" style="color:var(--accent)">←</span> Back to the Grammar Guide</a>` : `<a class="back" href="${upcoming ? `#/${g.id}` : lesson ? `#/${g.id}/lesson/${lesson.n}` : libBack}"><span aria-hidden="true" style="color:var(--accent)">←</span> ${upcoming ? "Back to all lessons" : lesson ? "Back to Lesson " + lesson.n : "Back to the library"}</a>`}
+      ${gfrom ? `<a class="back" href="${gsub(g.id)}bookgrammar/${esc(gfrom)}"><span aria-hidden="true" style="color:var(--accent)">←</span> Back to the Grammar Guide</a>` : `<a class="back" href="${upcoming ? `${gbase(g.id)}` : lesson ? `${gsub(g.id)}lesson/${lesson.n}` : libBack}"><span aria-hidden="true" style="color:var(--accent)">←</span> ${upcoming ? "Back to all lessons" : lesson ? "Back to Lesson " + lesson.n : "Back to the library"}</a>`}
       ${upcoming ? `<div class="upnote">Preparing for <b>Lesson ${lesson.n}</b></div>` : ""}
       <div class="head"><div class="eyebrow">${[t.source, t.ref && t.ref.replace(/ /g, "\u00a0")].filter(Boolean).map(esc).join(" · ")}</div>
         <h1 lang="pi">${esc(t.title)}</h1><p class="sub">${esc(t.titleEn || "")}</p></div>
@@ -1204,7 +1227,7 @@
     const rows = heads.map((h) => {
       const ids = (conc[h] || []).filter((id) => id !== t.id);
       if (!ids.length) return "";
-      const links = ids.map((id) => { const m = meta(id); return `<li><a href="#/${g.id}/read/${id}"><span lang="pi">${esc(m.title)}</span> · ${esc(m.titleEn)}</a> <span class="muted">${esc(m.ref || "")}</span></li>`; }).join("");
+      const links = ids.map((id) => { const m = meta(id); return `<li><a href="${gsub(g.id)}read/${id}"><span lang="pi">${esc(m.title)}</span> · ${esc(m.titleEn)}</a> <span class="muted">${esc(m.ref || "")}</span></li>`; }).join("");
       const head = `<b lang="pi">${esc(h)}</b> is also found in ${ids.length} other ${ids.length === 1 ? "text" : "texts"}`;
       return ids.length <= 4 ? `<div class="also"><div>${head}:</div><ul>${links}</ul></div>`
         : `<details class="also"><summary>${head}</summary><ul>${links}</ul></details>`;
@@ -1230,7 +1253,7 @@
     const chap = sec.chapter && sec.chapter !== sec.title ? sec.chapter : "Grammar guide";
     $("#gmBody").innerHTML = `<div class="eyebrow">${esc(chap)}</div><h2 id="gmTitle">${sec.titleHtml || esc(sec.title)}</h2>
       <div class="gram-body">${sec.html}</div>
-      <div class="gm-foot"><a href="#/${state.gid}/grammar/${sec.id}" data-full="1">Open in the grammar guide →</a></div>`;
+      <div class="gm-foot"><a href="${gsub(state.gid)}grammar/${sec.id}" data-full="1">Open in the grammar guide →</a></div>`;
     glueGw($("#gmBody"));
     const m = $("#gmodal"), box = $("#gmodal .gmodal-box");
     m.hidden = false; document.body.classList.add("modal-open");
@@ -1274,7 +1297,7 @@
     const html = end > 0 ? sec.html.slice(0, end + 14) : sec.html;
     $("#gmBody").innerHTML = `<div class="eyebrow">Grammar guide</div><h2 id="gmTitle">${title}</h2>
       <div class="gram-body">${html}</div>
-      <div class="gm-foot"><a href="#/${state.gid}/grammar/${secId}" data-full="1">Open in the grammar guide →</a></div>`;
+      <div class="gm-foot"><a href="${gsub(state.gid)}grammar/${secId}" data-full="1">Open in the grammar guide →</a></div>`;
     const m = $("#gmodal"), box = $("#gmodal .gmodal-box");
     box.querySelectorAll(".gram-body tr").forEach((tr) => {
       const c = tr.cells[1] && tr.cells[1].textContent.trim().toLowerCase();
@@ -1362,7 +1385,7 @@
       <p class="gm-like"><b lang="pi">${esc(x.form || w.form)}</b> is from <b lang="pi">${esc(x.lemma)}</b>${P ? ", which follows this pattern" : ""}.</p>
       ${caseLine(gr, caseName) || (def ? `<div class="gm-def"><b>${esc(Case)}:</b> ${def}</div>` : "")}
       <div class="gram-body" id="gmTable">${table}</div>${note}
-      <div class="gm-foot">${section !== "cases" ? `<a href="#" data-gram="cases" data-focus="${esc(Case)}">The case system</a> · ` : ""}<a href="#/${state.gid}/grammar/${section}" data-full="1">Open in the grammar guide →</a></div>`;
+      <div class="gm-foot">${section !== "cases" ? `<a href="#" data-gram="cases" data-focus="${esc(Case)}">The case system</a> · ` : ""}<a href="${gsub(state.gid)}grammar/${section}" data-full="1">Open in the grammar guide →</a></div>`;
     // the guide's ptp table has only nom. and acc.: "the rest is like anicca / gata"
     let tb = $("#gmTable table"), hit = tb && findCell(tb, caseName, number, gender, person);
     if (!hit && P && P.rest && gr.paradigms[P.rest]) {
@@ -1425,14 +1448,17 @@
     const choice = (href, title, sub, n, cls = "") => `<a class="rchoice ${cls}" href="${href}">
         <span class="rc-t"><b>${title}</b><small>${sub}</small></span>
         <span class="rc-n${n ? "" : " zero"}">${n}<small>${n === 1 ? "card" : "cards"}</small></span></a>`;
+    // the open page: the words of the book's readings, all together or one book lesson at a time
+    const openChoices = g.open ? choice(`${gsub(g.id)}review?all=1`, "All the readings", "Words from the readings of A New Course in Reading Pāḷi, lesson by lesson", all.total, "main") +
+      (await Promise.all(done.map(async (l) => choice(`${gsub(g.id)}review?lesson=${l.n}`, `Book lesson ${l.n}`, `The words of its readings`, dueInfo(await buildDeck([l]), String(l.n)).total)))).join("") : "";
     $("#main").innerHTML = `<div class="rv">
       <div class="head"><h1>Review</h1><p class="sub">A few minutes a day. Choose what to practice.</p></div>
       <button class="rvvid" id="rvVidBtn" type="button"><span class="rvvid-ic" aria-hidden="true"><svg width="16" height="16" viewBox="0 0 24 24"><path d="M8 5v14l11-7z" fill="currentColor"/></svg></span><span><b>How the review works</b><small>A short video: why it works, and what the buttons do · 3 min</small></span></button>
-      <div class="rchoices">
-        ${last ? choice(`#/${g.id}/review?lesson=${last.n}`, "Last lesson", `Lesson ${last.n} · ${esc(last.title || "")}`, lastD.total) : ""}
-        ${nx && withKey ? choice(`#/${g.id}/review?lesson=${nx.n}&key=1`, "Next lesson · key\u00a0words", `Lesson ${nx.n} · the ${KEY_WORDS} most useful new\u00a0words`, kD.total, "next") : ""}
-        ${nx && nxDeck.length ? choice(`#/${g.id}/review?lesson=${nx.n}`, withKey ? "Next lesson · all new\u00a0words" : "Next lesson", `Lesson ${nx.n} · ${withKey ? "every new word, most useful\u00a0first" : "new words to\u00a0prepare"}`, nxD.total, "next") : ""}
-        ${choice(`#/${g.id}/review?all=1`, "All lessons so far", "Words from every lesson we’ve covered", all.total, "main")}
+      <div class="rchoices">${openChoices}${g.open ? "</div><div hidden>" : ""}
+        ${last ? choice(`${gsub(g.id)}review?lesson=${last.n}`, "Last lesson", `Lesson ${last.n} · ${esc(last.title || "")}`, lastD.total) : ""}
+        ${nx && withKey ? choice(`${gsub(g.id)}review?lesson=${nx.n}&key=1`, "Next lesson · key\u00a0words", `Lesson ${nx.n} · the ${KEY_WORDS} most useful new\u00a0words`, kD.total, "next") : ""}
+        ${nx && nxDeck.length ? choice(`${gsub(g.id)}review?lesson=${nx.n}`, withKey ? "Next lesson · all new\u00a0words" : "Next lesson", `Lesson ${nx.n} · ${withKey ? "every new word, most useful\u00a0first" : "new words to\u00a0prepare"}`, nxD.total, "next") : ""}
+        ${choice(`${gsub(g.id)}review?all=1`, "All lessons so far", "Words from every lesson we’ve covered", all.total, "main")}
       </div>
       <p class="muted" style="font-size:.9rem;margin:10px 2px 0">Each choice keeps its own schedule. ${SAVED}</p>
       ${REMIND_BTN}
@@ -1485,7 +1511,7 @@
     if (sc) {
       let l = g.lessons.find((x) => String(x.n) === sc && (x.published || PREVIEW));
       if (!l) { const nx = await nextLesson(g); if (nx && String(nx.n) === sc) l = { n: nx.n, items: nx.items, upcoming: true }; }
-      if (!l) { location.replace(`#/${g.id}/review`); return; }
+      if (!l) { location.replace(`${gsub(g.id)}review`); return; }
       state.reviewUpcoming = !!l.upcoming;
       // the next lesson: only the words new to the class; its key words are the most useful of them
       deck = l.upcoming ? await nextDeck(g, l) : await orderDeck(await buildDeck([l]), false);
@@ -1508,7 +1534,7 @@
     const s = session, sc = s.sc;
     const c = loadCards(sc);
     const up = sc && state.reviewUpcoming;
-    const backHref = `#/${g.id}/review`, backTxt = "Review";
+    const backHref = `${gsub(g.id)}review`, backTxt = "Review";
     const title = up && s.key ? `Lesson ${sc} · key words before class` : up ? `Lesson ${sc} · new words before class` : sc ? `Lesson ${sc} · words review` : "Word review";
     if (!s.queue.length) {
       const all = deck.length, seen = deck.filter((k) => c[k.id]).length;
@@ -1520,7 +1546,7 @@
           <p class="sub">${deck.length ? (nextDue ? "Next cards are due " + relDay(nextDue) + "." : "") : "Words appear here after each lesson is published."}</p></div>
         <div class="stats"><div><b>${s.done}</b><span>reviewed now</span></div><div><b>${seen}</b><span>cards started</span></div>
           <div><b>${learned}</b><span>well learned</span></div><div><b>${all}</b><span>cards in all</span></div></div>
-        ${up && s.key ? `<a class="btn primary" href="#/${g.id}/review?lesson=${sc}" style="align-self:flex-start;margin:6px 0 10px">Go on with all the new\u00a0words</a>` : ""}
+        ${up && s.key ? `<a class="btn primary" href="${gsub(g.id)}review?lesson=${sc}" style="align-self:flex-start;margin:6px 0 10px">Go on with all the new\u00a0words</a>` : ""}
         ${deck.length && !sc ? `<p><button class="linkbtn" id="ankiAll">Export all words to Anki</button></p>` : ""}
         <p class="muted" style="font-size:.9rem">${up && s.key ? `These are the ${KEY_WORDS} most useful new words of Lesson ${sc}: the words you will meet most often, in this lesson and in the Pāḷi texts. They share their schedule with all the new words of the lesson.` : up ? `Only the words new to the class, the most useful first. This review has its own schedule; the Review tab at the top mixes the words of all lessons.` : sc ? `This review has only the words of Lesson ${sc}, with its own schedule. The Review tab at the top mixes the words of all lessons.` : "Words from all the lessons we’ve covered so far: the meaning of each word, and the grammatical form of words as they appear in the texts."} ${SAVED}</p></div>`;
       const ab = $("#ankiAll"); if (ab) ab.onclick = () => exportAnki(deck.filter((k) => k.kind === "meaning"), `${g.id}-all-words`);
@@ -1614,14 +1640,14 @@
       if (!grp) groups.push(grp = { c, items: [] });
       grp.items.push(x);
     });
-    const link = (x, cls, label) => `<a class="${cls}" href="#/${g.id}/grammar/${x.id}"${x.id === sec.id ? ' aria-current="page"' : ""}>${esc(label || x.title)}</a>`;
+    const link = (x, cls, label) => `<a class="${cls}" href="${gsub(g.id)}grammar/${x.id}"${x.id === sec.id ? ' aria-current="page"' : ""}>${esc(label || x.title)}</a>`;
     const nav = groups.map((grp) => grp.items.length === 1 && grp.items[0].title === grp.c ? link(grp.items[0], "gn-top")
       : `<div class="gn-ch">${esc(grp.c)}</div>${grp.items.map((x) => x.title === grp.c ? link(x, "gn-sub", "Introduction") : link(x, "gn-sub")).join("")}`).join("");
     const prev = secs[i - 1], next = secs[i + 1];
     const backTo = state.lastReader ? `<a class="back" href="${esc(state.lastReader)}"><span aria-hidden="true" style="color:var(--accent)">←</span> Back to the text</a>` : "";
     const chap = sec.chapter && sec.chapter !== sec.title ? sec.chapter : gr.title;
     $("#main").innerHTML = `${backTo}
-      <a class="bg-link" href="#/${g.id}/bookgrammar/1"><span><b>Grammar Guide for the book</b><span class="muted">The grammar sections of the course book, in simple words</span></span><span class="arr" aria-hidden="true">›</span></a>
+      <a class="bg-link" href="${gsub(g.id)}bookgrammar/1"><span><b>Grammar Guide for the book</b><span class="muted">The grammar sections of the course book, in simple words</span></span><span class="arr" aria-hidden="true">›</span></a>
       <div class="gram-layout">
         <details class="gram-nav" id="gnav"${innerWidth > 860 || !sid ? " open" : ""}><summary>All topics</summary><nav aria-label="Grammar topics">${nav}</nav></details>
         <article class="gram-main" id="gmain" style="--gs:${gramScale()}">
@@ -1632,8 +1658,8 @@
             <button class="chip" data-gsize="1" aria-label="Larger text">A+</button></span></div>
           <div class="gram-body">${sec.html}</div>
           <div class="nav-next">
-            ${prev ? `<a class="btn" href="#/${g.id}/grammar/${prev.id}">← ${esc(prev.title)}</a>` : "<span></span>"}
-            ${next ? `<a class="btn primary" href="#/${g.id}/grammar/${next.id}">${esc(next.title)} →</a>` : "<span></span>"}
+            ${prev ? `<a class="btn" href="${gsub(g.id)}grammar/${prev.id}">← ${esc(prev.title)}</a>` : "<span></span>"}
+            ${next ? `<a class="btn primary" href="${gsub(g.id)}grammar/${next.id}">${esc(next.title)} →</a>` : "<span></span>"}
           </div>
           <p class="textcredit">${esc(gr.title)} · ${esc(gr.author || "")}</p>
         </article>
@@ -1710,14 +1736,14 @@
     const chs = bg.chapters;
     const i = Math.max(0, chs.findIndex((c) => String(c.n) === String(cn)));
     const ch = chs[i];
-    const base = `#/${g.id}/bookgrammar`;
+    const base = `${gsub(g.id)}bookgrammar`;
     if (state.bgChap !== ch.n) { state.bgChap = ch.n; state.bgShut = false; }
     const nav = chs.map((c) => `<a class="gn-top bg-ch${c === ch && !state.bgShut ? " open" : ""}" href="${base}/${c.n}"${c === ch ? ' aria-current="page" data-bgtoggle="1" aria-expanded="' + !state.bgShut + '"' : ""}><span class="bg-chev" aria-hidden="true">▸</span>${esc(c.title)} <span class="muted">· Lesson ${c.lesson}</span></a>`
       + (c === ch ? `<div class="bg-subs"${state.bgShut ? " hidden" : ""}>${c.topics.map((t, k) => `<a class="gn-sub" href="${base}/${c.n}/${t.id}" data-bgt="${t.id}">${k + 1}. ${esc(t.title)}</a>`).join("")}</div>` : "")).join("");
     const prev = chs[i - 1], next = chs[i + 1];
     const backTo = state.lastReader ? `<a class="back" href="${esc(state.lastReader)}"><span aria-hidden="true" style="color:var(--accent)">←</span> Back to the text</a>` : "";
     $("#main").innerHTML = `${backTo}
-      <a class="bg-link bg-back" href="#/${g.id}/grammar"><span><b>Mor’s Grammar Guide</b><span class="muted">Back to the main grammar guide</span></span><span class="arr" aria-hidden="true">›</span></a>
+      <a class="bg-link bg-back" href="${gsub(g.id)}grammar"><span><b>Mor’s Grammar Guide</b><span class="muted">Back to the main grammar guide</span></span><span class="arr" aria-hidden="true">›</span></a>
       <div class="gram-layout">
         <details class="gram-nav" id="gnav"${innerWidth > 860 ? " open" : ""}><summary>All topics</summary><nav aria-label="Book grammar topics">${nav}</nav></details>
         <article class="gram-main bookgram" id="gmain" style="--gs:${gramScale()}">
@@ -1746,7 +1772,7 @@
     });
     $("#main").querySelectorAll(".bg-sec a.src").forEach((a) => {
       const sec = a.closest(".bg-sec").id.slice(3);
-      a.href = a.getAttribute("href").replace("#/oc3/", `#/${g.id}/`) + `?g=${ch.n}/${sec}`;
+      a.href = a.getAttribute("href").replace("#/oc3/", `${gsub(g.id)}`) + `?g=${ch.n}/${sec}`;
     });
     const go = (id, smooth) => {
       const el = document.getElementById("bg-" + id); if (!el) return;
@@ -1789,7 +1815,7 @@
     const lib = await load("library/index.json");
     await headerWithDue("library");
     const which = tab === "workshop" || tab === "more" ? tab : "book";
-    const row = (x) => `<a class="row librow" href="#/${g.id}/read/${x.id}"><div class="t"><b lang="pi">${esc(x.title)}${x.titleEn ? ` <span class="muted" style="display:inline;font-size:1rem">· ${esc(x.titleEn)}</span>` : ""}</b><span>${esc(x.ref || x.source || "")}${x.audio ? ` · <span class="has-audio">${HP_ICON}Audio</span>` : ""}</span></div><div class="arr" aria-hidden="true">›</div></a>`;
+    const row = (x) => `<a class="row librow" href="${gsub(g.id)}read/${x.id}"><div class="t"><b lang="pi">${esc(x.title)}${x.titleEn ? ` <span class="muted" style="display:inline;font-size:1rem">· ${esc(x.titleEn)}</span>` : ""}</b><span>${esc(x.ref || x.source || "")}${x.audio ? ` · <span class="has-audio">${HP_ICON}Audio</span>` : ""}</span></div><div class="arr" aria-hidden="true">›</div></a>`;
     const part = (title, arr) => arr.length ? `<div class="eyebrow" style="margin:14px 0 8px">${title}</div><div class="boxes" style="gap:10px">${arr.map(row).join("")}</div>` : "";
     let body = "";
     if (which === "book") {
@@ -1818,9 +1844,9 @@
     $("#main").innerHTML = `<div class="head"><h1>Library</h1>
       <p class="sub">Every text prepared for the course, including ones we haven’t read in class yet.</p></div>
       <div class="libtabs" role="tablist">
-        <a role="tab" aria-selected="${which === "book"}" href="#/${g.id}/library">A New Course in Reading Pāḷi</a>
-        <a role="tab" aria-selected="${which === "workshop"}" href="#/${g.id}/library?tab=workshop">Pāḷi Workshop Texts</a>
-        <a role="tab" aria-selected="${which === "more"}" href="#/${g.id}/library?tab=more">More Texts</a></div>
+        <a role="tab" aria-selected="${which === "book"}" href="${gsub(g.id)}library">A New Course in Reading Pāḷi</a>
+        <a role="tab" aria-selected="${which === "workshop"}" href="${gsub(g.id)}library?tab=workshop">Pāḷi Workshop Texts</a>
+        <a role="tab" aria-selected="${which === "more"}" href="${gsub(g.id)}library?tab=more">More Texts</a></div>
       <div class="libpanel">${body}</div>`;
     // switching tabs always starts at the top
     $("#main").querySelectorAll(".libtabs a").forEach((a) => a.addEventListener("click", () => { try { sessionStorage.removeItem("sd:libscroll"); } catch (e) {} }));
@@ -1845,33 +1871,54 @@
   }
 
   /* ---------------- home page (learn.sutadhana.com): belongs to no group ---------------- */
-  function viewHome(idx, missing) {
-    document.title = "Sutadhana · Pāḷi course learning platform";
+  async function viewHome(idx, missing) {
+    document.title = "Sutadhana ·Pāḷi course learning platform";
     const last = store.get("sd:lastGroup", "");
     const known = last && idx.groups.some((x) => x.id === last);
     const standalone = matchMedia("(display-mode: standalone)").matches || navigator.standalone === true;
     if (known && standalone && !missing) { location.replace(`#/${last}`); return; }   // the saved app opens the student's own class page
-    $("#top").innerHTML = `<div class="top-in"><div class="brandrow"><a class="brand" href="#/"><b>Sutadhana</b><span>Pāḷi course</span></a>
-      <button class="tourbtn" id="tourBtn" type="button"><svg width="13" height="13" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><polygon points="7 4 20 12 7 20 7 4"/></svg><span class="t-long">Take a tour</span><span class="t-short">Tour</span></button></div></div>`;
+    await headerWithDue("lessons");
+    let due = 0; try { due = dueInfo(await getDeck()).total; } catch (e) { /* ignore */ }
+    const tile = (href, ic, title, sub, extra = "") => `<a class="row open-tile" href="${href}"><span class="mico">${ic}</span>
+      <span class="t"><b>${title}${extra}</b><span>${sub}</span></span><span class="arr" aria-hidden="true">›</span></a>`;
+    const IC = {
+      lib: `<svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M4 19V5a2 2 0 0 1 2-2h13v15H6a2 2 0 0 0-2 2zm0 0a2 2 0 0 0 2 2h13"/><path d="M8 7h7M8 11h5"/></svg>`,
+      rev: `<svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="6" width="13" height="15" rx="2"/><path d="M8 3h11a2 2 0 0 1 2 2v12"/></svg>`,
+      gram: `<svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M3 5h7a3 3 0 0 1 3 3v12a2 2 0 0 0-2-2H3zM21 5h-7a3 3 0 0 0-3 3v12a2 2 0 0 1 2-2h8z"/></svg>`,
+      book: `<svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M6 3h12v18l-6-4-6 4z"/></svg>`,
+    };
+    const tiles = `<div class="boxes open-tiles">
+          ${tile("#/library", IC.lib, "Library", "Every text of the course, many with Mor’s reading to&nbsp;listen&nbsp;to")}
+          ${tile("#/review", IC.rev, "Review", "Learn the words of the readings, a few minutes a&nbsp;day", due ? ` <span class="due" aria-label="${due} cards due">${due}</span>` : "")}
+          ${tile("#/grammar", IC.gram, "Grammar", "Mor’s grammar guide, with practice&nbsp;sentences")}
+          ${tile("#/bookgrammar/1", IC.book, "Grammar Guide for the book", "The grammar of A New Course in Reading Pāḷi, in&nbsp;simple&nbsp;words")}
+        </div>`;
+    const classForm = known ? "" : `<details class="card home-class"><summary>In a course group? Open your class&nbsp;page</summary>
+          <form class="home-open" id="homeOpen"><label for="homeLink">Paste the link from your course&nbsp;email:</label>
+            <div class="home-open-row"><input id="homeLink" type="text" inputmode="url" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="https://learn.sutadhana.com/#/…"><button class="btn primary" type="submit">Open</button></div>
+            <p class="home-open-err" id="homeErr" role="status"></p>
+            <p class="muted" style="font-size:.88rem;margin:4px 0 0">If you signed in on another device, you can also sign in here (top of the page): your class page then opens by&nbsp;itself.</p></form></details>`;
     $("#main").innerHTML = `
       <div class="site-title"><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M24 8c4 5 6 10 6 15s-2 9-6 12c-4-3-6-7-6-12s2-10 6-15z"/><path d="M24 35c-6 0-12-3-16-9 5-1 10 0 14 3M24 35c6 0 12-3 16-9-5-1-10 0-14 3"/></svg><span>Sutadhana Learning Platform</span></div>
       <div class="home">
         ${missing ? `<div class="notice">This class page doesn’t exist.<br>Please check the link in your course email.</div>` : ""}
         <div class="card home-card">
           <h1>Welcome</h1>
-          <p>This is the learning platform of&nbsp;the&nbsp;Sutadhana online Pāḷi&nbsp;course.<br>
-          We read Pāḷi texts together here: tap any word for its meaning and&nbsp;grammar, listen to the readings, and review the&nbsp;words a&nbsp;few&nbsp;minutes a&nbsp;day.</p>
-          <p class="muted">Each course group has its own class&nbsp;page.<br>Its link is sent by email to the participants of&nbsp;the&nbsp;group.</p>
-          ${standalone && !known ? `<form class="home-open" id="homeOpen"><label for="homeLink">Open your class page: paste the link from your course\u00a0email</label>
+          <p>The learning platform of the Sutadhana online Pāḷi&nbsp;course, open to&nbsp;everyone.<br>
+          Read Pāḷi texts word by&nbsp;word, listen to the readings, review the&nbsp;words a&nbsp;few minutes a&nbsp;day, and study the&nbsp;grammar.</p>
+          <p class="muted">Tap any word in a text for its meaning and&nbsp;grammar.</p>
+          ${false ? `<form class="home-open" id="homeOpen"><label for="homeLink">Open your class page: paste the link from your course\u00a0email</label>
             <div class="home-open-row"><input id="homeLink" type="text" inputmode="url" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="https://learn.sutadhana.com/#/…"><button class="btn primary" type="submit">Open</button></div>
             <p class="home-open-err" id="homeErr" role="status"></p>
             <p class="muted" style="font-size:.88rem;margin:4px 0 0">If you signed in on another device, you can also sign in here (top of the page): your class page then opens by\u00a0itself.</p></form>` : ""}
           <div class="home-btns">
             ${known ? `<a class="btn primary" href="#/${esc(last)}">Go to your class page</a>` : ""}
-            <button class="btn tour-open${known ? "" : " primary"}" type="button">Watch the tour</button>
+            <button class="btn tour-open" type="button">Watch the tour</button>
             <a class="btn" href="https://www.sutadhana.com">About the course</a>
           </div>
         </div>
+        ${tiles}
+        ${classForm}
       </div>`;
     const ho = $("#homeOpen");
     if (ho) ho.onsubmit = (e) => {
@@ -2014,14 +2061,18 @@
       const idx = await load("groups/index.json");
       state.dataVersion = idx.version || "";
       if (!GRAMMAR_IDS) { try { const gs = (await load("grammar/index.json")).sections; GRAMMAR_IDS = new Set(gs.map((x) => x.id)); gs.forEach((x) => { GRAMMAR_TITLES[x.id] = x.title; }); } catch (e) { GRAMMAR_IDS = new Set(); } }
-      if (!parts.length) { setManifest(null); viewHome(idx); footer(); return; }
+      // no group in the address: the open page (#/, #/library, #/review …)
+      const isGroup = parts.length && idx.groups.some((x) => x.id === parts[0]);
+      if (!isGroup && parts.length && !OPEN_VIEWS.has(parts[0])) { setManifest(null); await openGroup(); await viewHome(idx, true); footer(); return; }
+      if (!isGroup) parts.unshift(OPEN);
       const gid = parts[0];
-      if (!idx.groups.some((x) => x.id === gid)) { setManifest(null); viewHome(idx, true); footer(); return; }
-      setManifest(gid);
-      await getGroup(gid);
-      store.set("sd:lastGroup", gid);
+      if (gid === OPEN && !parts[1]) { setManifest(null); await openGroup(); await viewHome(idx); footer(); $("#main").focus({ preventScroll: true }); return; }
+      setManifest(gid === OPEN ? null : gid);
+      if (gid === OPEN) await openGroup();
+      else { await getGroup(gid); store.set("sd:lastGroup", gid); }
       document.title = "Sutadhana · Pāḷi course";
       const v = parts[1];
+      if (gid === OPEN && !OPEN_VIEWS.has(v)) { location.replace("#/"); return; }
       if (!v) await viewGroup();
       else if (v === "lesson") await viewLesson(parts[2]);
       else if (v === "read") await viewReader(parts[2], q.get("lesson"), q.get("g"));
