@@ -286,17 +286,32 @@
     }
    ],
    "next": ""
+  },
+  {
+   "n": 20,
+   "date": "2026-12-12",
+   "title": "Heedfulness and Blessings",
+   "published": true,
+   "recording": "",
+   "items": [
+    {
+     "text": "ncrp-5-1-3"
+    },
+    {
+     "text": "ws1-kn5-16",
+     "to": 2
+    }
+   ],
+   "next": ""
   }
  ],
  "notes": {},
  "next": {
-  "n": 20,
+  "n": 21,
   "items": [
    {
-    "text": "ncrp-5-1-3"
-   },
-   {
-    "text": "ws1-kn5-16"
+    "text": "ws1-kn5-16",
+    "from": 3
    }
   ]
  },
