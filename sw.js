@@ -21,7 +21,8 @@ self.addEventListener("fetch", (e) => {
   const sameOrigin = url.origin === location.origin;
   const fonts = /fonts\.(googleapis|gstatic)\.com$/.test(url.hostname);
   if (!sameOrigin && !fonts) return;
-  if (/\.mp4$/.test(url.pathname)) return;   // the tour video streams; not kept offline
+  if (/\.mp4$/.test(url.pathname)) return;
+  if (req.headers.has("range")) return;   // a recording streaming while it plays: the browser fetches its pieces itself   // the tour video streams; not kept offline
   if (/\/version\.json$/.test(url.pathname)) return;   // the update check must see the live site, never a saved copy
   e.respondWith(
     fetch(req).then((res) => {

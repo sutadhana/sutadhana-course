@@ -817,9 +817,9 @@
     stopAudio();
     const a = new Audio(); a.preload = "none"; state.audio = a;
     // want: what was pressed before the recording had arrived ("all" or a box's range); it plays once it's in
-    let loaded = false, loadP = null, pct = 0, want = null, unlocked = false;
+    let loaded = false, loadP = null, pct = 0, want = null, unlocked = false, dlDone = false, streaming = false, noStream = false;
     const ctrl = new AbortController();
-    a._drop = () => { if (!loaded) ctrl.abort(); if (a.src.startsWith("blob:")) URL.revokeObjectURL(a.src); };
+    a._drop = () => { if (!dlDone) ctrl.abort(); if (a.src.startsWith("blob:")) URL.revokeObjectURL(a.src); };
     const btn = $("#lplay"), bar = $("#lbar"), time = $("#ltime"), sp = $("#lspeed");
     const total = () => a.duration && isFinite(a.duration) ? a.duration : t.audioDur || 0;
     const paint = () => {
@@ -867,7 +867,9 @@
             }
             blob = new Blob(parts, { type });
           } else blob = await res.blob();
+          dlDone = true;   // the whole file is in (and saved for offline use by the service worker)
           if (state.audio !== a) return false;
+          if (streaming) return true;   // already playing straight from the server: leave the player alone
           a.preload = "auto"; a.src = URL.createObjectURL(blob);
           await new Promise((r) => { if (a.readyState >= 1) r(); else { a.addEventListener("loadedmetadata", r, { once: true }); setTimeout(r, 4000); } });
           loaded = true;
@@ -881,12 +883,29 @@
     async function request(w) {   // w: "all" (the big play button) or a box's range
       if (loaded) { if (w === "all") playAll(); else playRange(w); return; }
       if (want && (want === w || (w !== "all" && want !== "all" && want.box === w.box))) { want = null; setBtn(); paint(); return; }   // pressed again while loading: never mind
+      // Pressed before the whole file is in: play straight from the server instead of waiting for all of it
+      // (it starts within a second; the full download goes on quietly for offline use).
+      if (!noStream && navigator.onLine !== false) { stream(w); return; }
       unlock(); want = w; setBtn(); showLoading();
       const ok = await ensure();
       if (state.audio !== a || want !== w) return;
       want = null; setBtn(); paint();
       if (!ok) { time.textContent = "Can’t load the recording right now"; return; }
       if (w === "all") playAll(); else playRange(w);
+    }
+    function stream(w) {
+      streaming = true; loaded = true; want = w; setBtn(); time.textContent = "Loading…";
+      a.preload = "auto"; a.src = t.audio + "?v=" + state.dataVersion;
+      const fail = () => {   // no connection after all: fall back to the saved copy
+        if (state.audio !== a || !streaming || a.currentTime > 0) return;
+        streaming = false; loaded = false; noStream = true; a.removeAttribute("src"); a.load();
+        const w2 = want; want = null; if (w2) request(w2);
+      };
+      a.addEventListener("error", fail, { once: true });
+      a.addEventListener("playing", () => { if (want === w) { want = null; setBtn(); } }, { once: true });
+      if (w === "all") { playAll(); return; }   // play() inside the press, as iPhones want
+      a.load();
+      a.addEventListener("loadedmetadata", () => { if (state.audio === a && want === w) playRange(w); }, { once: true });
     }
     // which line is being read: the last one that has started (it stays lit through the pause after it)
     const segAt = (x) => { let k = -1; if (!segs) return k; for (let i = 0; i < segs.length && segs[i][3] <= x + 0.05; i++) k = i; return k; };
