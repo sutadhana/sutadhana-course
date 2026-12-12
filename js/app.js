@@ -14,6 +14,13 @@
   const isLearned = (c) => !!c && (c.s >= LEARNED_DAYS || c.e === 1);
   const isStronger = (c) => !!c && !isLearned(c) && c.s >= STRONGER_DAYS;
   const NEW_PER_DAY = 20;
+  /* Review settings, chosen by each student in the Review tab (kept with their progress, so they
+     follow a signed-in student to every device): new cards a day in the main review, and which kinds
+     of cards to practice. */
+  const RV_PER_DAY = [5, 10, 20, 30, 50];
+  const rvSet = () => { let s = {}; try { s = JSON.parse(localStorage.getItem("sd:rvset") || "{}") || {}; } catch (e) {}
+    return { perDay: RV_PER_DAY.includes(s.perDay) ? s.perDay : NEW_PER_DAY, kinds: s.kinds === "meaning" ? "meaning" : "both" }; };
+  const rvKinds = (deck) => rvSet().kinds === "meaning" ? deck.filter((k) => k.kind === "meaning") : deck;
 
   /* ---------------- storage (per device; wrapped because it can be blocked) ---------------- */
   const store = {
@@ -267,6 +274,7 @@
     return out;
   }
   function dueInfo(deck, sc) {
+    deck = rvKinds(deck);
     const c = loadCards(sc), now = Date.now();
     const due = deck.filter((k) => c[k.id] && c[k.id].due <= now);
     const fresh = deck.filter((k) => !c[k.id]);
@@ -274,7 +282,7 @@
     const nd = store.get(scopeKey(sc) + ":newday", { day: "", n: 0 });
     // the daily limit on new cards is for the main review only; a lesson's own review (last or next lesson)
     // shows all its words at once, so a student can prepare a whole lesson in one sitting
-    const newLeft = sc ? Infinity : Math.max(0, NEW_PER_DAY - (nd.day === today ? nd.n : 0));
+    const newLeft = sc ? Infinity : Math.max(0, rvSet().perDay - (nd.day === today ? nd.n : 0));
     return { due, fresh, newToday: fresh.slice(0, newLeft), total: due.length + Math.min(fresh.length, newLeft) };
   }
 
@@ -458,6 +466,37 @@
       "&recur=" + encodeURIComponent("RRULE:FREQ=DAILY");
     return { google, ics: `cal/review/${g.id}-${String(h).padStart(2, "0")}${String(m).padStart(2, "0")}.ics` };
   }
+  /* Review settings window (Review tab) */
+  function openRvSettings() {
+    const cur = rvSet();
+    // about how long a day takes once the reviews have built up: roughly 8 reviews per new card a day, ~7 s each
+    const mins = (n) => Math.max(5, Math.round(n * 8 * 7 / 60 / 5) * 5);
+    const LABEL = { 5: "Light", 10: "Relaxed", 20: "Steady", 30: "Keen", 50: "Intensive" };
+    $("#gmBody").innerHTML = `<div class="eyebrow">Review</div><h2 id="gmTitle">Settings</h2>
+      <fieldset class="rvs-f"><legend>New cards a day</legend>
+        <div class="rvs-opts">${RV_PER_DAY.map((n) => `<label class="rvs-opt"><input type="radio" name="rvPer" value="${n}"${n === cur.perDay ? " checked" : ""}>
+          <span><b>${n}</b><small>${LABEL[n]}${n === NEW_PER_DAY ? " · recommended" : ""}</small><small class="rvs-min">about ${mins(n)} min a&nbsp;day</small></span></label>`).join("")}</div>
+        <p class="muted rvs-note">The time is a rough guide for once the reviews have built up, after a few weeks. Fewer new cards a day means fewer reviews later too. If the reviews start piling up, choose a lower number for a&nbsp;while.</p>
+      </fieldset>
+      <fieldset class="rvs-f"><legend>Cards to practice</legend>
+        <label class="rvs-row"><input type="radio" name="rvKinds" value="both"${cur.kinds === "both" ? " checked" : ""}><span><b>Meanings and grammatical forms</b><small>What a word means, and the form of words as they appear in the&nbsp;texts</small></span></label>
+        <label class="rvs-row"><input type="radio" name="rvKinds" value="meaning"${cur.kinds === "meaning" ? " checked" : ""}><span><b>Meanings only</b><small>Only what each word means. You can turn the grammar cards back on any&nbsp;time, and your progress on them is&nbsp;kept.</small></span></label>
+      </fieldset>
+      <p class="muted rvs-note">The number of new cards a day is for the main review. The reviews of the last lesson and the next lesson always show all their words, so you can prepare a whole lesson in one sitting, and the key words before class are always the ${KEY_WORDS} most useful&nbsp;ones.</p>
+      <button class="btn primary block" id="rvsSave" type="button">Save</button>`;
+    $("#rvsSave").onclick = () => {
+      const per = +($('input[name="rvPer"]:checked') || {}).value || NEW_PER_DAY;
+      const kinds = ($('input[name="rvKinds"]:checked') || {}).value || "both";
+      store.set("sd:rvset", { perDay: per, kinds });
+      session = null;
+      closeGrammar();
+      route();
+    };
+    const md = $("#gmodal");
+    md.hidden = false; document.body.classList.add("modal-open");
+    requestAnimationFrame(() => md.classList.add("show"));
+  }
+  document.addEventListener("click", (e) => { if (e.target.closest("#rvSetBtn")) openRvSettings(); });
   function openReminder() {
     const saved = store.get("sd:remtime", "08:00");
     const opts = [];
@@ -1459,7 +1498,9 @@
     const openChoices = g.open ? choice(`${gsub(g.id)}review?all=1`, "All the readings", "Words from the readings of A New Course in Reading Pāḷi, lesson by lesson", all.total, "main") +
       (await Promise.all(done.map(async (l) => choice(`${gsub(g.id)}review?lesson=${l.n}`, `Book lesson ${l.n}`, `The words of its readings`, dueInfo(await buildDeck([l]), String(l.n)).total)))).join("") : "";
     $("#main").innerHTML = `<div class="rv">
-      <div class="head"><h1>Review</h1><p class="sub">A few minutes a day. Choose what to practice.</p></div>
+      <div class="head rv-head"><div><h1>Review</h1><p class="sub">A few minutes a day. Choose what to practice.</p></div>
+        <button class="rvset-btn" id="rvSetBtn" type="button" aria-label="Review settings"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M4 7h10M18 7h2M4 17h4M12 17h8"/><circle cx="16" cy="7" r="2"/><circle cx="10" cy="17" r="2"/></svg><span>Settings</span></button></div>
+      <p class="rvset-sum muted">${rvSet().perDay} new cards a day${rvSet().kinds === "meaning" ? " · meanings only" : ""}</p>
       <button class="rvvid" id="rvVidBtn" type="button"><span class="rvvid-ic" aria-hidden="true"><svg width="16" height="16" viewBox="0 0 24 24"><path d="M8 5v14l11-7z" fill="currentColor"/></svg></span><span><b>How the review works</b><small>A short video: why it works, and what the buttons do · 3 min</small></span></button>
       <div class="rchoices">${openChoices}${g.open ? "</div><div hidden>" : ""}
         ${last ? choice(`${gsub(g.id)}review?lesson=${last.n}`, "Last lesson", `Lesson ${last.n} · ${esc(last.title || "")}`, lastD.total) : ""}
@@ -1473,6 +1514,7 @@
   }
   // friendly progress overview (all lessons so far)
   function progressHtml(g, done, deck) {
+    deck = rvKinds(deck);
     const c = loadCards(), now = Date.now(), DAYMS = 864e5;
     const started = deck.filter((k) => c[k.id]), learned = started.filter((k) => isLearned(c[k.id])), stronger = started.filter((k) => isStronger(c[k.id]));
     const fresh = deck.length - started.length;
