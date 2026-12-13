@@ -341,6 +341,7 @@
   addEventListener("sdauth", paintSwitch);
 
   /* ---------------- header & footer ---------------- */
+  const EXT_ICON = `<svg class="sl-ic" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 4h6v6"/><path d="M20 4l-9 9"/><path d="M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5"/></svg>`;
   function header(active, dueCount) {
     const g = state.group;
     const tab = (id, label, href, extra = "") => `<a href="${href}"${active === id ? ' aria-current="page"' : ""}>${label}${extra}</a>`;
@@ -353,7 +354,8 @@
         ${tab("grammar", "Grammar", `${gsub(g.id)}grammar`)}
         ${tab("library", "Library", `${gsub(g.id)}library`)}
         ${tab("more", "More", `${gsub(g.id)}more`)}
-      </nav></div>`;
+      </nav>
+      <a class="sitelink" href="https://sutadhana.com/" target="_blank" rel="noopener" title="Sutadhana website (opens in a new tab)" aria-label="Sutadhana website, opens in a new tab"><span class="sl-long">sutadhana.com</span><span class="sl-short">Website</span>${EXT_ICON}</a></div>`;
     paintSwitch();
   }
   async function headerWithDue(active) {

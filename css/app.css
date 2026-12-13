@@ -919,3 +919,21 @@ html.ptr-on, html.ptr-on body{overscroll-behavior-y:contain}
 .rvs-opt input:checked+span,.rvs-row input:checked+span{border-color:var(--accent);box-shadow:0 0 0 2px var(--accent) inset;background:var(--soft2)}
 .rvs-opt input:focus-visible+span,.rvs-row input:focus-visible+span{outline:2px solid var(--accent);outline-offset:2px}
 .rvs-note{font-size:.88rem;margin:10px 0 0}
+
+/* header: small link back to the Sutadhana website, in the corner beside the tabs */
+.top-in{max-width:1180px}
+.sitelink{display:inline-flex;align-items:center;gap:6px;color:var(--muted);text-decoration:none;font-size:.85rem;line-height:1;letter-spacing:.02em;white-space:nowrap;padding:6px 2px}
+.sitelink:hover{color:var(--accent)}
+.sitelink .sl-ic{flex:none}
+.sitelink .sl-short{display:none}
+@media (max-width:1219px){.sitelink .sl-long{display:none}.sitelink .sl-short{display:inline}}
+@media print{.sitelink{display:none}}
+/* phones: the tabs fill the row, so the link becomes a small round button in the top corner, after Sign in and Tour */
+@media (max-width:560px){
+  .top-in{position:relative}
+  .brandrow{padding-right:42px}
+  .sitelink{position:absolute;top:var(--sl-top,15px);right:max(16px,env(safe-area-inset-right));width:32px;height:32px;justify-content:center;padding:0;border:1px solid var(--line);border-radius:50%;background:var(--bg);color:var(--accent)}
+  .sitelink:hover{border-color:var(--accent);background:var(--surface)}
+  .sitelink .sl-short{display:none}
+  .sitelink .sl-ic{width:14px;height:14px}
+}
