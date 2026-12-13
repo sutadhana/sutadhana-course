@@ -2012,7 +2012,6 @@
             <a class="btn" href="https://www.sutadhana.com">About the course</a>
           </div>
         </div>
-        ${tiles}
         ${classForm}
       </div>`;
     const ho = $("#homeOpen");
