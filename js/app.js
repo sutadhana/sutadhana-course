@@ -818,7 +818,7 @@
     const a = new Audio(); a.preload = "none"; state.audio = a;
     // want: what was pressed before the recording had arrived ("all" or a box's range); it plays once it's in
     let loaded = false, loadP = null, pct = 0, want = null, unlocked = false, dlDone = false, streaming = false, noStream = false;
-    const ctrl = new AbortController();
+    let ctrl = new AbortController(), bgT = 0;
     a._drop = () => { if (!dlDone) ctrl.abort(); if (a.src.startsWith("blob:")) URL.revokeObjectURL(a.src); };
     const btn = $("#lplay"), bar = $("#lbar"), time = $("#ltime"), sp = $("#lspeed");
     const total = () => a.duration && isFinite(a.duration) ? a.duration : t.audioDur || 0;
@@ -894,8 +894,13 @@
       if (w === "all") playAll(); else playRange(w);
     }
     function stream(w) {
+      // Stop the full download for now: on a slow line it would share the connection with the player, and the
+      // browser makes a player that asks for the same address wait until that download is complete (20 s and
+      // more in Thailand).  The player gets its own address, so it fetches only the part it needs, straight
+      // from where the box begins; the copy for offline use is fetched again once playing stops.
+      if (!dlDone) { ctrl.abort(); loadP = null; }
       streaming = true; loaded = true; want = w; setBtn(); time.textContent = "Loading…";
-      a.preload = "auto"; a.src = t.audio + "?v=" + state.dataVersion;
+      a.preload = "auto"; a.src = t.audio + "?v=" + state.dataVersion + "&play=1";
       const fail = () => {   // no connection after all: fall back to the saved copy
         if (state.audio !== a || !streaming || a.currentTime > 0) return;
         streaming = false; loaded = false; noStream = true; a.removeAttribute("src"); a.load();
@@ -952,6 +957,18 @@
     };
     a.addEventListener("play", () => { setBtn(); cancelAnimationFrame(raf); raf = requestAnimationFrame(tick); });
     a.addEventListener("pause", setBtn);
+    // after listening, quietly fetch the whole file again so the text also works offline
+    const saveLater = () => {
+      clearTimeout(bgT);
+      bgT = setTimeout(() => {
+        if (state.audio !== a || !streaming || dlDone || !a.paused) return;
+        ctrl = new AbortController();
+        fetch(t.audio + "?v=" + state.dataVersion, { signal: ctrl.signal }).then((r) => r.ok && r.blob())
+          .then((b) => { if (b) dlDone = true; }).catch(() => {});
+      }, 1500);
+    };
+    a.addEventListener("pause", saveLater); a.addEventListener("ended", saveLater);
+    a.addEventListener("play", () => { clearTimeout(bgT); if (streaming && !dlDone) ctrl.abort(); });
     a.addEventListener("ended", () => { a.currentTime = 0; only = null; stopAt = null; setBtn(); paint(); light(-1); });
     a.addEventListener("timeupdate", () => { if (a.paused) paint(); });
     a.addEventListener("loadedmetadata", paint);
