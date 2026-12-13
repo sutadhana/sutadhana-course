@@ -1763,7 +1763,7 @@
     if (sec.id === "practicing-cases") {
       $("#main").querySelectorAll(".gram-body table.t-practice").forEach((tb, ti) => {
         [...tb.rows].forEach((tr, ri) => {
-          const key = `sd:gp:${ti}-${ri}`;
+          const key = `sd:gp:${tr.dataset.k || ti + "-" + ri}`;   // data-k keeps a saved translation with its sentence when sentences move
           let v = ""; try { v = localStorage.getItem(key) || ""; } catch (e) {}
           const td = document.createElement("td");
           td.className = "gp";
@@ -1795,7 +1795,7 @@
           b.type = "button"; b.className = "gp-play";
           paint(b, false);
           // ?v=: bump PRAC_AUDIO_V whenever a recording is replaced, so browsers don't play a saved old copy
-          const src = `audio/${base}-${String(ri + 1).padStart(2, "0")}.m4a?v=${PRAC_AUDIO_V}`;
+          const src = `audio/${tr.dataset.a || base + "-" + String(ri + 1).padStart(2, "0")}.m4a?v=${PRAC_AUDIO_V}`;   // data-a: the sentence's own recording
           b.onclick = () => {
             if (paBtn === b && !pa.paused) { pa.pause(); return; }
             if (paBtn && paBtn !== b) paint(paBtn, false);
