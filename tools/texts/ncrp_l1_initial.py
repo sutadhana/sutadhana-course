@@ -21,7 +21,7 @@ TEXTS.append(dict(
     title="Saraṇagamana",
     titleEn="Going for Refuge",
     source="NCRP Lesson 1 · Initial reading 1",
-    credit="English: course exercise book, with the second and third rounds written out in full.",
+    credit="English translation from the course exercise book, with the second and third rounds written out in full.",
     paras=[
         ("Buddhaṃ saraṇaṃ gacchāmi,\ndhammaṃ saraṇaṃ gacchāmi,\nsaṅghaṃ saraṇaṃ gacchāmi.",
          "I go for refuge to the Buddha,\nI go for refuge to the Dhamma,\nI go for refuge to the Sangha."),

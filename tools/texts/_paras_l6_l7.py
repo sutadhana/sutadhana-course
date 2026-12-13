@@ -3,10 +3,10 @@
 # Word analyses: ncrp_l6_l7_words.py. Choices are listed in NOTES at the bottom.
 from _paras_l4_l5 import AN, MN, DHP, verse
 
-KHP = "English: course exercise book, after Piyadassi Thera’s translation (accesstoinsight.org)."
-SNP = "English: course exercise book, after Bhikkhu Thanissaro’s translation (accesstoinsight.org)."
-MIL_RD = "English: course exercise book, after T. W. Rhys Davids, The Questions of King Milinda (1890–1894)."
-MIL_P = "English: course exercise book, after Bhikkhu Pesala, The Debate of King Milinda (2001)."
+KHP = "English translation based on Piyadassi Thera (accesstoinsight.org)."
+SNP = "English translation based on Bhikkhu Thanissaro (accesstoinsight.org)."
+MIL_RD = "English translation based on T. W. Rhys Davids, The Questions of King Milinda (1890–1894)."
+MIL_P = "English translation based on Bhikkhu Pesala, The Debate of King Milinda (2001)."
 
 # ---------------------------------------------------------------- 6.1.1
 SIKKHA = [

@@ -2,10 +2,10 @@
 # NCRP Lesson 1 further readings and Lessons 2-3. Word analyses: ncrp_l1_l3_words.py.
 # Notes on choices are in NOTES at the bottom.
 
-AN = ("English: course exercise book, after Bhikkhu Bodhi, The Numerical Discourses of the Buddha "
+AN = ("English translation based on Bhikkhu Bodhi, The Numerical Discourses of the Buddha "
       "(Wisdom Publications, 2012).")
-DHP = "English: course exercise book, after Ācariya Buddharakkhita’s translation of the Dhammapada."
-OTHER = "English: course exercise book."
+DHP = "English translation based on Ācariya Buddharakkhita’s Dhammapada."
+OTHER = "English translation from the course exercise book."
 
 
 def rep(template, items):

@@ -2,15 +2,15 @@
 # English (natural translations from the course translation document) for NCRP Lessons 4-5.
 # Word analyses: ncrp_l4_l5_words.py. Choices are listed in NOTES at the bottom.
 
-AN = ("English: course exercise book, after Bhikkhu Bodhi, The Numerical Discourses of the Buddha "
+AN = ("English translation based on Bhikkhu Bodhi, The Numerical Discourses of the Buddha "
       "(Wisdom Publications, 2012).")
-SN = ("English: course exercise book, after Bhikkhu Bodhi, The Connected Discourses of the Buddha "
+SN = ("English translation based on Bhikkhu Bodhi, The Connected Discourses of the Buddha "
       "(Wisdom Publications, 2000).")
-MN = ("English: course exercise book, after Bhikkhu Bodhi, The Middle Length Discourses of the Buddha "
+MN = ("English translation based on Bhikkhu Bodhi, The Middle Length Discourses of the Buddha "
       "(Wisdom Publications, 1995).")
-DHP = "English: course exercise book, after Ācariya Buddharakkhita’s translation of the Dhammapada."
-KHP = "English: course exercise book, after Piyadassi Thera’s translation (accesstoinsight.org)."
-MIL = "English: course exercise book, after Bhikkhu Pesala, The Debate of King Milinda (2001)."
+DHP = "English translation based on Ācariya Buddharakkhita’s Dhammapada."
+KHP = "English translation based on Piyadassi Thera (accesstoinsight.org)."
+MIL = "English translation based on Bhikkhu Pesala, The Debate of King Milinda (2001)."
 
 
 def verse(*lines):
