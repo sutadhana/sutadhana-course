@@ -427,7 +427,9 @@ details.earlier[open] summary::before{transform:rotate(90deg)}
 /* practising the cases: sentence | your translation */
 .gram-body table.t-practice{width:100%;table-layout:fixed}
 .t-practice td{vertical-align:middle;font-size:1.05em}
-.t-practice td:first-child{width:46%}
+.t-practice td:first-child{width:64%}
+.t-practice td:first-child p{text-wrap:balance}
+.t-practice .gw-cpd{white-space:nowrap}
 .t-practice td.gp{padding:4px 6px;background:var(--bg)}
 .t-practice textarea{width:100%;border:0;background:transparent;font:inherit;color:var(--ink);resize:none;overflow:hidden;padding:6px;min-height:2.2em;line-height:1.45;border-radius:6px}
 .t-practice textarea:focus{outline:2px solid var(--accent);background:var(--surface)}
