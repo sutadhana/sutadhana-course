@@ -681,15 +681,625 @@
      "parse": true
     }
    ]
+  },
+  {
+   "n": 4,
+   "date": "2026-12-14",
+   "title": "The dative and the genitive",
+   "published": true,
+   "recording": "https://us06web.zoom.us/rec/share/MkEDiztU3cfwq6vwe3hvGxSYyUCsfnnJ_7dWoPLPMrsdDvAAnk7CA2ii79aj_KQ.l4FnRbOnUVoekl6s",
+   "items": [
+    {
+     "grammar": "practicing-cases",
+     "label": "Practicing the Cases: instrumental & ablative, sentences 1–13"
+    },
+    {
+     "grammar": "cases",
+     "label": "The Case System: the dative and the genitive"
+    },
+    {
+     "grammar": "practicing-cases",
+     "label": "Practicing the Cases: dative & genitive, sentences 1–3"
+    }
+   ],
+   "next": "",
+   "review": [
+    {
+     "lemma": "purisa",
+     "meaning": "person",
+     "form": "puriso",
+     "label": "masculine noun · nominative singular",
+     "line": "puriso dīpena maggaṃ passati.",
+     "ctx": "a person (the subject)",
+     "ref": "Practicing the Cases",
+     "parse": true
+    },
+    {
+     "lemma": "dīpa",
+     "meaning": "lamp",
+     "form": "dīpena",
+     "label": "masculine noun · instrumental singular",
+     "line": "puriso dīpena maggaṃ passati.",
+     "ctx": "with a lamp (the means)",
+     "ref": "Practicing the Cases",
+     "parse": true
+    },
+    {
+     "lemma": "magga",
+     "meaning": "path",
+     "form": "maggaṃ",
+     "label": "masculine noun · accusative singular",
+     "line": "puriso dīpena maggaṃ passati.",
+     "ctx": "the path (the object)",
+     "ref": "Practicing the Cases",
+     "parse": true
+    },
+    {
+     "lemma": "passati",
+     "meaning": "sees",
+     "form": "passati",
+     "label": "verb · present, 3rd person singular",
+     "line": "puriso dīpena maggaṃ passati.",
+     "ctx": "sees",
+     "ref": "Practicing the Cases",
+     "parse": true
+    },
+    {
+     "lemma": "ahaṃ",
+     "meaning": "I",
+     "form": "ahaṃ",
+     "label": "pronoun, 1st person · nominative singular",
+     "line": "ahaṃ mittena gāmaṃ gacchāmi.",
+     "ctx": "I",
+     "ref": "Practicing the Cases"
+    },
+    {
+     "lemma": "mitta",
+     "meaning": "friend",
+     "form": "mittena",
+     "label": "masculine noun · instrumental singular",
+     "line": "ahaṃ mittena gāmaṃ gacchāmi.",
+     "ctx": "with a friend (together with)",
+     "ref": "Practicing the Cases",
+     "parse": true
+    },
+    {
+     "lemma": "gāma",
+     "meaning": "village",
+     "form": "gāmaṃ",
+     "label": "masculine noun · accusative singular",
+     "line": "ahaṃ mittena gāmaṃ gacchāmi.",
+     "ctx": "to the village (the object)",
+     "ref": "Practicing the Cases",
+     "parse": true
+    },
+    {
+     "lemma": "gacchati",
+     "meaning": "goes",
+     "form": "gacchāmi",
+     "label": "verb · present, 1st person singular",
+     "line": "ahaṃ mittena gāmaṃ gacchāmi.",
+     "ctx": "I go",
+     "ref": "Practicing the Cases",
+     "parse": true
+    },
+    {
+     "lemma": "dhamma",
+     "meaning": "dhamma",
+     "form": "dhammo",
+     "label": "masculine noun · nominative singular",
+     "line": "dhammo Buddhena pakāsito hoti.",
+     "ctx": "the Dhamma (the subject)",
+     "ref": "Practicing the Cases",
+     "parse": true
+    },
+    {
+     "lemma": "buddha",
+     "meaning": "the Buddha, the Awakened One",
+     "form": "Buddhena",
+     "label": "masculine noun · instrumental singular",
+     "line": "dhammo Buddhena pakāsito hoti.",
+     "ctx": "by the Buddha (the doer)",
+     "ref": "Practicing the Cases",
+     "parse": true
+    },
+    {
+     "lemma": "pakāsita",
+     "meaning": "explained; made clear",
+     "form": "pakāsito",
+     "label": "past participle · masculine nominative singular",
+     "line": "dhammo Buddhena pakāsito hoti.",
+     "ctx": "explained",
+     "ref": "Practicing the Cases",
+     "parse": true
+    },
+    {
+     "lemma": "hoti",
+     "meaning": "is; occurs",
+     "form": "hoti",
+     "label": "verb · present, 3rd person singular",
+     "line": "dhammo Buddhena pakāsito hoti.",
+     "ctx": "is",
+     "ref": "Practicing the Cases",
+     "parse": true
+    },
+    {
+     "lemma": "te",
+     "meaning": "they (masculine)",
+     "form": "te",
+     "label": "pronoun · masculine nominative plural",
+     "line": "te dhammena rakkhitā honti.",
+     "ctx": "they",
+     "ref": "Practicing the Cases"
+    },
+    {
+     "lemma": "dhamma",
+     "meaning": "dhamma",
+     "form": "dhammena",
+     "label": "masculine noun · instrumental singular",
+     "line": "te dhammena rakkhitā honti.",
+     "ctx": "by the Dhamma (the doer)",
+     "ref": "Practicing the Cases",
+     "parse": true
+    },
+    {
+     "lemma": "rakkhita",
+     "meaning": "protected",
+     "form": "rakkhitā",
+     "label": "past participle · masculine nominative plural",
+     "line": "te dhammena rakkhitā honti.",
+     "ctx": "protected",
+     "ref": "Practicing the Cases",
+     "parse": true
+    },
+    {
+     "lemma": "hoti",
+     "meaning": "is; occurs",
+     "form": "honti",
+     "label": "verb · present, 3rd person plural",
+     "line": "te dhammena rakkhitā honti.",
+     "ctx": "are",
+     "ref": "Practicing the Cases",
+     "parse": true
+    },
+    {
+     "lemma": "bhikkhu",
+     "meaning": "monk",
+     "form": "bhikkhu",
+     "label": "masculine noun · nominative singular",
+     "line": "bhikkhu kusalehi dhammehi samannāgato.",
+     "ctx": "a monk (the subject)",
+     "ref": "Practicing the Cases",
+     "parse": true
+    },
+    {
+     "lemma": "kusala",
+     "meaning": "wholesome",
+     "form": "kusalehi",
+     "label": "adjective · masculine instrumental plural",
+     "line": "bhikkhu kusalehi dhammehi samannāgato.",
+     "ctx": "with wholesome (qualities)",
+     "ref": "Practicing the Cases",
+     "parse": true
+    },
+    {
+     "lemma": "dhamma",
+     "meaning": "dhamma",
+     "form": "dhammehi",
+     "label": "masculine noun · instrumental plural",
+     "line": "bhikkhu kusalehi dhammehi samannāgato.",
+     "ctx": "with (wholesome) qualities",
+     "ref": "Practicing the Cases",
+     "parse": true
+    },
+    {
+     "lemma": "samannāgata",
+     "meaning": "endowed",
+     "form": "samannāgato",
+     "label": "past participle · masculine nominative singular",
+     "line": "bhikkhu kusalehi dhammehi samannāgato.",
+     "ctx": "endowed",
+     "ref": "Practicing the Cases",
+     "parse": true
+    },
+    {
+     "lemma": "paṇḍita",
+     "meaning": "a wise one",
+     "form": "paṇḍito",
+     "label": "masculine noun · nominative singular",
+     "line": "paṇḍito appamādena dhamma-dīpaṃ karoti.",
+     "ctx": "a wise one (the subject)",
+     "ref": "Practicing the Cases",
+     "parse": true
+    },
+    {
+     "lemma": "appamāda",
+     "meaning": "heedfulness; diligence",
+     "form": "appamādena",
+     "label": "masculine noun · instrumental singular",
+     "line": "paṇḍito appamādena dhamma-dīpaṃ karoti.",
+     "ctx": "through heedfulness (the means)",
+     "ref": "Practicing the Cases",
+     "parse": true
+    },
+    {
+     "lemma": "dhamma",
+     "meaning": "dhamma",
+     "form": "dhamma",
+     "label": "masculine noun · in a compound",
+     "line": "paṇḍito appamādena dhamma-dīpaṃ karoti.",
+     "ctx": "(an island of) the Dhamma",
+     "ref": "Practicing the Cases"
+    },
+    {
+     "lemma": "dīpa",
+     "meaning": "island",
+     "form": "dīpaṃ",
+     "label": "masculine noun · accusative singular",
+     "line": "paṇḍito appamādena dhamma-dīpaṃ karoti.",
+     "ctx": "an island of the Dhamma (the object)",
+     "ref": "Practicing the Cases",
+     "parse": true
+    },
+    {
+     "lemma": "karoti",
+     "meaning": "makes; does",
+     "form": "karoti",
+     "label": "verb · present, 3rd person singular",
+     "line": "paṇḍito appamādena dhamma-dīpaṃ karoti.",
+     "ctx": "makes",
+     "ref": "Practicing the Cases",
+     "parse": true
+    },
+    {
+     "lemma": "te",
+     "meaning": "they (masculine)",
+     "form": "te",
+     "label": "pronoun · masculine nominative plural",
+     "line": "te pamādaṃ appamādena atikkamanti.",
+     "ctx": "they",
+     "ref": "Practicing the Cases"
+    },
+    {
+     "lemma": "pamāda",
+     "meaning": "heedlessness; negligence",
+     "form": "pamādaṃ",
+     "label": "masculine noun · accusative singular",
+     "line": "te pamādaṃ appamādena atikkamanti.",
+     "ctx": "heedlessness (the object)",
+     "ref": "Practicing the Cases",
+     "parse": true
+    },
+    {
+     "lemma": "appamāda",
+     "meaning": "heedfulness; diligence",
+     "form": "appamādena",
+     "label": "masculine noun · instrumental singular",
+     "line": "te pamādaṃ appamādena atikkamanti.",
+     "ctx": "through heedfulness (the means)",
+     "ref": "Practicing the Cases",
+     "parse": true
+    },
+    {
+     "lemma": "atikkamati",
+     "meaning": "transcends; goes beyond",
+     "form": "atikkamanti",
+     "label": "verb · present, 3rd person plural",
+     "line": "te pamādaṃ appamādena atikkamanti.",
+     "ctx": "go beyond",
+     "ref": "Practicing the Cases",
+     "parse": true
+    },
+    {
+     "lemma": "tvaṃ",
+     "meaning": "you (one person)",
+     "form": "tvaṃ",
+     "label": "pronoun, 2nd person · nominative singular",
+     "line": "tvaṃ akkodhena kodhaṃ jināsi.",
+     "ctx": "you",
+     "ref": "Practicing the Cases"
+    },
+    {
+     "lemma": "akkodha",
+     "meaning": "non-anger",
+     "form": "akkodhena",
+     "label": "masculine noun · instrumental singular",
+     "line": "tvaṃ akkodhena kodhaṃ jināsi.",
+     "ctx": "with non-anger (the means)",
+     "ref": "Practicing the Cases",
+     "parse": true
+    },
+    {
+     "lemma": "kodha",
+     "meaning": "anger",
+     "form": "kodhaṃ",
+     "label": "masculine noun · accusative singular",
+     "line": "tvaṃ akkodhena kodhaṃ jināsi.",
+     "ctx": "anger (the object)",
+     "ref": "Practicing the Cases",
+     "parse": true
+    },
+    {
+     "lemma": "jināti",
+     "meaning": "conquers",
+     "form": "jināsi",
+     "label": "verb · present, 2nd person singular",
+     "line": "tvaṃ akkodhena kodhaṃ jināsi.",
+     "ctx": "you conquer",
+     "ref": "Practicing the Cases",
+     "parse": true
+    },
+    {
+     "lemma": "purisa",
+     "meaning": "person",
+     "form": "puriso",
+     "label": "masculine noun · nominative singular",
+     "line": "puriso gāmā vihāraṃ gacchati.",
+     "ctx": "a person (the subject)",
+     "ref": "Practicing the Cases",
+     "parse": true
+    },
+    {
+     "lemma": "gāma",
+     "meaning": "village",
+     "form": "gāmā",
+     "label": "masculine noun · ablative singular",
+     "line": "puriso gāmā vihāraṃ gacchati.",
+     "ctx": "from the village (the starting point)",
+     "ref": "Practicing the Cases",
+     "parse": true
+    },
+    {
+     "lemma": "vihāra",
+     "meaning": "monastery",
+     "form": "vihāraṃ",
+     "label": "masculine noun · accusative singular",
+     "line": "puriso gāmā vihāraṃ gacchati.",
+     "ctx": "to the monastery (the object)",
+     "ref": "Practicing the Cases",
+     "parse": true
+    },
+    {
+     "lemma": "gacchati",
+     "meaning": "goes",
+     "form": "gacchati",
+     "label": "verb · present, 3rd person singular",
+     "line": "puriso gāmā vihāraṃ gacchati.",
+     "ctx": "goes",
+     "ref": "Practicing the Cases",
+     "parse": true
+    },
+    {
+     "lemma": "metta",
+     "meaning": "loving-kindness; goodwill",
+     "form": "mettena",
+     "label": "adjective · neuter instrumental singular",
+     "line": "mettena cittena agāraṃ ajjhāvasati.",
+     "ctx": "(with a mind) of loving-kindness",
+     "ref": "Practicing the Cases",
+     "parse": true
+    },
+    {
+     "lemma": "citta",
+     "meaning": "mind",
+     "form": "cittena",
+     "label": "neuter noun · instrumental singular",
+     "line": "mettena cittena agāraṃ ajjhāvasati.",
+     "ctx": "with a mind (the manner)",
+     "ref": "Practicing the Cases",
+     "parse": true
+    },
+    {
+     "lemma": "agāra",
+     "meaning": "house",
+     "form": "agāraṃ",
+     "label": "neuter noun · accusative singular",
+     "line": "mettena cittena agāraṃ ajjhāvasati.",
+     "ctx": "a house (the object)",
+     "ref": "Practicing the Cases",
+     "parse": true
+    },
+    {
+     "lemma": "ajjhāvasati",
+     "meaning": "lives",
+     "form": "ajjhāvasati",
+     "label": "verb · present, 3rd person singular",
+     "line": "mettena cittena agāraṃ ajjhāvasati.",
+     "ctx": "lives (in)",
+     "ref": "Practicing the Cases",
+     "parse": true
+    },
+    {
+     "lemma": "saḷāyatana",
+     "meaning": "six sense bases",
+     "form": "saḷāyatana",
+     "label": "neuter noun · in a compound",
+     "line": "saḷāyatana-paccayā phasso.",
+     "ctx": "the six sense bases (as the condition)",
+     "ref": "Practicing the Cases"
+    },
+    {
+     "lemma": "paccaya",
+     "meaning": "condition; cause",
+     "form": "paccayā",
+     "label": "masculine noun · ablative singular",
+     "line": "saḷāyatana-paccayā phasso.",
+     "ctx": "because of (the cause)",
+     "ref": "Practicing the Cases",
+     "parse": true
+    },
+    {
+     "lemma": "phassa",
+     "meaning": "contact; touch",
+     "form": "phasso",
+     "label": "masculine noun · nominative singular",
+     "line": "saḷāyatana-paccayā phasso.",
+     "ctx": "contact (the subject)",
+     "ref": "Practicing the Cases",
+     "parse": true
+    },
+    {
+     "lemma": "upādāna",
+     "meaning": "clinging",
+     "form": "upādāna",
+     "label": "neuter noun · in a compound",
+     "line": "upādāna-paccayā bhavo.",
+     "ctx": "clinging (as the condition)",
+     "ref": "Practicing the Cases"
+    },
+    {
+     "lemma": "paccaya",
+     "meaning": "condition; cause",
+     "form": "paccayā",
+     "label": "masculine noun · ablative singular",
+     "line": "upādāna-paccayā bhavo.",
+     "ctx": "because of (the cause)",
+     "ref": "Practicing the Cases",
+     "parse": true
+    },
+    {
+     "lemma": "bhava",
+     "meaning": "becoming; existence",
+     "form": "bhavo",
+     "label": "masculine noun · nominative singular",
+     "line": "upādāna-paccayā bhavo.",
+     "ctx": "becoming (the subject)",
+     "ref": "Practicing the Cases",
+     "parse": true
+    },
+    {
+     "lemma": "sāvaka",
+     "meaning": "disciple",
+     "form": "sāvakā",
+     "label": "masculine noun · nominative plural",
+     "line": "sāvakā kilesehi parimuccanti.",
+     "ctx": "disciples (the subject)",
+     "ref": "Practicing the Cases",
+     "parse": true
+    },
+    {
+     "lemma": "kilesa",
+     "meaning": "impurity; defilement",
+     "form": "kilesehi",
+     "label": "masculine noun · ablative plural",
+     "line": "sāvakā kilesehi parimuccanti.",
+     "ctx": "from defilements (separation)",
+     "ref": "Practicing the Cases",
+     "parse": true
+    },
+    {
+     "lemma": "parimuccati",
+     "meaning": "is fully liberated",
+     "form": "parimuccanti",
+     "label": "verb · present, 3rd person plural",
+     "line": "sāvakā kilesehi parimuccanti.",
+     "ctx": "are fully liberated",
+     "ref": "Practicing the Cases",
+     "parse": true
+    },
+    {
+     "lemma": "namo",
+     "meaning": "homage",
+     "form": "namo",
+     "label": "indeclinable",
+     "line": "namo Buddhāya.",
+     "ctx": "homage",
+     "ref": "Practicing the Cases"
+    },
+    {
+     "lemma": "buddha",
+     "meaning": "the Buddha, the Awakened One",
+     "form": "Buddhāya",
+     "label": "masculine noun · dative singular",
+     "line": "namo Buddhāya.",
+     "ctx": "to the Buddha (the receiver)",
+     "ref": "Practicing the Cases",
+     "parse": true
+    },
+    {
+     "lemma": "dhamma",
+     "meaning": "dhamma",
+     "form": "dhammo",
+     "label": "masculine noun · nominative singular",
+     "line": "dhammo sukhāya saṃvattati.",
+     "ctx": "the Dhamma (the subject)",
+     "ref": "Practicing the Cases",
+     "parse": true
+    },
+    {
+     "lemma": "sukha",
+     "meaning": "pleasure; happiness",
+     "form": "sukhāya",
+     "label": "neuter noun · dative singular",
+     "line": "dhammo sukhāya saṃvattati.",
+     "ctx": "to happiness (the purpose)",
+     "ref": "Practicing the Cases",
+     "parse": true
+    },
+    {
+     "lemma": "saṃvattati",
+     "meaning": "leads",
+     "form": "saṃvattati",
+     "label": "verb · present, 3rd person singular",
+     "line": "dhammo sukhāya saṃvattati.",
+     "ctx": "leads",
+     "ref": "Practicing the Cases",
+     "parse": true
+    },
+    {
+     "lemma": "upāsaka",
+     "meaning": "lay disciple",
+     "form": "upāsako",
+     "label": "masculine noun · nominative singular",
+     "line": "upāsako samaṇassa piṇḍapātaṃ dadāti.",
+     "ctx": "a lay disciple (the subject)",
+     "ref": "Practicing the Cases",
+     "parse": true
+    },
+    {
+     "lemma": "samaṇa",
+     "meaning": "renunciant",
+     "form": "samaṇassa",
+     "label": "masculine noun · dative singular",
+     "line": "upāsako samaṇassa piṇḍapātaṃ dadāti.",
+     "ctx": "to a renunciant (the receiver)",
+     "ref": "Practicing the Cases",
+     "parse": true
+    },
+    {
+     "lemma": "piṇḍapāta",
+     "meaning": "alms food",
+     "form": "piṇḍapātaṃ",
+     "label": "masculine noun · accusative singular",
+     "line": "upāsako samaṇassa piṇḍapātaṃ dadāti.",
+     "ctx": "alms food (the object)",
+     "ref": "Practicing the Cases",
+     "parse": true
+    },
+    {
+     "lemma": "dadāti",
+     "meaning": "gives",
+     "form": "dadāti",
+     "label": "verb · present, 3rd person singular",
+     "line": "upāsako samaṇassa piṇḍapātaṃ dadāti.",
+     "ctx": "gives",
+     "ref": "Practicing the Cases",
+     "parse": true
+    }
+   ]
   }
  ],
  "notes": {},
  "next": {
-  "n": 4,
+  "n": 5,
   "items": [
    {
     "grammar": "practicing-cases",
-    "label": "Practicing the Cases: instrumental & ablative, from sentence 3"
+    "label": "Practicing the Cases: instrumental & ablative, sentences 14–17"
+   },
+   {
+    "grammar": "practicing-cases",
+    "label": "Practicing the Cases: dative & genitive, from sentence 4"
    }
   ]
  },
