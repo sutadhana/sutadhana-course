@@ -1238,7 +1238,24 @@
     p.style.maxWidth = pw + "px";
     let left = Math.min(Math.max(12, r.left - 20), innerWidth - pw - 12);
     p.style.left = left + "px";
-    const below = r.bottom + 8, ph = p.offsetHeight;
+    const ph = p.offsetHeight;
+    if (isGw) {
+      // practice-sentence words: always just below the whole sentence, never over it;
+      // when there is no room below, the page scrolls up a little to make room
+      const line = btn.closest(".gp-row") || btn.closest("p") || btn;
+      let lr = line.getBoundingClientRect();
+      const need = lr.bottom + 10 + ph + 12 - innerHeight;
+      if (need > 0) {
+        let sc = line.parentElement;
+        while (sc && sc !== document.body && !(sc.scrollHeight > sc.clientHeight + 1 && /auto|scroll/.test(getComputedStyle(sc).overflowY))) sc = sc.parentElement;
+        if (!sc || sc === document.body) sc = document.scrollingElement;
+        sc.scrollTop += need;
+        lr = line.getBoundingClientRect();
+      }
+      p.style.top = Math.max(8, lr.bottom + 10) + "px";
+      return;
+    }
+    const below = r.bottom + 8;
     p.style.top = (below + ph < innerHeight ? below : Math.max(8, r.top - ph - 8)) + "px";
   }
   function hidePop() { const p = pop(); p.hidden = true; document.querySelectorAll("[data-pinned]").forEach((b) => delete b.dataset.pinned); }
