@@ -27,6 +27,10 @@ and the `version` in `data/groups/index.json` when data changes.
   timings (`data/sync/<text>.json`); look at any lines it reports.
   Then `python3 tools/snap_boxes.py <text id>` puts each box's start in the pause before it, and
   `python3 tools/check_boxes.py <text id>` listens to every box boundary and reports low scores.
+- Mouth sounds between boxes (lip smacks, saliva clicks, breaths after a verse):
+  `python3 tools/mute_audio.py audio/<text id>.m4a --gaps <text id>` silences each pause from the
+  end of the last word to just before the next box (lossless: only whole AAC frames inside the
+  pause are swapped for silent ones, so the reading and the timings stay exactly as they are).
 - Long passages are split into boxes in `tools/boxes.py` (question ends the first box, examples,
   conclusion); `d["boxOf"]` lets "My translation" follow. Rebuild the read-along after a split.
 - The DPD sense shown for a word must fit the text: `tools/sense_fixes.json` (applied by
