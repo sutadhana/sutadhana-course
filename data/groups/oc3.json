@@ -303,15 +303,33 @@
     }
    ],
    "next": ""
+  },
+  {
+   "n": 21,
+   "date": "2026-12-15",
+   "title": "Blessings, continued",
+   "published": true,
+   "recording": "",
+   "items": [
+    {
+     "text": "ws1-kn5-16",
+     "from": 3,
+     "to": 6
+    }
+   ],
+   "next": ""
   }
  ],
  "notes": {},
  "next": {
-  "n": 21,
+  "n": 22,
   "items": [
    {
     "text": "ws1-kn5-16",
-    "from": 3
+    "from": 7
+   },
+   {
+    "text": "ws1-sn55-37"
    }
   ]
  },
