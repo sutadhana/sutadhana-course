@@ -1240,33 +1240,35 @@
     p.style.left = left + "px";
     const ph = p.offsetHeight;
     if (isGw) {
-      // practice-sentence words: always just below the whole sentence, never over it;
-      // when there is no room below, the page scrolls up a little to make room
-      const line = btn.closest(".gp-row") || btn.closest("p") || btn;
-      let lr = line.getBoundingClientRect();
-      const need = lr.bottom + 10 + ph + 12 - innerHeight;
+      // practice-sentence words: a fixed distance below the mouse pointer (where the word was clicked),
+      // and always clear of the clicked word; a tap or key with no pointer: just under the word
+      const ptr = gwPtr && gwPtr.real ? gwPtr : { x: r.left + 20, y: r.bottom - 10 };
+      p.style.left = Math.min(Math.max(12, ptr.x - 24), innerWidth - p.offsetWidth - 12) + "px";
+      const top = Math.max(ptr.y + GW_GAP, r.bottom + 14);
+      gwLine = btn; gwDy = top - r.top;
+      // no room below: scroll the page up a little to make room
+      const need = top + ph + 12 - innerHeight;
       if (need > 0) {
-        let sc = line.parentElement;
+        let sc = btn.parentElement;
         while (sc && sc !== document.body && !(sc.scrollHeight > sc.clientHeight + 1 && /auto|scroll/.test(getComputedStyle(sc).overflowY))) sc = sc.parentElement;
         if (!sc || sc === document.body) sc = document.scrollingElement;
         sc.scrollBy({ top: need, behavior: "instant" });
-        lr = line.getBoundingClientRect();
       }
-      p.style.top = Math.max(8, lr.bottom + 10) + "px";
-      gwLine = line;
+      p.style.top = (btn.getBoundingClientRect().top + gwDy) + "px";
       return;
     }
     const below = r.bottom + 8;
     p.style.top = (below + ph < innerHeight ? below : Math.max(8, r.top - ph - 8)) + "px";
   }
   // the practice-word pop-up stays under its sentence while the page scrolls (it is fixed on the screen)
-  let gwLine = null;
+  let gwLine = null, gwDy = 0, gwPtr = null;
+  const GW_GAP = 46;   // how far below the pointer the meaning opens (px)
   function followGw() {
     const p = pop();
     if (!gwLine || p.hidden || !p.classList.contains("gwpop")) return;
     const lr = gwLine.getBoundingClientRect();
     if (lr.bottom < 0 || lr.top > innerHeight) { hidePop(); return; }
-    p.style.top = (lr.bottom + 10) + "px";
+    p.style.top = (lr.top + gwDy) + "px";
   }
   addEventListener("scroll", followGw, { capture: true, passive: true });
   addEventListener("resize", followGw, { passive: true });
@@ -2235,7 +2237,7 @@
     const demo = e.target.closest("button.demo");
     if (demo) { e.stopPropagation(); togglePop(demo); return; }
     const gw = e.target.closest(".gw");   // practice sentences in the grammar guide: the word's meaning
-    if (gw) { e.stopPropagation(); togglePop(gw); return; }
+    if (gw) { e.stopPropagation(); gwPtr = { x: e.clientX, y: e.clientY, real: e.detail > 0 }; togglePop(gw); return; }
     if (!e.target.closest(".nmark") && !e.target.closest("#pop") && !e.target.closest(".timebtn")) hidePop();
   });
   document.addEventListener("click", (e) => {
