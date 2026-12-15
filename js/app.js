@@ -1249,16 +1249,28 @@
         let sc = line.parentElement;
         while (sc && sc !== document.body && !(sc.scrollHeight > sc.clientHeight + 1 && /auto|scroll/.test(getComputedStyle(sc).overflowY))) sc = sc.parentElement;
         if (!sc || sc === document.body) sc = document.scrollingElement;
-        sc.scrollTop += need;
+        sc.scrollBy({ top: need, behavior: "instant" });
         lr = line.getBoundingClientRect();
       }
       p.style.top = Math.max(8, lr.bottom + 10) + "px";
+      gwLine = line;
       return;
     }
     const below = r.bottom + 8;
     p.style.top = (below + ph < innerHeight ? below : Math.max(8, r.top - ph - 8)) + "px";
   }
-  function hidePop() { const p = pop(); p.hidden = true; document.querySelectorAll("[data-pinned]").forEach((b) => delete b.dataset.pinned); }
+  // the practice-word pop-up stays under its sentence while the page scrolls (it is fixed on the screen)
+  let gwLine = null;
+  function followGw() {
+    const p = pop();
+    if (!gwLine || p.hidden || !p.classList.contains("gwpop")) return;
+    const lr = gwLine.getBoundingClientRect();
+    if (lr.bottom < 0 || lr.top > innerHeight) { hidePop(); return; }
+    p.style.top = (lr.bottom + 10) + "px";
+  }
+  addEventListener("scroll", followGw, { capture: true, passive: true });
+  addEventListener("resize", followGw, { passive: true });
+  function hidePop() { gwLine = null; const p = pop(); p.hidden = true; document.querySelectorAll("[data-pinned]").forEach((b) => delete b.dataset.pinned); }
   function togglePop(btn) {
     if (btn.dataset.pinned) { hidePop(); return; }
     hidePop(); showPop(btn); btn.dataset.pinned = "1";
