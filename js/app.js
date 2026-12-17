@@ -2461,5 +2461,58 @@
       } else { ind.style.transform = ""; ind.classList.remove("show", "ready"); }
     }, { passive: true });
   })();
+  /* No word alone on a line of Pāḷi, on any screen or text size (Mor, Dec 2026). The last two words
+     of each line are already kept together when the page is drawn; this also catches a word left
+     alone in the middle of a line (e.g. "viharati" when the long words after it go down a line):
+     it is joined to the word before it, and the check runs again whenever the width or the text
+     size changes. */
+  (function noLoneWords() {
+    const restore = (el) => { (el._glued || []).forEach(([n, s]) => { n.data = s; }); el._glued = []; };
+    function fix(el) {
+      restore(el);
+      const ws = [...el.querySelectorAll(".w")], tried = new Set(), full = el.clientWidth * 0.6;
+      // the text between two words, if the line may break there (null where a line of the text starts)
+      const between = (a, b) => {
+        const r = document.createRange();
+        r.setStartAfter(a); r.setEndBefore(b);
+        if (r.cloneContents().querySelector("br") || r.toString().includes("\n")) return null;
+        const nodes = [], tw = document.createTreeWalker(el, NodeFilter.SHOW_TEXT);
+        for (let n = tw.nextNode(); n; n = tw.nextNode()) if (r.intersectsNode(n) && !a.contains(n) && !b.contains(n) && / /.test(n.data)) nodes.push(n);
+        return nodes.length ? nodes : null;
+      };
+      // keep two words together, unless they would not fit on one line
+      const top = (w) => { const r = w.getClientRects(); return r.length === 1 ? Math.round(r[0].top) : NaN; };
+      const glue = (nodes, a, b) => {
+        const over = Math.max(el.scrollWidth, el.clientWidth), was = nodes.map((n) => [n, n.data]);
+        nodes.forEach((n) => { n.data = n.data.replace(/ /g, "\u00a0"); });
+        if (top(a) !== top(b) || el.scrollWidth > over + 1) { was.forEach(([n, s]) => { n.data = s; }); return false; }
+        el._glued.push(...was); return true;
+      };
+      for (let round = 0; round < 60; round++) {
+        const tops = ws.map((w) => { const r = w.getClientRects(); return r.length === 1 ? Math.round(r[0].top) : null; });
+        let changed = false;
+        for (let i = 0; i < ws.length && !changed; i++) {
+          if (tried.has(i) || tops[i] == null) continue;
+          if ((i > 0 && tops[i - 1] === tops[i]) || (i + 1 < ws.length && tops[i + 1] === tops[i])) continue;   // not alone
+          if (ws[i].getBoundingClientRect().width > full) continue;       // a long compound fills its line by itself
+          tried.add(i);
+          const back = i > 0 && between(ws[i - 1], ws[i]);
+          if (back && glue(back, ws[i - 1], ws[i])) { changed = true; break; }
+          const fwd = i + 1 < ws.length && between(ws[i], ws[i + 1]);
+          if (fwd && glue(fwd, ws[i], ws[i + 1])) changed = true;
+        }
+        if (!changed) break;
+      }
+    }
+    const ro = new ResizeObserver((entries) => entries.forEach(({ target: el }) => {
+      const key = el.clientWidth + ":" + getComputedStyle(el).fontSize;
+      if (el._nlw === key) return;
+      el._nlw = key; fix(el);
+    }));
+    const watch = () => document.querySelectorAll(".pali").forEach((el) => { if (!el._nlwObs) { el._nlwObs = 1; ro.observe(el); } });
+    new MutationObserver(watch).observe(document.body, { childList: true, subtree: true });
+    watch();
+    if (document.fonts) document.fonts.ready.then(() => document.querySelectorAll(".pali").forEach((el) => { el._nlw = ""; fix(el); }));
+  })();
   route().then(updater.restoreScroll, () => {});
 })();
