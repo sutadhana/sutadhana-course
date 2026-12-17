@@ -61,7 +61,7 @@
     },
     {
      "grammar": "practicing-cases",
-     "label": "Practicing the Cases: nominative & accusative, sentences 1–2"
+     "label": "Practicing the Cases: nominative & accusative, sentences 1⁠–⁠2"
     }
    ],
    "next": "",
@@ -219,7 +219,7 @@
    "items": [
     {
      "grammar": "practicing-cases",
-     "label": "Practicing the Cases: nominative & accusative, sentences 3–19"
+     "label": "Practicing the Cases: nominative & accusative, sentences 3⁠–⁠19"
     },
     {
      "grammar": "cases",
@@ -227,7 +227,7 @@
     },
     {
      "grammar": "practicing-cases",
-     "label": "Practicing the Cases: instrumental & ablative, sentences 1–2"
+     "label": "Practicing the Cases: instrumental & ablative, sentences 1⁠–⁠2"
     }
    ],
    "next": "",
@@ -691,7 +691,7 @@
    "items": [
     {
      "grammar": "practicing-cases",
-     "label": "Practicing the Cases: instrumental & ablative, sentences 1–13"
+     "label": "Practicing the Cases: instrumental & ablative, sentences 1⁠–⁠13"
     },
     {
      "grammar": "cases",
@@ -699,7 +699,7 @@
     },
     {
      "grammar": "practicing-cases",
-     "label": "Practicing the Cases: dative & genitive, sentences 1–3"
+     "label": "Practicing the Cases: dative & genitive, sentences 1⁠–⁠3"
     }
    ],
    "next": "",
@@ -1287,19 +1287,462 @@
      "parse": true
     }
    ]
+  },
+  {
+   "n": 5,
+   "date": "2026-12-17",
+   "title": "More practice: the instrumental to the genitive",
+   "published": true,
+   "items": [
+    {
+     "grammar": "practicing-cases",
+     "label": "Practicing the Cases: instrumental & ablative, sentences 14⁠–⁠17"
+    },
+    {
+     "grammar": "practicing-cases",
+     "label": "Practicing the Cases: dative & genitive, sentences 4⁠–⁠10"
+    }
+   ],
+   "next": "",
+   "review": [
+    {
+     "lemma": "bhikkhunī",
+     "meaning": "nun",
+     "form": "bhikkhunī",
+     "label": "feminine noun · nominative singular",
+     "line": "bhikkhunī pāpā cittaṃ saṃvarati.",
+     "ctx": "a nun (the subject)",
+     "ref": "Practicing the Cases",
+     "parse": true
+    },
+    {
+     "lemma": "pāpa",
+     "meaning": "bad action",
+     "form": "pāpā",
+     "label": "neuter noun · ablative singular",
+     "line": "bhikkhunī pāpā cittaṃ saṃvarati.",
+     "ctx": "from bad action (separation)",
+     "ref": "Practicing the Cases",
+     "parse": true
+    },
+    {
+     "lemma": "citta",
+     "meaning": "mind",
+     "form": "cittaṃ",
+     "label": "neuter noun · accusative singular",
+     "line": "bhikkhunī pāpā cittaṃ saṃvarati.",
+     "ctx": "the mind (the object)",
+     "ref": "Practicing the Cases",
+     "parse": true
+    },
+    {
+     "lemma": "saṃvarati",
+     "meaning": "restrains",
+     "form": "saṃvarati",
+     "label": "verb · present, 3rd person singular",
+     "line": "bhikkhunī pāpā cittaṃ saṃvarati.",
+     "ctx": "restrains",
+     "ref": "Practicing the Cases",
+     "parse": true
+    },
+    {
+     "lemma": "piya",
+     "meaning": "dear",
+     "form": "piyato",
+     "label": "adjective · ablative singular (-to)",
+     "line": "piyato jāyati soko.",
+     "ctx": "from what is dear (the source)",
+     "ref": "Practicing the Cases",
+     "parse": true
+    },
+    {
+     "lemma": "jāyati",
+     "meaning": "is born",
+     "form": "jāyati",
+     "label": "verb · present, 3rd person singular",
+     "line": "piyato jāyati soko.",
+     "ctx": "is born",
+     "ref": "Practicing the Cases",
+     "parse": true
+    },
+    {
+     "lemma": "soka",
+     "meaning": "sorrow",
+     "form": "soko",
+     "label": "masculine noun · nominative singular",
+     "line": "piyato jāyati soko.",
+     "ctx": "sorrow (the subject)",
+     "ref": "Practicing the Cases",
+     "parse": true
+    },
+    {
+     "lemma": "nissagga",
+     "meaning": "relinquishment; letting go",
+     "form": "nissaggato",
+     "label": "masculine noun · ablative singular (-to)",
+     "line": "nissaggato jāyati pamodo.",
+     "ctx": "from letting go (the source)",
+     "ref": "Practicing the Cases",
+     "parse": true
+    },
+    {
+     "lemma": "jāyati",
+     "meaning": "is born",
+     "form": "jāyati",
+     "label": "verb · present, 3rd person singular",
+     "line": "nissaggato jāyati pamodo.",
+     "ctx": "is born",
+     "ref": "Practicing the Cases",
+     "parse": true
+    },
+    {
+     "lemma": "pamoda",
+     "meaning": "joy; happiness",
+     "form": "pamodo",
+     "label": "masculine noun · nominative singular",
+     "line": "nissaggato jāyati pamodo.",
+     "ctx": "joy (the subject)",
+     "ref": "Practicing the Cases",
+     "parse": true
+    },
+    {
+     "lemma": "sā",
+     "meaning": "she",
+     "form": "sā",
+     "label": "pronoun · feminine nominative singular",
+     "line": "sā dukkhā parimuccati.",
+     "ctx": "she",
+     "ref": "Practicing the Cases"
+    },
+    {
+     "lemma": "dukkha",
+     "meaning": "suffering; unsatisfactoriness",
+     "form": "dukkhā",
+     "label": "neuter noun · ablative singular",
+     "line": "sā dukkhā parimuccati.",
+     "ctx": "from suffering (separation)",
+     "ref": "Practicing the Cases",
+     "parse": true
+    },
+    {
+     "lemma": "parimuccati",
+     "meaning": "is fully liberated",
+     "form": "parimuccati",
+     "label": "verb · present, 3rd person singular",
+     "line": "sā dukkhā parimuccati.",
+     "ctx": "is fully liberated",
+     "ref": "Practicing the Cases",
+     "parse": true
+    },
+    {
+     "lemma": "buddha",
+     "meaning": "the Buddha, the Awakened One",
+     "form": "Buddho",
+     "label": "masculine noun · nominative singular",
+     "line": "Buddho sāvakānaṃ dhammaṃ deseti.",
+     "ctx": "the Buddha (the subject)",
+     "ref": "Practicing the Cases",
+     "parse": true
+    },
+    {
+     "lemma": "sāvaka",
+     "meaning": "disciple",
+     "form": "sāvakānaṃ",
+     "label": "masculine noun · dative plural",
+     "line": "Buddho sāvakānaṃ dhammaṃ deseti.",
+     "ctx": "to the disciples (the receivers)",
+     "ref": "Practicing the Cases",
+     "parse": true
+    },
+    {
+     "lemma": "dhamma",
+     "meaning": "dhamma",
+     "form": "dhammaṃ",
+     "label": "masculine noun · accusative singular",
+     "line": "Buddho sāvakānaṃ dhammaṃ deseti.",
+     "ctx": "the Dhamma (the object)",
+     "ref": "Practicing the Cases",
+     "parse": true
+    },
+    {
+     "lemma": "deseti",
+     "meaning": "teaches",
+     "form": "deseti",
+     "label": "verb · present, 3rd person singular",
+     "line": "Buddho sāvakānaṃ dhammaṃ deseti.",
+     "ctx": "teaches",
+     "ref": "Practicing the Cases",
+     "parse": true
+    },
+    {
+     "lemma": "kiccha",
+     "meaning": "difficult",
+     "form": "kiccho",
+     "label": "adjective · masculine nominative singular",
+     "line": "kiccho Buddhānaṃ uppādo hoti.",
+     "ctx": "difficult (rare)",
+     "ref": "Practicing the Cases",
+     "parse": true
+    },
+    {
+     "lemma": "buddha",
+     "meaning": "the Buddha, the Awakened One",
+     "form": "Buddhānaṃ",
+     "label": "masculine noun · genitive plural",
+     "line": "kiccho Buddhānaṃ uppādo hoti.",
+     "ctx": "of Buddhas (whose)",
+     "ref": "Practicing the Cases",
+     "parse": true
+    },
+    {
+     "lemma": "uppāda",
+     "meaning": "arising",
+     "form": "uppādo",
+     "label": "masculine noun · nominative singular",
+     "line": "kiccho Buddhānaṃ uppādo hoti.",
+     "ctx": "the arising (the subject)",
+     "ref": "Practicing the Cases",
+     "parse": true
+    },
+    {
+     "lemma": "hoti",
+     "meaning": "is; occurs",
+     "form": "hoti",
+     "label": "verb · present, 3rd person singular",
+     "line": "kiccho Buddhānaṃ uppādo hoti.",
+     "ctx": "is",
+     "ref": "Practicing the Cases",
+     "parse": true
+    },
+    {
+     "lemma": "sukha",
+     "meaning": "pleasure; happiness",
+     "form": "sukho",
+     "label": "adjective · masculine nominative singular",
+     "line": "sukho Buddhānaṃ uppādo.",
+     "ctx": "happy; blessed",
+     "ref": "Practicing the Cases",
+     "parse": true
+    },
+    {
+     "lemma": "buddha",
+     "meaning": "the Buddha, the Awakened One",
+     "form": "Buddhānaṃ",
+     "label": "masculine noun · genitive plural",
+     "line": "sukho Buddhānaṃ uppādo.",
+     "ctx": "of Buddhas (whose)",
+     "ref": "Practicing the Cases",
+     "parse": true
+    },
+    {
+     "lemma": "uppāda",
+     "meaning": "arising",
+     "form": "uppādo",
+     "label": "masculine noun · nominative singular",
+     "line": "sukho Buddhānaṃ uppādo.",
+     "ctx": "the arising (the subject)",
+     "ref": "Practicing the Cases",
+     "parse": true
+    },
+    {
+     "lemma": "citta",
+     "meaning": "mind",
+     "form": "cittassa",
+     "label": "neuter noun · genitive singular",
+     "line": "cittassa damatho sādhu.",
+     "ctx": "of the mind (whose)",
+     "ref": "Practicing the Cases",
+     "parse": true
+    },
+    {
+     "lemma": "damatha",
+     "meaning": "taming; training",
+     "form": "damatho",
+     "label": "masculine noun · nominative singular",
+     "line": "cittassa damatho sādhu.",
+     "ctx": "the taming (the subject)",
+     "ref": "Practicing the Cases",
+     "parse": true
+    },
+    {
+     "lemma": "sādhu",
+     "meaning": "well; good",
+     "form": "sādhu",
+     "label": "adjective · used as indeclinable",
+     "line": "cittassa damatho sādhu.",
+     "ctx": "is good",
+     "ref": "Practicing the Cases"
+    },
+    {
+     "lemma": "bhikkhu",
+     "meaning": "monk",
+     "form": "bhikkhu",
+     "label": "masculine noun · nominative singular",
+     "line": "bhikkhu Buddhassa sāvako hoti.",
+     "ctx": "a monk (the subject)",
+     "ref": "Practicing the Cases",
+     "parse": true
+    },
+    {
+     "lemma": "buddha",
+     "meaning": "the Buddha, the Awakened One",
+     "form": "Buddhassa",
+     "label": "masculine noun · genitive singular",
+     "line": "bhikkhu Buddhassa sāvako hoti.",
+     "ctx": "of the Buddha (whose)",
+     "ref": "Practicing the Cases",
+     "parse": true
+    },
+    {
+     "lemma": "sāvaka",
+     "meaning": "disciple",
+     "form": "sāvako",
+     "label": "masculine noun · nominative singular",
+     "line": "bhikkhu Buddhassa sāvako hoti.",
+     "ctx": "a disciple (what he is)",
+     "ref": "Practicing the Cases",
+     "parse": true
+    },
+    {
+     "lemma": "hoti",
+     "meaning": "is; occurs",
+     "form": "hoti",
+     "label": "verb · present, 3rd person singular",
+     "line": "bhikkhu Buddhassa sāvako hoti.",
+     "ctx": "is",
+     "ref": "Practicing the Cases",
+     "parse": true
+    },
+    {
+     "lemma": "bhikkhu",
+     "meaning": "monk",
+     "form": "bhikkhu",
+     "label": "masculine noun · nominative singular",
+     "line": "bhikkhu akusalānaṃ dhammānaṃ anuppādaāya chandaṃ janeti.",
+     "ctx": "a monk (the subject)",
+     "ref": "Practicing the Cases",
+     "parse": true
+    },
+    {
+     "lemma": "akusala",
+     "meaning": "unwholesome",
+     "form": "akusalānaṃ",
+     "label": "adjective · masculine genitive plural",
+     "line": "bhikkhu akusalānaṃ dhammānaṃ anuppādaāya chandaṃ janeti.",
+     "ctx": "of unwholesome (qualities)",
+     "ref": "Practicing the Cases",
+     "parse": true
+    },
+    {
+     "lemma": "dhamma",
+     "meaning": "dhamma",
+     "form": "dhammānaṃ",
+     "label": "masculine noun · genitive plural",
+     "line": "bhikkhu akusalānaṃ dhammānaṃ anuppādaāya chandaṃ janeti.",
+     "ctx": "of (unwholesome) qualities (whose)",
+     "ref": "Practicing the Cases",
+     "parse": true
+    },
+    {
+     "lemma": "anuppāda",
+     "meaning": "non-arising",
+     "form": "anuppādaāya",
+     "label": "masculine noun · dative singular",
+     "line": "bhikkhu akusalānaṃ dhammānaṃ anuppādaāya chandaṃ janeti.",
+     "ctx": "for the non-arising (the purpose)",
+     "ref": "Practicing the Cases",
+     "parse": true
+    },
+    {
+     "lemma": "chanda",
+     "meaning": "desire",
+     "form": "chandaṃ",
+     "label": "masculine noun · accusative singular",
+     "line": "bhikkhu akusalānaṃ dhammānaṃ anuppādaāya chandaṃ janeti.",
+     "ctx": "desire (the object)",
+     "ref": "Practicing the Cases",
+     "parse": true
+    },
+    {
+     "lemma": "janeti",
+     "meaning": "generates; produces",
+     "form": "janeti",
+     "label": "verb · present, 3rd person singular",
+     "line": "bhikkhu akusalānaṃ dhammānaṃ anuppādaāya chandaṃ janeti.",
+     "ctx": "generates",
+     "ref": "Practicing the Cases",
+     "parse": true
+    },
+    {
+     "lemma": "bhikkhu",
+     "meaning": "monk",
+     "form": "bhikkhu",
+     "label": "masculine noun · nominative singular",
+     "line": "bhikkhu akusalānaṃ dhammānaṃ pahānaāya chandaṃ janeti.",
+     "ctx": "a monk (the subject)",
+     "ref": "Practicing the Cases",
+     "parse": true
+    },
+    {
+     "lemma": "akusala",
+     "meaning": "unwholesome",
+     "form": "akusalānaṃ",
+     "label": "adjective · masculine genitive plural",
+     "line": "bhikkhu akusalānaṃ dhammānaṃ pahānaāya chandaṃ janeti.",
+     "ctx": "of unwholesome (qualities)",
+     "ref": "Practicing the Cases",
+     "parse": true
+    },
+    {
+     "lemma": "dhamma",
+     "meaning": "dhamma",
+     "form": "dhammānaṃ",
+     "label": "masculine noun · genitive plural",
+     "line": "bhikkhu akusalānaṃ dhammānaṃ pahānaāya chandaṃ janeti.",
+     "ctx": "of (unwholesome) qualities (whose)",
+     "ref": "Practicing the Cases",
+     "parse": true
+    },
+    {
+     "lemma": "pahāna",
+     "meaning": "abandoning",
+     "form": "pahānaāya",
+     "label": "neuter noun · dative singular",
+     "line": "bhikkhu akusalānaṃ dhammānaṃ pahānaāya chandaṃ janeti.",
+     "ctx": "for the abandoning (the purpose)",
+     "ref": "Practicing the Cases",
+     "parse": true
+    },
+    {
+     "lemma": "chanda",
+     "meaning": "desire",
+     "form": "chandaṃ",
+     "label": "masculine noun · accusative singular",
+     "line": "bhikkhu akusalānaṃ dhammānaṃ pahānaāya chandaṃ janeti.",
+     "ctx": "desire (the object)",
+     "ref": "Practicing the Cases",
+     "parse": true
+    },
+    {
+     "lemma": "janeti",
+     "meaning": "generates; produces",
+     "form": "janeti",
+     "label": "verb · present, 3rd person singular",
+     "line": "bhikkhu akusalānaṃ dhammānaṃ pahānaāya chandaṃ janeti.",
+     "ctx": "generates",
+     "ref": "Practicing the Cases",
+     "parse": true
+    }
+   ]
   }
  ],
  "notes": {},
  "next": {
-  "n": 5,
+  "n": 6,
   "items": [
    {
     "grammar": "practicing-cases",
-    "label": "Practicing the Cases: instrumental & ablative, sentences 14–17"
-   },
-   {
-    "grammar": "practicing-cases",
-    "label": "Practicing the Cases: dative & genitive, from sentence 4"
+    "label": "Practicing the Cases: dative & genitive, sentences 11⁠–⁠17"
    }
   ]
  },
