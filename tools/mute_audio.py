@@ -53,7 +53,8 @@ def gaps(path, tid):
         last = [s for s in segs if s[0] == bx][-1]
         nxt = [s for s in segs if s[0] > bx]
         i = T(last[4] - 0.25)                      # the line's end can be a little late or early
-        while i < len(L) and not L[i:i + 4].max() < -55:
+        # a real pause: 120 ms of quiet, not the short closure of a stop (the t before the last ti of hotī’ti)
+        while i < len(L) and not L[i:i + 24].max() < -55:
             i += 1
         start = i * 0.005
         if nxt:
