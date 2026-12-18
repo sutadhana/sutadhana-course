@@ -2302,7 +2302,16 @@
       let t; try { t = await load(`library/${q.text}.json`); } catch (e) { continue; }
       const para = t.paras && t.paras[+q.p]; if (!para || !el.isConnected) continue;
       const hit = (x) => q.kind !== "passage" && x.length > 1 && q.k && x[1] === q.k;
-      el.innerHTML = para.t.map((x) => hit(x) ? `<b>${esc(x[0])}</b>` : esc(x[0])).join("").trim().replace(/[ \t]*\n[ \t]*/g, "<br>");
+      // as in the reader: verses keep their lines; in prose a new sentence starts a new line
+      const verse = para.lines && Math.max(...para.t.map((x) => x[0]).join("").split("\n").map((l) => l.length)) <= 35;
+      el.innerHTML = para.t.map((x, i) => {
+        if (x.length < 2 && x[0].includes("\n")) {
+          const before = x[0].slice(0, x[0].indexOf("\n")).trimEnd(), after = x[0].slice(x[0].lastIndexOf("\n") + 1).trimStart();
+          const end = /[.?!;:—]["”’]*$/.test(before || (para.t[i - 1] || [""])[0]);
+          return esc(before) + (verse || end ? "<br>" : " ") + esc(after);
+        }
+        return hit(x) ? `<b>${esc(x[0])}</b>` : esc(x[0]);
+      }).join("").trim().replace(/(<br>\s*)+$/, "");
     }
   }
   async function paintQuestions(g, acct, fresh) {
