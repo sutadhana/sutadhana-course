@@ -2195,8 +2195,8 @@
     const g = state.group;
     header("", 0);
     document.title = `Sutadhana · ${g.name || "Pāḷi course"}`;
-    const top = `<div class="head"><h1>How the group is doing</h1>
-      <p class="sub">${esc(g.name || "")} · from the students who signed in.</p></div>`;
+    const top = `<div class="head"><h1 class="vh">How the group is doing</h1>
+      <p class="sub" style="margin:0">${esc(g.name || "")} · from the students who signed in.</p></div>`;
     $("#main").innerHTML = `${top}<p class="loading">Loading…</p>`;
     const acct = await acctReady();
     if (!acct) { $("#main").innerHTML = `${top}<div class="notice">The account service didn’t load. Please reload the page.</div>`; return; }
