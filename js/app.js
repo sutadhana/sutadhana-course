@@ -1013,7 +1013,7 @@
     ends.forEach((i, k) => { if (counts[k] > 2 && counts[k + 1] > 2) out.add(i); });
     return out;
   }
-  async function viewReader(tid, lessonN, gfrom) {
+  async function viewReader(tid, lessonN, gfrom, at) {
     const g = state.group;
     const t = await load(`library/${tid}.json`);
     await headerWithDue(gfrom ? "grammar" : lessonN ? "lessons" : "library");
@@ -1102,10 +1102,10 @@
       const out = item && !inRange(item, pi);
       const mark = item && item.to && pi === item.to ? `<div class="stopmark"><span>We stopped here in Lesson ${lesson.n}</span></div>`
         : item && item.from && pi === item.from - 1 ? `<div class="stopmark start" id="pickup"><span>${upcoming ? "We pick up here next lesson" : "Picking up here in Lesson " + lesson.n}</span></div>` : "";
-      return `${mark}<section class="box${out ? " out" : ""}">
+      return `${mark}<section class="box${out ? " out" : ""}${pnote ? " hasnote" : ""}" id="box${pi}">
         ${out ? `<div class="out-tag">${item.to ? "Not yet read in class" : "Read in an earlier lesson"}</div>` : ""}
         ${pnote ? `<button class="nmark box-note" data-note="${esc(pnote.text)}" aria-label="Teacher’s note">i</button>` : ""}
-        <div class="box-top"><div class="box-no">${t.paras.length > 1 ? (workshop ? "Box " : "Passage ") + (pi + 1) : "Text"}${p.ref ? " · " + esc(p.ref) : ""}</div>${sync && sync.some((x) => x[0] === pi) ? `<button class="boxplay" type="button" data-p="${pi}" aria-label="Listen to ${t.paras.length > 1 ? (workshop ? "box " : "passage ") + (pi + 1) : "the text"}">${SEG_PLAY}<span>Listen</span></button>` : ""}</div>
+        <div class="box-top"><div class="box-no">${t.paras.length > 1 ? (workshop ? "Box " : "Passage ") + (pi + 1) : "Text"}${p.ref ? " · " + esc(p.ref) : ""}</div>${sync && sync.some((x) => x[0] === pi) ? `<button class="boxplay" type="button" data-p="${pi}" aria-label="Listen to ${t.paras.length > 1 ? (workshop ? "box " : "passage ") + (pi + 1) : "the text"}">${SEG_PLAY}<span>Listen</span></button>` : ""}${askable() ? `<button class="mq-boxask" type="button" data-ask="${pi}" aria-label="Ask Mor about ${t.paras.length > 1 ? (workshop ? "box " : "passage ") + (pi + 1) : "this text"}">${Q_IC}<span>Ask</span></button>` : ""}</div>
         <div class="pali">${toks}</div>
         <div class="tgls">
           <button class="tgl" data-tr="${pi}" aria-expanded="false">Show translation</button>
@@ -1197,6 +1197,13 @@
       const el = $("#my" + b.dataset.my), open = el.hidden;
       el.hidden = !open; b.setAttribute("aria-expanded", open);
       if (open) $("#myta" + b.dataset.my).focus();
+    });
+    $("#main").querySelectorAll("[data-ask]").forEach((b) => b.onclick = () => {
+      const pi = +b.dataset.ask, many = t.paras.length > 1;
+      document.querySelectorAll(".mq-boxask.on").forEach((x) => x.classList.remove("on")); b.classList.add("on");
+      openAsk({ kind: "passage", about: many ? (workshop ? "Box " : "Passage ") + (pi + 1) : t.title,
+        line: paraText(t, pi), where: [t.title, lesson ? "Lesson " + lesson.n : ""].filter(Boolean).join(" · "),
+        link: `${gsub(g.id)}read/${t.id}?${lesson ? `lesson=${lesson.n}&` : ""}at=${pi}`, mine: myTr(t, pi), text: t.id, p: pi, k: "" });
     });
     $("#main").querySelectorAll("[data-myta]").forEach((ta) => {
       let tm;
@@ -1305,15 +1312,25 @@
       ${parts}
       ${w.note ? `<p class="note">${esc(w.note)}</p>` : ""}
       ${wn ? `<p class="tnote"><span class="lbl">Mor’s note</span>${esc(wn.text)}</p>` : ""}
+      ${wordQa(t, btn)}
       ${w.more?.length ? `<details class="more"><summary>Other meanings in the dictionary</summary><ul>${w.more.map((m) => `<li>${esc(m)}</li>`).join("")}</ul></details>` : ""}
       <div class="ext">
         <a href="https://www.dpdict.net/?q=${encodeURIComponent(w.lemma && !w.lemma.includes("+") ? (w.q || w.lemma) : btn.textContent.toLowerCase().replace(/[’'-]/g, ""))}" target="_blank" rel="noopener">Full dictionary entry ↗</a>
+        ${askable() ? `<button class="linkbtn mq-link" id="askWord" type="button">${Q_IC}<span>Ask about this word</span></button>` : ""}
       </div>
       <div id="alsoIn"></div>
       ${deckLine ? `<div class="deckline">${deckLine}</div>` : ""}`;
     alsoFoundIn(t, w);
     const sh = $("#sheet");
+    sh.classList.remove("asking");
     sh.hidden = false; document.body.classList.add("sheet-open");
+    const aw = $("#askWord");
+    if (aw) aw.onclick = () => {
+      const pi = +btn.dataset.p, ti = tokIndex(t, btn), inReview = !!btn.closest(".qcard");
+      openAsk({ kind: "word", about: btn.textContent, line: sentenceOf(t, pi, ti),
+        where: [t.title, inReview ? "Review card" : t.paras.length > 1 ? (t.collection === "workshop" ? "Box " : "Passage ") + (pi + 1) : ""].filter(Boolean).join(" · "),
+        link: `${gsub(state.gid)}read/${t.id}?at=${pi}`, mine: "", text: t.id, p: pi, k: btn.dataset.k });
+    };
     sh.scrollTop = 0;
     $("#sheetClose").onclick = closeSheet;
     sh.style.setProperty("--ss", sheetScale());
@@ -1352,8 +1369,107 @@
   function sheetScale() { try { const v = parseFloat(localStorage.getItem("sd:sheetscale")); return [0.85, 1, 1.15, 1.3, 1.5].includes(v) ? v : 1; } catch (e) { return 1; } }
   function closeSheet() {
     $("#sheet").hidden = true; document.body.classList.remove("sheet-open");
+    document.querySelectorAll(".mq-boxask.on").forEach((x) => x.classList.remove("on"));
     document.querySelectorAll(".w.on").forEach((x) => x.classList.remove("on"));
   }
+  /* ---------- asking Mor a question (a word, a passage or a review card); the answers come back in Account ---------- */
+  const Q_IC = `<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12a8 8 0 0 1-11.6 7.1L4 20l1.1-4.6A8 8 0 1 1 21 12z"/></svg>`;
+  const askable = () => !!state.group && !state.group.open;
+  const paraText = (t, pi) => (t.paras[pi] ? t.paras[pi].t.map((x) => x[0]).join("") : "").replace(/\s*\n\s*/g, " ").replace(/\s+/g, " ").trim().slice(0, 800);
+  function tokIndex(t, btn) {
+    if (btn.dataset.t != null) return +btn.dataset.t;
+    const toks = (t.paras[+btn.dataset.p] || { t: [] }).t;
+    const i = toks.findIndex((x) => x[1] === btn.dataset.k);
+    return i < 0 ? 0 : i;
+  }
+  // the sentence (or verse line) the word stands in
+  function sentenceOf(t, pi, ti) {
+    const toks = (t.paras[pi] || { t: [] }).t, END = /[.?!;]|\n/;
+    let a = ti, b = ti;
+    while (a > 0 && !(toks[a - 1].length < 2 && END.test(toks[a - 1][0]))) a--;
+    while (b < toks.length - 1 && !(toks[b].length < 2 && END.test(toks[b][0]))) b++;
+    let out = toks.slice(a, b).map((x) => x[0]).join("");
+    const last = toks[b] && toks[b].length < 2 ? (toks[b][0].match(/^[^\n]*?[.?!;][”’"')\]]*/) || [""])[0] : toks[b] ? toks[b][0] : "";
+    out = (out + last).replace(/\s*\n\s*/g, " ").replace(/\s+/g, " ").trim();
+    return out.length > 300 ? paraText(t, pi).slice(0, 300) : out;
+  }
+  const qDate = (ms) => new Date(ms).toLocaleDateString("en-GB", { day: "numeric", month: "short" });
+  // a question the student asked about this very word, and Mor's answer
+  function wordQa(t, btn) {
+    const acct = window.sdAcct; if (!acct || !acct.q || !acct.user()) return "";
+    const q = acct.q.mine().find((x) => x.text === t.id && String(x.p) === btn.dataset.p && x.k === btn.dataset.k);
+    if (!q) return "";
+    const st = q.answer ? `<div class="lbl">Mor’s answer</div><p>${esc(q.answer)}</p>`
+      : q.status === "class" ? `<p class="mq-wait">Mor will talk about this in class.</p>`
+      : q.status === "classdone" ? `<p class="mq-wait">Mor talked about this in class.</p>`
+      : `<p class="mq-wait">Waiting for Mor’s answer.</p>`;
+    return `<div class="mq-qa"><div class="lbl">You asked Mor · ${qDate(q.created)}</div><p class="mq-q">${esc(q.q)}</p>${st}</div>`;
+  }
+  const PENDING = "sdq:pending";   // a question written before signing in, sent as soon as the student signs in
+  function openAsk(ctx) {
+    const sh = $("#sheet");
+    $("#sheetIn").innerHTML = `
+      <div class="grab" aria-hidden="true"></div>
+      <div class="s-head"><div style="flex:1;min-width:0">
+          <div class="mq-eyebrow">Ask Mor about</div>
+          <div class="mq-about" lang="pi">${esc(ctx.about)}</div>
+          <div class="s-lemma">${esc(ctx.where)}${ctx.mine ? `<br><span class="mq-att">Your translation goes with it</span>` : ""}</div></div>
+        <button class="icon" id="sheetClose" aria-label="Close">×</button></div>
+      ${ctx.line && ctx.kind !== "passage" ? `<p class="mq-ctx" lang="pi">${boldIn(ctx.line, ctx.about)}</p>` : ""}
+      <div id="askBody">
+        <label class="mq-lab" for="askQ">Your question</label>
+        <textarea id="askQ" rows="3" maxlength="2000"></textarea>
+        <button class="btn primary block" id="askSend" type="button">Send to Mor</button>
+        <p class="mq-small" id="askSt" role="status">Only Mor sees your question and your name.</p>
+      </div>`;
+    sh.classList.add("asking");
+    sh.hidden = false; document.body.classList.add("sheet-open");
+    sh.scrollTop = 0;
+    $("#sheetClose").onclick = closeSheet;
+    const ta = $("#askQ");
+    ta.focus({ preventScroll: true });
+    $("#askSend").onclick = async () => {
+      const q = ta.value.trim();
+      if (!q) { ta.focus(); return; }
+      const acct = await acctReady();
+      if (!acct || !acct.q) { $("#askSt").textContent = "Something didn’t load. Please reload the page and try again."; return; }
+      const data = { ...ctx, q, group: state.gid };
+      if (!acct.user()) {
+        try { localStorage.setItem(PENDING, JSON.stringify(data)); } catch (e) {}
+        $("#askBody").innerHTML = `<p class="mq-sent">Please sign in to send your question, so Mor’s answer can reach you.<br>It’s kept here and goes to Mor as soon as you sign in.</p>
+          <button class="btn primary block" id="askSign" type="button">Sign in</button>`;
+        $("#askSign").onclick = () => acct.signIn();
+        return;
+      }
+      await sendAsk(acct, data);
+    };
+  }
+  const boldIn = (line, word) => { const e = esc(line), w = esc(word); const i = w ? e.toLowerCase().indexOf(w.toLowerCase()) : -1;
+    return i < 0 ? e : e.slice(0, i) + "<b>" + e.slice(i, i + w.length) + "</b>" + e.slice(i + w.length); };
+  async function sendAsk(acct, data) {
+    const btn = $("#askSend"); if (btn) { btn.disabled = true; btn.textContent = "Sending…"; }
+    try {
+      await acct.q.ask(data);
+      try { localStorage.removeItem(PENDING); } catch (e) {}
+      const done = `<p class="mq-sent"><b>Sent.</b> You’ll find Mor’s answer under Account, in Your\u00a0questions.</p>`;
+      const body = $("#askBody");
+      if (body && !$("#sheet").hidden) body.innerHTML = done;
+      else { $("#sheetIn").innerHTML = `<div class="s-head"><div style="flex:1"><div class="mq-eyebrow">Your question to Mor</div></div><button class="icon" id="sheetClose" aria-label="Close">×</button></div>${done}`;
+        const sh = $("#sheet"); sh.classList.add("asking"); sh.hidden = false; document.body.classList.add("sheet-open"); $("#sheetClose").onclick = closeSheet; }
+    } catch (e) {
+      if (btn) { btn.disabled = false; btn.textContent = "Send to Mor"; }
+      const st = $("#askSt"); if (st) st.textContent = acct.q.err(e);
+    }
+  }
+  // signed in after writing a question: send it now
+  addEventListener("sdauth", async () => {
+    let data; try { data = JSON.parse(localStorage.getItem(PENDING) || "null"); } catch (e) {}
+    const acct = window.sdAcct;
+    if (!data || !acct || !acct.user()) return;
+    try { localStorage.removeItem(PENDING); } catch (e) {}   // taken by this tab, so another open tab doesn't send it too
+    await sendAsk(acct, data);
+    if (!acct.q.mine().some((x) => x.q === data.q)) try { localStorage.setItem(PENDING, JSON.stringify(data)); } catch (e) {}
+  });
   function relDay(ms) {
     const d = Math.round((ms - Date.now()) / DAY);
     return d <= 0 ? "today" : d === 1 ? "tomorrow" : `in ${d} days`;
@@ -1695,8 +1811,14 @@
           </div></div>
         ${s.shown ? "" : `<button class="btn primary block" id="show" style="margin-top:22px">Show answer</button>`}
       </div>
-      ${s.hist?.length ? `<button class="linkbtn prevcard" id="prevCard" type="button">← Previous card</button>` : ""}</div>`;
+      ${s.shown && askable() ? `<div class="mq-cardrow">${s.hist?.length ? `<button class="linkbtn prevcard" id="prevCard" type="button">← Previous card</button>` : "<span></span>"}<button class="linkbtn mq-link" id="askCard" type="button">${Q_IC}<span>Ask about this card</span></button></div>`
+        : s.hist?.length ? `<button class="linkbtn prevcard" id="prevCard" type="button">← Previous card</button>` : ""}</div>`;
     const pc = $("#prevCard"); if (pc) pc.onclick = () => undoGrade(deck);
+    const ac = $("#askCard");
+    if (ac) ac.onclick = () => openAsk({ kind: "card", about: k.kind === "meaning" ? k.lemma : k.form,
+      line: k.toks ? k.toks.map((x) => x[0]).join("") : k.line,
+      where: `Review card · ${k.kind === "meaning" ? "meaning" : "form"}${k.ref ? " · " + k.ref : ""}`,
+      link: k.text ? `${gsub(g.id)}read/${k.text}${k.pi != null ? "?at=" + k.pi : ""}` : "", mine: "", text: k.text || "", p: k.pi == null ? "" : k.pi, k: k.wk || "" });
     const sb = $("#show"); if (sb) { sb.onclick = () => { s.shown = true; renderReview(deck); }; sb.focus(); }
     const ql = $("#main .q-line");
     if (ql && s.shown && k.toks) {
@@ -2070,9 +2192,9 @@
   async function viewTeacher() {
     const g = state.group;
     header("", 0);
-    document.title = "Sutadhana · For Mor";
-    const top = `<div class="head"><div class="eyebrow">For Mor only</div><h1>How the group is doing</h1>
-      <p class="sub">${esc(g.name || "")} · from the students who signed in. No names are shown.</p></div>`;
+    document.title = `Sutadhana · ${g.name || "Pāḷi course"}`;
+    const top = `<div class="head"><h1>How the group is doing</h1>
+      <p class="sub">${esc(g.name || "")} · from the students who signed in.</p></div>`;
     $("#main").innerHTML = `${top}<p class="loading">Loading…</p>`;
     const acct = await acctReady();
     if (!acct) { $("#main").innerHTML = `${top}<div class="notice">The account service didn’t load. Please reload the page.</div>`; return; }
@@ -2105,8 +2227,10 @@
       const log = parse(d.data[pre + ":log"]?.v, []);
       students.push({ cards, log });
     }
+    const QS = `<div id="tQs"></div>`;
     if (!students.length) {
-      $("#main").innerHTML = `${top}<div class="notice">No signed-in students in this group yet. Their progress shows here once they sign in on the platform.</div>`;
+      $("#main").innerHTML = `${top}${QS}<div class="notice">No signed-in students in this group yet. Their progress shows here once they sign in on the platform.</div>`;
+      paintQuestions(g, acct);
       return;
     }
     // this week
@@ -2143,7 +2267,7 @@
       return `<div class="hw"><div class="hw-p" lang="pi">${esc(form)}</div><div class="hw-m">${esc(label || "")}${k && k.lemma ? ` · from <span lang="pi">${esc(k.lemma)}</span>` : ""}</div><div class="hw-n">${who(h)}</div></div>`; };
     const pct = recent ? Math.round(100 * ok / recent) : null;
     const active = students.length - buckets[2];
-    $("#main").innerHTML = `${top}
+    $("#main").innerHTML = `${top}${QS}
       <p class="t-lead"><b>${students.length} signed-in ${students.length === 1 ? "student" : "students"}, ${active} practised this week.</b><br>
         ${reviews} cards reviewed in the last 7 days${pct == null ? "" : ` · ${pct}% remembered (last 30 days)`}.</p>
       <div class="stats t-stats"><div><b>${buckets[0]}</b><span>practised on 5–7 days</span></div><div><b>${buckets[1]}</b><span>on 1–4 days</span></div><div><b>${buckets[2]}</b><span>not this week</span></div></div>
@@ -2153,6 +2277,7 @@
       ${forms.length ? `<section class="pcard t-sec"><div class="pc-h">Forms the group finds hard</div><div class="hws">${forms.map(formRow).join("")}</div></section>` : ""}
       <p class="muted" style="font-size:.88rem">Only students who signed in on the platform are counted. Updated ${new Date().toLocaleTimeString([], { hour: "numeric", minute: "2-digit" })} · <button class="linkbtn" id="tRefresh" type="button" style="min-height:0;padding:0">Refresh</button></p>`;
     $("#tRefresh").onclick = () => viewTeacher();
+    paintQuestions(g, acct);
     const cp = $("#tCopy");
     if (cp) cp.onclick = async () => {
       const txt = words.map((h) => `${h.id.slice(2)} – ${(info.get(h.id) || {}).meaning || ""}`).join("\n");
@@ -2160,6 +2285,65 @@
     };
   }
   addEventListener("sdauth", () => { if (/\/teacher(\?|$)/.test(location.hash)) viewTeacher(); });
+
+  /* the students' questions, on top of Mor's page. The small circle at the top right hides the names
+     (for sharing the screen in class); it has no words on it, so nothing on the shared screen says so. */
+  const QUIET = "sdq:quiet";
+  async function paintQuestions(g, acct) {
+    const box = $("#tQs"); if (!box || !acct.q) return;
+    if (!acct.q.loaded()) { box.innerHTML = `<section class="pcard t-sec mq-qsec"><div class="pc-h">Questions</div><p class="loading">Loading…</p></section>`; await acct.q.refresh(); }
+    if (!$("#tQs")) return;
+    let quiet = false; try { quiet = localStorage.getItem(QUIET) === "1"; } catch (e) {}
+    const all = acct.q.all().filter((q) => q.group === g.id);
+    const open = all.filter((q) => q.status === "open"), cls = all.filter((q) => q.status === "class");
+    const done = all.filter((q) => q.status === "answered" || q.status === "classdone");
+    const kinds = { word: "a word", passage: "a passage", card: "a review card" };
+    const card = (q) => {
+      const who = quiet ? "" : `<b class="mq-name" title="${esc(q.email || "")}">${esc(q.name || q.email || "A student")}</b><span aria-hidden="true">·</span>`;
+      const acts = q.status === "open" ? `<textarea class="mq-ta" rows="2" placeholder="Your answer…" aria-label="Your answer" data-ta="${esc(q.id)}"></textarea>
+          <div class="mq-acts"><button class="btn primary small" type="button" data-send="${esc(q.id)}">Send answer</button><button class="btn small" type="button" data-cls="${esc(q.id)}">We’ll talk about it in class</button></div>`
+        : q.status === "class" ? `<div class="mq-tag">For class</div><div class="mq-acts"><button class="btn small" type="button" data-write="${esc(q.id)}">Write an answer instead</button><button class="btn small" type="button" data-cdone="${esc(q.id)}">Answered in class</button></div>`
+        : q.answer ? `<div class="mq-ans"><div class="lbl">Your answer · ${qDate(q.answered || q.created)}</div><p>${esc(q.answer)}</p></div>`
+        : `<div class="mq-tag">Answered in class</div>`;
+      return `<article class="mq-t" data-q="${esc(q.id)}">
+        <div class="mq-meta">${who}<span>${qDate(q.created)} · ${kinds[q.kind] || "a question"}</span>${q.link ? `<a class="mq-open" href="${esc(q.link)}" target="_blank" rel="noopener">Open ↗</a>` : ""}</div>
+        <div class="mq-tabout" lang="pi">${esc(q.about)}</div>
+        ${q.line && q.kind !== "passage" ? `<div class="mq-tline" lang="pi">${boldIn(q.line, q.about)}</div>` : ""}
+        ${q.kind === "passage" && q.line ? `<details class="mq-tpass"><summary>The passage</summary><div class="mq-tline" lang="pi">${esc(q.line)}</div></details>` : ""}
+        <div class="mq-twhere">${esc(q.where || "")}</div>
+        ${q.mine ? `<div class="mq-mine"><span class="lbl">Their translation</span>${esc(q.mine)}</div>` : ""}
+        <p class="mq-tq">${esc(q.q)}</p>${acts}<p class="mq-err" role="status"></p></article>`;
+    };
+    const fail = acct.q.failed();
+    const n = open.length;
+    box.innerHTML = `<section class="pcard t-sec mq-qsec"><div class="mq-qh"><div class="pc-h">Questions${n ? ` <span class="mq-n">${n} new</span>` : ""}</div>
+        <button class="mq-quiet${quiet ? " on" : ""}" id="tQuiet" type="button" aria-label="View" aria-pressed="${quiet}"></button></div>
+      ${fail ? `<p class="muted">Questions can’t be read yet. ${fail.code === "permission-denied" ? "They show here once the new database rules are published." : "Please check the connection."}</p>`
+        : !open.length && !cls.length ? `<p class="muted" style="margin:4px 0 0">No open questions.</p>` : ""}
+      ${[...open, ...cls].map(card).join("")}
+      ${done.length ? `<details class="mq-done"><summary>Answered · ${done.length}</summary>${done.map(card).join("")}</details>` : ""}</section>`;
+    $("#tQuiet").onclick = () => { try { localStorage.setItem(QUIET, quiet ? "0" : "1"); } catch (e) {} paintQuestions(g, acct); };
+    const run = async (b, fn) => {
+      const art = b.closest(".mq-t"); art.querySelectorAll("button,textarea").forEach((x) => x.disabled = true);
+      try { await fn(); paintQuestions(g, acct); }
+      catch (e) { art.querySelectorAll("button,textarea").forEach((x) => x.disabled = false); $(".mq-err", art).textContent = acct.q.err(e); }
+    };
+    box.querySelectorAll("[data-send]").forEach((b) => b.onclick = () => {
+      const ta = box.querySelector(`[data-ta="${b.dataset.send}"]`), v = ta.value.trim();
+      if (!v) { ta.focus(); return; }
+      run(b, () => acct.q.answer(b.dataset.send, v));
+    });
+    box.querySelectorAll("[data-cls]").forEach((b) => b.onclick = () => run(b, () => acct.q.setStatus(b.dataset.cls, "class")));
+    box.querySelectorAll("[data-cdone]").forEach((b) => b.onclick = () => run(b, () => acct.q.setStatus(b.dataset.cdone, "classdone")));
+    box.querySelectorAll("[data-write]").forEach((b) => b.onclick = () => {
+      const art = b.closest(".mq-t"), id = b.dataset.write;
+      b.closest(".mq-acts").outerHTML = `<textarea class="mq-ta" rows="2" placeholder="Your answer…" aria-label="Your answer" data-ta="${esc(id)}"></textarea>
+        <div class="mq-acts"><button class="btn primary small" type="button" data-send2="${esc(id)}">Send answer</button></div>`;
+      const ta = $(`[data-ta="${id}"]`, art); ta.focus();
+      $(`[data-send2="${id}"]`, art).onclick = (e) => { const v = ta.value.trim(); if (!v) { ta.focus(); return; } run(e.currentTarget, () => acct.q.answer(id, v)); };
+    });
+  }
+
 
   /* Saving the app to the home screen: a class page links its group's own manifest, so the saved
      app opens that class page (phones use the manifest's start address, not the page you're on). */
@@ -2200,7 +2384,7 @@
       if (gid === OPEN && !OPEN_VIEWS.has(v)) { location.replace("#/"); return; }
       if (!v) await viewGroup();
       else if (v === "lesson") await viewLesson(parts[2]);
-      else if (v === "read") await viewReader(parts[2], q.get("lesson"), q.get("g"));
+      else if (v === "read") await viewReader(parts[2], q.get("lesson"), q.get("g"), q.get("at"));
       else if (v === "review") { if (q.get("lesson")) await viewReview(q.get("lesson"), q.get("key") === "1"); else if (q.get("all")) await viewReview(""); else await viewReviewHome(); }
       else if (v === "teacher") await viewTeacher();
       else if (v === "grammar") await viewGrammar(parts[2]);
@@ -2216,7 +2400,7 @@
       if (v === "library") {   // back from a text: return to the same place in the list
         try { const ls = JSON.parse(sessionStorage.getItem("sd:libscroll") || "null"); sessionStorage.removeItem("sd:libscroll"); if (ls && ls.h === location.hash) window.scrollTo(0, ls.y); } catch (e) {}
       }
-      else if (v === "read") window.scrollTo(0, 0);
+      else if (v === "read") { window.scrollTo(0, 0); const bx = q.get("at") != null && $("#box" + q.get("at")); if (bx) setTimeout(() => { bx.scrollIntoView({ block: "center", behavior: "smooth" }); bx.classList.add("flash"); }, 250); }
       $("#main").focus({ preventScroll: true });
     } catch (e) {
       console.error(e);

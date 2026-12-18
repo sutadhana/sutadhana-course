@@ -6,7 +6,7 @@ import {
   getAuth, onAuthStateChanged, GoogleAuthProvider, signInWithPopup, signInWithRedirect, getRedirectResult,
   sendSignInLinkToEmail, isSignInWithEmailLink, signInWithEmailLink, signOut,
 } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
-import { getFirestore, doc, getDoc, setDoc, collection, getDocs } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
+import { getFirestore, doc, getDoc, setDoc, collection, getDocs, addDoc, updateDoc, deleteDoc, query, where } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
 
 const app = initializeApp({
   apiKey: "AIzaSyBAu6MDsABBSFzXErsd2cjEMkRO-jyYW5o",
@@ -100,8 +100,8 @@ function renderButton() {
   if (!row || $("#acctBtn", row)) return;
   const b = document.createElement("button");
   b.id = "acctBtn"; b.type = "button"; b.className = "tourbtn acctbtn";
-  b.innerHTML = user ? `${ICON}<span>Account</span>` : `${ICON}<span>Sign in</span>`;
-  b.setAttribute("aria-label", user ? "Your account" : "Sign in to save your progress");
+  b.innerHTML = user ? `${ICON}<span>Account</span>${qDot() ? `<i class="mq-dot" aria-hidden="true"></i>` : ""}` : `${ICON}<span>Sign in</span>`;
+  b.setAttribute("aria-label", user ? (qDot() ? "Your account (something new)" : "Your account") : "Sign in to save your progress");
   b.onclick = openWin;
   let wrap = $(".topbtns", row);
   if (!wrap) {
@@ -134,13 +134,26 @@ function openWin(mode) {
       <p class="ac-st" id="acSt" role="status"></p>`;
     $("#acConfirm").onsubmit = (e) => { e.preventDefault(); finishEmail($("#acEm2").value.trim()); };
   } else if (user) {
-    body.innerHTML = `<h2 id="acTitle">Your account</h2>
-      <p>Signed in as <b>${esc(user.email || user.displayName || "")}</b>.</p>
-      <p>Your review progress, your own translations and your settings are saved to your account, so they follow you to any phone or computer where you sign in.</p>
-      <p class="ac-st" id="acSt" role="status"></p>
+    const acc = `<p class="ac-st" id="acSt" role="status"></p>
       <button class="btn" id="acOut" type="button">Sign out</button>
       <p class="ac-small">Signing out keeps a copy of your progress on this device.</p>`;
+    const mine = !isMor() && myQs && myQs.length;
+    body.innerHTML = isMor() ? `<h2 id="acTitle">Your account</h2>
+      <p>Signed in as <b>${esc(user.email || user.displayName || "")}</b>.</p>
+      <div id="acQs">${morQsHtml()}</div>
+      <hr class="mq-hr">${acc}`
+      : mine ? `<h2 id="acTitle">Your questions</h2>
+      <div id="acQs">${myQsHtml()}</div>
+      <hr class="mq-hr"><p class="mq-acc">Signed in as <b>${esc(user.email || user.displayName || "")}</b>. Your review progress, your own translations and your settings are saved to your account.</p>${acc}`
+      : `<h2 id="acTitle">Your account</h2>
+      <p>Signed in as <b>${esc(user.email || user.displayName || "")}</b>.</p>
+      <p>Your review progress, your own translations and your settings are saved to your account, so they follow you to any phone or computer where you sign in.</p>
+      ${acc}`;
     $("#acOut").onclick = async () => { await push(); await signOut(auth); closeWin(); };
+    wireQs(body);
+    if (!isMor()) setTimeout(markSeen, 1500);
+    // look for news when the window opens, and show it if nothing is half-done in the window
+    if (Date.now() - qTried > 20000) loadQs().then(() => { if (win && !win.hidden && user && !$(".mq-confirm", win) && !win.contains(document.activeElement && document.activeElement.matches("input,textarea") ? document.activeElement : null)) openWin(); });
   } else {
     body.innerHTML = `<h2 id="acTitle">Save your progress</h2>
       <p>Sign in to keep your review progress, your own translations and your settings in your account, and use them on any phone or computer. It’s optional: without signing in, everything is kept on this device only.</p>
@@ -199,6 +212,121 @@ function msgFor(e) {
   return "Something went wrong. Please try again.";
 }
 
+
+/* ---------------- students' questions to Mor ----------------
+   Firestore collection "questions": a student writes and reads only their own; Mor reads and answers all.
+   status: open (waiting) · class (Mor will talk about it in class) · classdone (talked about in class) · answered */
+const MOR = "moris91@gmail.com";
+const isMor = () => !!user && (user.email || "").toLowerCase() === MOR;
+const QKEYS = ["uid", "name", "email", "group", "kind", "about", "line", "where", "link", "mine", "q", "created", "status", "seen", "text", "p", "k"];
+let myQs = null, allQs = null, qLoaded = 0, qTried = 0, qFail = null, groupNames = {};
+fetch("data/groups/index.json").then((r) => r.json()).then((d) => { (d.groups || []).forEach((g) => { groupNames[g.id] = g.name; }); }).catch(() => {});
+const qEvent = () => { refreshButton(); dispatchEvent(new Event("sdq")); };
+const qDot = () => isMor() ? !!(allQs && allQs.some((q) => q.status === "open"))
+  : !!(myQs && myQs.some((q) => q.seen === false && q.status !== "open"));
+const qDate = (ms) => new Date(ms).toLocaleDateString("en-GB", { day: "numeric", month: "short" });
+const qErr = (e) => (e && e.code === "permission-denied") ? "Questions aren’t switched on yet. Please try again later."
+  : (e && /unavailable|network/.test(e.code || "")) ? "No connection. Please try again when you’re online." : "Something went wrong. Please try again.";
+
+async function loadQs() {
+  if (!user) { myQs = allQs = null; return; }
+  qTried = Date.now();
+  try {
+    if (isMor()) allQs = (await getDocs(collection(db, "questions"))).docs.map((d) => ({ id: d.id, ...d.data() }));
+    else myQs = (await getDocs(query(collection(db, "questions"), where("uid", "==", user.uid)))).docs.map((d) => ({ id: d.id, ...d.data() }));
+    (allQs || myQs || []).sort((a, b) => (b.created || 0) - (a.created || 0));
+    qLoaded = Date.now(); qFail = null;
+  } catch (e) { qFail = e; /* not switched on yet, or offline: the rest of the app goes on as usual */ }
+  qEvent();
+}
+// look again when the student comes back to the page (at most once a minute)
+document.addEventListener("visibilitychange", () => { if (!document.hidden && user && Date.now() - qTried > 60000) loadQs(); });
+
+function myQsHtml() {
+  const st = (q) => q.status === "answered" ? `<span class="mq-st ok">Mor answered · ${qDate(q.answered || q.created)}</span>`
+    : q.status === "class" ? `<span class="mq-st cl">Mor will talk about this in class</span>`
+    : q.status === "classdone" ? `<span class="mq-st ok">Mor talked about this in class</span>`
+    : `<span class="mq-st">Waiting for Mor</span>`;
+  return `<ul class="mq-list">${myQs.map((q) => `<li class="mq-item${q.seen === false && q.status !== "open" ? " new" : ""}" data-qid="${esc(q.id)}">${st(q)}
+      <div class="mq-about-s"><span lang="pi">${esc(q.about)}</span> <small>${esc(q.where || "")}</small></div>
+      <p class="mq-q">${esc(q.q)}</p>${q.answer ? `<div class="mq-ans"><div class="lbl">Mor’s answer</div><p>${esc(q.answer)}</p></div>` : ""}
+      <div class="mq-foot">${q.link ? `<a href="${esc(q.link)}" data-go="1">Go to it</a>` : "<span></span>"}<button class="linkbtn mq-del" type="button" data-del="${esc(q.id)}">Delete</button></div></li>`).join("")}</ul>
+    <p class="ac-small">Only Mor sees your questions.<br>Deleting one also removes it for Mor.</p>
+    <p class="ac-st" id="acQst" role="status"></p>`;
+}
+function morQsHtml() {
+  const gs = [...new Set([...Object.keys(groupNames), ...(allQs || []).map((q) => q.group).filter(Boolean)])];
+  const rows = gs.map((g) => {
+    const n = (allQs || []).filter((q) => q.group === g && q.status === "open").length;
+    return `<li><a href="#/${esc(g)}/teacher" data-go="1">${esc(groupNames[g] || g)}</a>${n ? ` <span class="mq-n">${n} new</span>` : ""}</li>`;
+  }).join("");
+  return `<p class="mq-acc">Your students’ questions are on each group’s page:</p><ul class="mq-groups">${rows}</ul>`;
+}
+function wireQs(body) {
+  body.querySelectorAll("[data-go]").forEach((a) => a.addEventListener("click", () => closeWin()));
+  body.querySelectorAll("[data-del]").forEach((b) => b.onclick = () => {
+    const li = b.closest(".mq-item"), foot = $(".mq-foot", li);
+    foot.hidden = true;
+    const c = document.createElement("div"); c.className = "mq-confirm";
+    c.innerHTML = `Delete this question? <button class="btn small" type="button">Delete</button> <button class="btn small" type="button">Keep</button>`;
+    li.append(c);
+    const [yes, no] = c.querySelectorAll("button");
+    no.onclick = () => { c.remove(); foot.hidden = false; b.focus(); };
+    yes.onclick = async () => {
+      yes.disabled = true;
+      try { await sdq.del(b.dataset.del); openWin(); }
+      catch (e) { yes.disabled = false; const s = $("#acQst"); if (s) s.textContent = qErr(e); }
+    };
+    no.focus();
+  });
+}
+async function markSeen() {
+  if (!user || isMor() || !myQs || !win || win.hidden) return;
+  const fresh = myQs.filter((q) => q.seen === false && q.status !== "open");
+  if (!fresh.length) return;
+  await Promise.all(fresh.map((q) => updateDoc(doc(db, "questions", q.id), { seen: true }).then(() => { q.seen = true; }).catch(() => {})));
+  refreshButton();
+}
+
+const sdq = {
+  loaded: () => qLoaded > 0,
+  tried: () => qTried > 0,
+  failed: () => qFail,
+  mine: () => myQs || [],
+  all: () => allQs || [],
+  isMor,
+  refresh: loadQs,
+  err: qErr,
+  async ask(data) {
+    if (!user) throw { code: "unauthenticated" };
+    const d = { uid: user.uid, name: user.displayName || (user.email || "").split("@")[0], email: user.email || "",
+      created: Date.now(), status: "open", seen: true };
+    for (const k of QKEYS) if (!(k in d)) d[k] = data[k] == null ? "" : data[k];
+    const ref = await addDoc(collection(db, "questions"), d);
+    if (myQs) myQs.unshift({ id: ref.id, ...d }); else myQs = [{ id: ref.id, ...d }];
+    qEvent();
+    return ref.id;
+  },
+  async del(id) {
+    await deleteDoc(doc(db, "questions", id));
+    if (myQs) myQs = myQs.filter((q) => q.id !== id);
+    if (allQs) allQs = allQs.filter((q) => q.id !== id);
+    qEvent();
+  },
+  async answer(id, text) {
+    const ch = { answer: text, answered: Date.now(), status: "answered", seen: false };
+    await updateDoc(doc(db, "questions", id), ch);
+    Object.assign((allQs || []).find((q) => q.id === id) || {}, ch);
+    qEvent();
+  },
+  async setStatus(id, status) {
+    const ch = status === "class" ? { status, seen: false } : { status };
+    await updateDoc(doc(db, "questions", id), ch);
+    Object.assign((allQs || []).find((q) => q.id === id) || {}, ch);
+    qEvent();
+  },
+};
+
 /* ---------------- for the app: who is signed in, and Mor's page (#/<group>/teacher) ----------------
    readAll() lists every student's saved progress; the Firestore rules allow it to Mor's account only. */
 let authReady; const ready = new Promise((r) => { authReady = r; });
@@ -207,6 +335,7 @@ window.sdAcct = {
   user: () => (user ? { uid: user.uid, email: user.email || "" } : null),
   signIn: () => openWin(),
   readAll: async () => (await getDocs(collection(db, "users"))).docs.map((d) => ({ id: d.id, data: d.data().data || {} })),
+  q: sdq,
 };
 
 /* ---------------- start ---------------- */
@@ -221,6 +350,7 @@ onAuthStateChanged(auth, async (u) => {
   document.documentElement.classList.toggle("signed-in", !!u);   // e.g. "progress is saved to your account"
   refreshButton();
   if (u && u.uid !== was) { try { await sync(); } catch (e) { setStatus("Couldn’t reach your account just now."); } }
+  if ((u && u.uid) !== was) { myQs = allQs = null; qLoaded = 0; if (u) loadQs(); }
   if (win && !win.hidden) openWin();
   authReady();
   if ((u && u.uid) !== was) dispatchEvent(new Event("sdauth"));

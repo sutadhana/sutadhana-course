@@ -939,3 +939,78 @@ html.ptr-on, html.ptr-on body{overscroll-behavior-y:contain}
   .sitelink .sl-short{display:none}
   .sitelink .sl-ic{width:14px;height:14px}
 }
+
+/* ---------- questions to Mor (Ask buttons, Your questions, the Questions list on Mor's page) ---------- */
+.sheet.asking{max-height:80vh;height:auto}
+.mq-link{display:inline-flex;align-items:center;gap:6px;padding:0;min-height:0;font-size:1rem;color:var(--accent)}
+.ext{align-items:center}
+.mq-eyebrow{font-size:.8rem;letter-spacing:.1em;text-transform:uppercase;color:var(--muted)}
+.mq-about{font:400 30px/1.2 var(--pali);margin-top:2px;overflow-wrap:anywhere}
+.mq-att{display:inline-block;margin-top:6px;font-size:.88rem;color:var(--accent)}
+.mq-ctx{font:1.1rem/1.5 var(--pali);color:var(--muted);margin:4px 0 10px}
+.mq-ctx b{color:var(--ink)}
+.mq-lab{display:block;font-size:.95rem;color:var(--muted);margin:6px 0}
+#askQ{width:100%;font:18px/1.5 var(--pali);color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:12px;padding:10px 12px;resize:vertical;margin-bottom:12px;box-sizing:border-box}
+.mq-small{font-size:.85rem;color:var(--muted);margin:10px 0 4px;text-align:center}
+.mq-sent{background:var(--ok-bg);color:var(--ok);border-radius:12px;padding:12px 14px;margin:8px 0 12px}
+.mq-qa{background:var(--mark);border-radius:12px;padding:10px 14px;margin:14px 0 0}
+.mq-qa .lbl{display:block;margin-top:6px}
+.mq-qa p{margin:2px 0 6px}
+.mq-q{font-style:italic;color:var(--muted)}
+.mq-wait{color:var(--muted)}
+.acctbtn{position:relative}
+.mq-dot{position:absolute;top:-3px;right:-3px;width:11px;height:11px;border-radius:50%;background:var(--copper);border:2px solid var(--surface)}
+.mq-cardrow{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:4px 16px;margin-top:12px}
+.mq-cardrow .prevcard{margin-top:0}
+.box-top{align-items:center}
+.box.hasnote .box-top{padding-right:34px}
+.mq-boxask{margin-left:auto;display:inline-flex;align-items:center;gap:5px;font:inherit;font-size:.9rem;color:var(--accent);background:none;border:1px solid transparent;border-radius:999px;padding:3px 10px;cursor:pointer}
+.mq-boxask:hover{background:var(--soft)}
+.mq-boxask.on{background:var(--mark);border-color:var(--mark);color:var(--ink)}
+.box.flash{animation:mqflash 2.2s ease}
+@keyframes mqflash{0%,40%{box-shadow:0 0 0 3px var(--mark)}100%{box-shadow:none}}
+/* the student's list, in the account window */
+.mq-list{list-style:none;margin:0;padding:0;display:grid;gap:12px}
+.mq-item{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:12px 14px}
+.mq-item.new{border-color:var(--copper)}
+.mq-st{display:inline-block;font-size:.8rem;border-radius:999px;padding:2px 10px;background:var(--soft);color:var(--muted)}
+.mq-st.ok{background:var(--ok-bg);color:var(--ok)}
+.mq-st.cl{background:var(--mark);color:var(--copper)}
+.mq-about-s{font:400 1.35rem/1.3 var(--pali);margin-top:6px}
+.mq-about-s small{font-size:.85rem;color:var(--muted);margin-left:6px}
+.mq-item .mq-q{margin:4px 0 6px}
+.mq-ans{border-top:1px dashed var(--line);padding-top:6px}
+.mq-ans p{margin:2px 0 4px;white-space:pre-line}
+.mq-foot{display:flex;justify-content:space-between;align-items:center;font-size:.92rem}
+.mq-del{color:var(--muted);min-height:0;padding:4px 0}
+.mq-confirm{display:flex;align-items:center;flex-wrap:wrap;gap:8px;background:var(--soft);border-radius:10px;padding:8px 10px;font-size:.92rem;margin-top:6px}
+.mq-confirm .btn:first-of-type{border-color:#B04A3A;color:#9A3A2C}
+.mq-hr{border:0;border-top:1px solid var(--line);margin:14px 0 10px}
+.mq-acc{font-size:.95rem}
+.mq-groups{list-style:none;padding:0;margin:6px 0 0;display:grid;gap:6px}
+.mq-groups a{font-weight:700}
+/* Mor's page */
+.mq-qsec{padding:16px 18px}
+.mq-qh{display:flex;justify-content:space-between;align-items:center;margin-bottom:6px}
+.mq-qh .pc-h{font-size:1.25rem;margin:0}
+.mq-n{display:inline-block;margin-left:8px;font-size:.8rem;font-weight:400;background:var(--copper);color:#fff;border-radius:999px;padding:1px 9px;vertical-align:3px}
+.mq-quiet{width:12px;height:12px;min-height:0;border-radius:50%;border:1.5px solid var(--line);background:transparent;cursor:pointer;padding:0;opacity:.8;flex:none}
+.mq-quiet.on{background:var(--line)}
+.mq-t{border-top:1px solid var(--line);padding:14px 0 12px}
+.mq-meta{display:flex;flex-wrap:wrap;align-items:baseline;gap:0 6px;font-size:.92rem;color:var(--muted)}
+.mq-name{color:var(--ink);font-weight:700}
+.mq-open{margin-left:auto;font-size:.92rem}
+.mq-tabout{font:400 1.8rem/1.2 var(--pali);margin-top:4px}
+.mq-tline{font:1.1rem/1.5 var(--pali);color:var(--muted)}
+.mq-tline b{color:var(--ink)}
+.mq-tpass summary{cursor:pointer;color:var(--accent);font-size:.92rem;margin:2px 0}
+.mq-twhere{font-size:.88rem;color:var(--muted)}
+.mq-mine{background:var(--soft);border-radius:10px;padding:8px 12px;margin-top:8px;font-size:.95rem}
+.mq-mine .lbl{display:block;margin-bottom:2px}
+.mq-tq{font-size:1.15rem;margin:10px 0 8px;white-space:pre-line}
+.mq-ta{width:100%;box-sizing:border-box;font:17px/1.5 var(--pali);background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:8px 12px;resize:vertical;color:var(--ink)}
+.mq-acts{display:flex;flex-wrap:wrap;gap:8px;margin-top:8px}
+.mq-tag{display:inline-block;font-size:.82rem;border-radius:999px;padding:2px 10px;background:var(--mark);color:var(--copper)}
+.mq-err{color:#9A3A2C;font-size:.9rem;margin:6px 0 0}
+.mq-err:empty{display:none}
+.mq-done summary{cursor:pointer;color:var(--accent);padding:10px 0 0;border-top:1px solid var(--line)}
