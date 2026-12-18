@@ -2294,6 +2294,17 @@
   let tqAt = null;   // the group and account of the teacher page on screen, for repainting when new questions come in
   const tqBusy = () => [...document.querySelectorAll("#tQs textarea")].some((x) => x.value.trim() || x === document.activeElement);
   addEventListener("sdq", () => { if (tqAt && $("#tQs") && /\/teacher(\?|$)/.test(location.hash) && !tqBusy()) paintQuestions(tqAt.g, tqAt.acct); });
+  // the whole box the question is about, from the text itself (the word asked about in bold), for context in class
+  async function fillBoxes(box, qs) {
+    for (const q of qs) {
+      if (!q.text || q.p === "" || q.p == null) continue;
+      const el = box.querySelector(`[data-box="${q.id}"]`); if (!el) continue;
+      let t; try { t = await load(`library/${q.text}.json`); } catch (e) { continue; }
+      const para = t.paras && t.paras[+q.p]; if (!para || !el.isConnected) continue;
+      const hit = (x) => q.kind !== "passage" && x.length > 1 && q.k && x[1] === q.k;
+      el.innerHTML = para.t.map((x) => hit(x) ? `<b>${esc(x[0])}</b>` : esc(x[0])).join("").trim().replace(/[ \t]*\n[ \t]*/g, "<br>");
+    }
+  }
   async function paintQuestions(g, acct, fresh) {
     const box = $("#tQs"); if (!box || !acct.q) return;
     tqAt = { g, acct };
@@ -2313,11 +2324,10 @@
         : q.answer ? `<div class="mq-ans"><div class="lbl">Your answer · ${qDate(q.answered || q.created)}</div><p>${esc(q.answer)}</p></div>`
         : `<div class="mq-tag">Answered in class</div>`;
       return `<article class="mq-t" data-q="${esc(q.id)}">
-        <div class="mq-meta">${who}<span>${qDate(q.created)} · ${kinds[q.kind] || "a question"}</span>${q.link ? `<a class="mq-open" href="${esc(q.link)}" target="_blank" rel="noopener">Open ↗</a>` : ""}</div>
+        <div class="mq-meta">${who}<span>${qDate(q.created)} · ${kinds[q.kind] || "a question"}</span></div>
         <div class="mq-tabout" lang="pi">${esc(q.about)}</div>
-        ${q.line && q.kind !== "passage" ? `<div class="mq-tline" lang="pi">${boldIn(q.line, q.about)}</div>` : ""}
-        ${q.kind === "passage" && q.line ? `<details class="mq-tpass"><summary>The passage</summary><div class="mq-tline" lang="pi">${esc(q.line)}</div></details>` : ""}
-        <div class="mq-twhere">${esc(q.where || "")}</div>
+        ${q.line ? `<div class="mq-box" lang="pi" data-box="${esc(q.id)}">${q.kind === "passage" ? esc(q.line) : boldIn(q.line, q.about)}</div>` : ""}
+        <div class="mq-wrow"><span class="mq-twhere">${esc(q.where || "")}</span>${q.link ? `<a class="mq-open" href="${esc(q.link)}" target="_blank" rel="noopener">Open in the text ↗</a>` : ""}</div>
         ${q.mine ? `<div class="mq-mine"><span class="lbl">Their translation</span>${esc(q.mine)}</div>` : ""}
         <p class="mq-tq">${esc(q.q)}</p>${acts}<p class="mq-err" role="status"></p></article>`;
     };
@@ -2330,6 +2340,7 @@
       ${[...open, ...cls].map(card).join("")}
       ${done.length ? `<details class="mq-done"><summary>Answered · ${done.length}</summary>${done.map(card).join("")}</details>` : ""}</section>`;
     $("#tQuiet").onclick = () => { try { localStorage.setItem(QUIET, quiet ? "0" : "1"); } catch (e) {} paintQuestions(g, acct); };
+    fillBoxes(box, all);
     const run = async (b, fn) => {
       const art = b.closest(".mq-t"); art.querySelectorAll("button,textarea").forEach((x) => x.disabled = true);
       try { await fn(); paintQuestions(g, acct); }
