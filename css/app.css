@@ -1015,3 +1015,4 @@ html.ptr-on, html.ptr-on body{overscroll-behavior-y:contain}
 .mq-err:empty{display:none}
 .mq-done summary{cursor:pointer;color:var(--accent);padding:10px 0 0;border-top:1px solid var(--line)}
 .acct h2:focus{outline:none}
+.mq-foot[hidden]{display:none}
