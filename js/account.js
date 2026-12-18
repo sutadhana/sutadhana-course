@@ -292,6 +292,7 @@ async function markSeen() {
 
 const sdq = {
   loaded: () => qLoaded > 0,
+  age: () => qLoaded ? Date.now() - qLoaded : Infinity,
   tried: () => qTried > 0,
   failed: () => qFail,
   mine: () => myQs || [],
@@ -306,6 +307,7 @@ const sdq = {
     for (const k of QKEYS) if (!(k in d)) d[k] = data[k] == null ? "" : data[k];
     const ref = await addDoc(collection(db, "questions"), d);
     if (myQs) myQs.unshift({ id: ref.id, ...d }); else myQs = [{ id: ref.id, ...d }];
+    if (allQs) allQs.unshift({ id: ref.id, ...d });   // Mor trying it out sees it on his page too
     qEvent();
     return ref.id;
   },

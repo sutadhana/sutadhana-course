@@ -2232,7 +2232,7 @@
     const QS = `<div id="tQs"></div>`;
     if (!students.length) {
       $("#main").innerHTML = `${top}${QS}<div class="notice">No signed-in students in this group yet. Their progress shows here once they sign in on the platform.</div>`;
-      paintQuestions(g, acct);
+      paintQuestions(g, acct, true);
       return;
     }
     // this week
@@ -2279,7 +2279,7 @@
       ${forms.length ? `<section class="pcard t-sec"><div class="pc-h">Forms the group finds hard</div><div class="hws">${forms.map(formRow).join("")}</div></section>` : ""}
       <p class="muted" style="font-size:.88rem">Only students who signed in on the platform are counted. Updated ${new Date().toLocaleTimeString([], { hour: "numeric", minute: "2-digit" })} · <button class="linkbtn" id="tRefresh" type="button" style="min-height:0;padding:0">Refresh</button></p>`;
     $("#tRefresh").onclick = () => viewTeacher();
-    paintQuestions(g, acct);
+    paintQuestions(g, acct, true);
     const cp = $("#tCopy");
     if (cp) cp.onclick = async () => {
       const txt = words.map((h) => `${h.id.slice(2)} – ${(info.get(h.id) || {}).meaning || ""}`).join("\n");
@@ -2291,9 +2291,14 @@
   /* the students' questions, on top of Mor's page. The small circle at the top right hides the names
      (for sharing the screen in class); it has no words on it, so nothing on the shared screen says so. */
   const QUIET = "sdq:quiet";
-  async function paintQuestions(g, acct) {
+  let tqAt = null;   // the group and account of the teacher page on screen, for repainting when new questions come in
+  const tqBusy = () => [...document.querySelectorAll("#tQs textarea")].some((x) => x.value.trim() || x === document.activeElement);
+  addEventListener("sdq", () => { if (tqAt && $("#tQs") && /\/teacher(\?|$)/.test(location.hash) && !tqBusy()) paintQuestions(tqAt.g, tqAt.acct); });
+  async function paintQuestions(g, acct, fresh) {
     const box = $("#tQs"); if (!box || !acct.q) return;
+    tqAt = { g, acct };
     if (!acct.q.loaded()) { box.innerHTML = `<section class="pcard t-sec mq-qsec"><div class="pc-h">Questions</div><p class="loading">Loading…</p></section>`; await acct.q.refresh(); }
+    else if (fresh && acct.q.age() > 10000) acct.q.refresh();   // look for new questions each time the page opens; the "sdq" event repaints
     if (!$("#tQs")) return;
     let quiet = false; try { quiet = localStorage.getItem(QUIET) === "1"; } catch (e) {}
     const all = acct.q.all().filter((q) => q.group === g.id);
