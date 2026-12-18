@@ -1679,7 +1679,7 @@
      "meaning": "monk",
      "form": "bhikkhu",
      "label": "masculine noun · nominative singular",
-     "line": "bhikkhu akusalānaṃ dhammānaṃ pahānaāya chandaṃ janeti.",
+     "line": "bhikkhu akusalānaṃ dhammānaṃ pahānāya chandaṃ janeti.",
      "ctx": "a monk (the subject)",
      "ref": "Practicing the Cases",
      "parse": true
@@ -1689,7 +1689,7 @@
      "meaning": "unwholesome",
      "form": "akusalānaṃ",
      "label": "adjective · masculine genitive plural",
-     "line": "bhikkhu akusalānaṃ dhammānaṃ pahānaāya chandaṃ janeti.",
+     "line": "bhikkhu akusalānaṃ dhammānaṃ pahānāya chandaṃ janeti.",
      "ctx": "of unwholesome (qualities)",
      "ref": "Practicing the Cases",
      "parse": true
@@ -1699,7 +1699,7 @@
      "meaning": "dhamma",
      "form": "dhammānaṃ",
      "label": "masculine noun · genitive plural",
-     "line": "bhikkhu akusalānaṃ dhammānaṃ pahānaāya chandaṃ janeti.",
+     "line": "bhikkhu akusalānaṃ dhammānaṃ pahānāya chandaṃ janeti.",
      "ctx": "of (unwholesome) qualities (whose)",
      "ref": "Practicing the Cases",
      "parse": true
@@ -1707,9 +1707,9 @@
     {
      "lemma": "pahāna",
      "meaning": "abandoning",
-     "form": "pahānaāya",
+     "form": "pahānāya",
      "label": "neuter noun · dative singular",
-     "line": "bhikkhu akusalānaṃ dhammānaṃ pahānaāya chandaṃ janeti.",
+     "line": "bhikkhu akusalānaṃ dhammānaṃ pahānāya chandaṃ janeti.",
      "ctx": "for the abandoning (the purpose)",
      "ref": "Practicing the Cases",
      "parse": true
@@ -1719,7 +1719,7 @@
      "meaning": "desire",
      "form": "chandaṃ",
      "label": "masculine noun · accusative singular",
-     "line": "bhikkhu akusalānaṃ dhammānaṃ pahānaāya chandaṃ janeti.",
+     "line": "bhikkhu akusalānaṃ dhammānaṃ pahānāya chandaṃ janeti.",
      "ctx": "desire (the object)",
      "ref": "Practicing the Cases",
      "parse": true
@@ -1729,7 +1729,7 @@
      "meaning": "generates; produces",
      "form": "janeti",
      "label": "verb · present, 3rd person singular",
-     "line": "bhikkhu akusalānaṃ dhammānaṃ pahānaāya chandaṃ janeti.",
+     "line": "bhikkhu akusalānaṃ dhammānaṃ pahānāya chandaṃ janeti.",
      "ctx": "generates",
      "ref": "Practicing the Cases",
      "parse": true
