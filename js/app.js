@@ -2335,7 +2335,7 @@
       return `<article class="mq-t" data-q="${esc(q.id)}">
         <div class="mq-meta">${who}<span>${qDate(q.created)} · ${kinds[q.kind] || "a question"}</span></div>
         <div class="mq-tabout" lang="pi">${esc(q.about)}</div>
-        ${q.line ? `<div class="mq-box" lang="pi" data-box="${esc(q.id)}">${q.kind === "passage" ? esc(q.line) : boldIn(q.line, q.about)}</div>` : ""}
+        ${q.line || (q.text && q.p !== "" && q.p != null) ? `<div class="mq-box" lang="pi" data-box="${esc(q.id)}">${q.kind === "passage" ? esc(q.line) : boldIn(q.line, q.about)}</div>` : ""}
         <div class="mq-wrow"><span class="mq-twhere">${esc(q.where || "")}</span>${q.link ? `<a class="mq-open" href="${esc(q.link)}" target="_blank" rel="noopener">Open in the text ↗</a>` : ""}</div>
         ${q.mine ? `<div class="mq-mine"><span class="lbl">Their translation</span>${esc(q.mine)}</div>` : ""}
         <p class="mq-tq">${esc(q.q)}</p>${acts}<p class="mq-err" role="status"></p></article>`;
