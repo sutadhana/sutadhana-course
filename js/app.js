@@ -1201,6 +1201,8 @@
     $("#main").querySelectorAll("[data-ask]").forEach((b) => b.onclick = () => {
       const pi = +b.dataset.ask, many = t.paras.length > 1;
       document.querySelectorAll(".mq-boxask.on").forEach((x) => x.classList.remove("on")); b.classList.add("on");
+      { const r = b.closest(".box").getBoundingClientRect();   // keep the passage in view above the panel
+        if (r.top < 70 || r.bottom > innerHeight * 0.45) scrollBy({ top: r.top - 80, behavior: "smooth" }); }
       openAsk({ kind: "passage", about: many ? (workshop ? "Box " : "Passage ") + (pi + 1) : t.title,
         line: paraText(t, pi), where: [t.title, lesson ? "Lesson " + lesson.n : ""].filter(Boolean).join(" · "),
         link: `${gsub(g.id)}read/${t.id}?${lesson ? `lesson=${lesson.n}&` : ""}at=${pi}`, mine: myTr(t, pi), text: t.id, p: pi, k: "" });

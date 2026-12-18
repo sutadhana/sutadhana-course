@@ -171,7 +171,9 @@ function openWin(mode) {
   }
   win.hidden = false;
   requestAnimationFrame(() => win.classList.add("show"));
-  ($("input", body) || $("button.btn", body))?.focus();
+  const h2 = $(".mq-list", body) && $("h2", body);   // a list of questions: start at the top, not at Sign out
+  if (h2) { h2.tabIndex = -1; h2.focus({ preventScroll: true }); $(".gmodal-box", win).scrollTop = 0; }
+  else ($("input", body) || $("button.btn", body))?.focus();
 }
 function closeWin() { if (win) { win.classList.remove("show"); win.hidden = true; } $("#acctBtn")?.focus(); }
 function setStatus(msg) { const s = $("#acSt"); if (s) s.textContent = msg; }
