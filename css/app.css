@@ -996,7 +996,12 @@ html.ptr-on, html.ptr-on body{overscroll-behavior-y:contain}
 .mq-n{display:inline-block;margin-left:8px;font-size:.8rem;font-weight:400;background:var(--copper);color:#fff;border-radius:999px;padding:1px 9px;vertical-align:3px}
 .mq-quiet{width:12px;height:12px;min-height:0;border-radius:50%;border:1.5px solid var(--line);background:transparent;cursor:pointer;padding:0;opacity:.8;flex:none}
 .mq-quiet.on{background:var(--line)}
-.mq-t{border-top:1px solid var(--line);padding:14px 0 12px}
+.mq-t{border-top:1px solid var(--line);padding:14px 0 12px;position:relative}
+.mq-x{position:absolute;right:0;bottom:10px;width:28px;height:28px;min-height:0;padding:0;border:0;border-radius:50%;background:transparent;color:var(--muted);font-size:1.25rem;line-height:1;cursor:pointer;opacity:.55}
+.mq-x:hover,.mq-x:focus-visible{opacity:1;background:var(--soft)}
+.mq-x[hidden]{display:none}
+.mq-t .mq-acts,.mq-t .mq-tag,.mq-t .mq-ans{margin-right:36px}
+.mq-tconfirm{justify-content:flex-end;margin-top:10px}
 .mq-meta{display:flex;flex-wrap:wrap;align-items:baseline;gap:0 6px;font-size:.92rem;color:var(--muted)}
 .mq-name{color:var(--ink);font-weight:700}
 .mq-open{margin-left:auto;font-size:.92rem;white-space:nowrap}

@@ -2338,7 +2338,8 @@
         ${q.line || (q.text && q.p !== "" && q.p != null) ? `<div class="mq-box" lang="pi" data-box="${esc(q.id)}">${q.kind === "passage" ? esc(q.line) : boldIn(q.line, q.about)}</div>` : ""}
         <div class="mq-wrow"><span class="mq-twhere">${esc(q.where || "")}</span>${q.link ? `<a class="mq-open" href="${esc(q.link)}" target="_blank" rel="noopener">Open in the text ↗</a>` : ""}</div>
         ${q.mine ? `<div class="mq-mine"><span class="lbl">Their translation</span>${esc(q.mine)}</div>` : ""}
-        <p class="mq-tq">${esc(q.q)}</p>${acts}<p class="mq-err" role="status"></p></article>`;
+        <p class="mq-tq">${esc(q.q)}</p>${acts}<p class="mq-err" role="status"></p>
+        <button class="mq-x" type="button" data-x="${esc(q.id)}" aria-label="Delete this question" title="Delete">×</button></article>`;
     };
     const fail = acct.q.failed();
     const n = open.length;
@@ -2359,6 +2360,17 @@
       const ta = box.querySelector(`[data-ta="${b.dataset.send}"]`), v = ta.value.trim();
       if (!v) { ta.focus(); return; }
       run(b, () => acct.q.answer(b.dataset.send, v));
+    });
+    box.querySelectorAll("[data-x]").forEach((b) => b.onclick = () => {
+      const art = b.closest(".mq-t"); if ($(".mq-confirm", art)) return;
+      b.hidden = true;
+      const c = document.createElement("div"); c.className = "mq-confirm mq-tconfirm";
+      c.innerHTML = `Delete this question? <button class="btn small" type="button">Delete</button> <button class="btn small" type="button">Keep</button>`;
+      art.append(c);
+      const [yes, no] = c.querySelectorAll("button");
+      no.onclick = () => { c.remove(); b.hidden = false; b.focus(); };
+      yes.onclick = () => run(yes, () => acct.q.del(b.dataset.x));
+      no.focus();
     });
     box.querySelectorAll("[data-cls]").forEach((b) => b.onclick = () => run(b, () => acct.q.setStatus(b.dataset.cls, "class")));
     box.querySelectorAll("[data-cdone]").forEach((b) => b.onclick = () => run(b, () => acct.q.setStatus(b.dataset.cdone, "classdone")));
