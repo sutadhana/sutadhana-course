@@ -2480,7 +2480,7 @@
   // word panel: a tap anywhere outside it closes it (a tap on another word just switches)
   document.addEventListener("click", (e) => {
     if ($("#sheet").hidden) return;
-    if (e.target.closest("#sheet, .w, #gmodal, #pop, .nmark")) return;
+    if (!e.target.isConnected || e.target.closest("#sheet, .w, #gmodal, .gmodal, #pop, .nmark, .mq-boxask, #askCard")) return;
     closeSheet();
   });
   // ...and on touch screens it can be dragged down
