@@ -318,18 +318,36 @@
     }
    ],
    "next": ""
+  },
+  {
+   "n": 22,
+   "date": "2026-12-19",
+   "title": "Blessings and Mahānāma",
+   "published": true,
+   "recording": "",
+   "items": [
+    {
+     "text": "ws1-kn5-16",
+     "from": 7
+    },
+    {
+     "text": "ws1-sn55-37",
+     "to": 6
+    }
+   ],
+   "next": ""
   }
  ],
  "notes": {},
  "next": {
-  "n": 22,
+  "n": 23,
   "items": [
    {
-    "text": "ws1-kn5-16",
+    "text": "ws1-sn55-37",
     "from": 7
    },
    {
-    "text": "ws1-sn55-37"
+    "text": "ncrp-5-2-4"
    }
   ]
  },
