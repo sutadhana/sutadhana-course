@@ -220,6 +220,12 @@ function msgFor(e) {
    status: open (waiting) · class (Mor will talk about it in class) · classdone (talked about in class) · answered */
 const MOR = "moris91@gmail.com";
 const isMor = () => !!user && (user.email || "").toLowerCase() === MOR;
+/* An email to Mor for each new question: his own Google script (tools/question-mail) gets only the id
+   and reads the question itself, so nothing typed here goes into the email unchecked. */
+const MAIL_HOOK = "https://script.google.com/macros/s/AKfycbxWIh3wwSUQhnRo0UVI7jzwIEln9shVTX77YpMYff4zTl5wBGpgLndm4dAZXcPis3YYjQ/exec";
+function tellMor(id) {
+  try { fetch(MAIL_HOOK, { method: "POST", mode: "no-cors", headers: { "Content-Type": "text/plain" }, body: JSON.stringify({ id }), keepalive: true }).catch(() => {}); } catch (e) {}
+}
 const QKEYS = ["uid", "name", "email", "group", "kind", "about", "line", "where", "link", "mine", "q", "created", "status", "seen", "text", "p", "k"];
 let myQs = null, allQs = null, qLoaded = 0, qTried = 0, qFail = null, groupNames = {};
 fetch("data/groups/index.json").then((r) => r.json()).then((d) => { (d.groups || []).forEach((g) => { groupNames[g.id] = g.name; }); }).catch(() => {});
@@ -306,6 +312,7 @@ const sdq = {
       created: Date.now(), status: "open", seen: true };
     for (const k of QKEYS) if (!(k in d)) d[k] = data[k] == null ? "" : data[k];
     const ref = await addDoc(collection(db, "questions"), d);
+    tellMor(ref.id);
     if (myQs) myQs.unshift({ id: ref.id, ...d }); else myQs = [{ id: ref.id, ...d }];
     if (allQs) allQs.unshift({ id: ref.id, ...d });   // Mor trying it out sees it on his page too
     qEvent();
