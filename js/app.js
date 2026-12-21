@@ -1179,10 +1179,11 @@
     state.fitWords = fitWords; addEventListener("resize", fitWords);
     box.addEventListener("click", (e) => {
       const b = e.target.closest(".w");
-      if (b) { openWord(t, b, notes); return; }
+      if (b) { if (!teacherClicks()) openWord(t, b, notes); return; }
       const n = e.target.closest(".nmark");
       if (n) { togglePop(n); }
     });
+    wireWordClicks(box, (b) => openWord(t, b, notes));
     box.addEventListener("keydown", (e) => {   // words are inline spans (so lines wrap naturally): Enter / Space open them
       const b = e.target.closest(".w");
       if (b && (e.key === "Enter" || e.key === " ")) { e.preventDefault(); openWord(t, b, notes); }
@@ -1288,6 +1289,19 @@
   }
 
   /* word sheet */
+  // Mor marks part of a word with the mouse while explaining on a shared screen: for him (on a
+  // computer) one click leaves the word alone and a double click opens the panel. Students keep one click.
+  const teacherClicks = () => { const a = window.sdAcct; return !!(a && a.q && a.q.isMor && a.q.isMor())
+    && matchMedia("(hover: hover) and (pointer: fine)").matches; };
+  function wireWordClicks(el, open) {
+    el.addEventListener("dblclick", (e) => {
+      const b = e.target.closest(".w"); if (!b || !teacherClicks()) return;
+      const sel = getSelection(); if (sel) sel.removeAllRanges();
+      open(b);
+    });
+    // no whole-word selection on the double click itself, so the word is shown as opened, not as selected
+    el.addEventListener("mousedown", (e) => { if (e.detail > 1 && e.target.closest(".w") && teacherClicks()) e.preventDefault(); });
+  }
   function openWord(t, btn, notes) {
     document.querySelectorAll(".w.on").forEach((x) => x.classList.remove("on"));
     btn.classList.add("on");
@@ -1825,7 +1839,8 @@
     const ql = $("#main .q-line");
     if (ql && s.shown && k.toks) {
       const open = async (b) => { const t = await load(`library/${k.text}.json`); openWord(t, b, (g.notes || {})[k.text] || []); };
-      ql.addEventListener("click", (e) => { const b = e.target.closest(".w"); if (b) open(b); });
+      ql.addEventListener("click", (e) => { const b = e.target.closest(".w"); if (b && !teacherClicks()) open(b); });
+      wireWordClicks(ql, open);
       ql.addEventListener("keydown", (e) => { const b = e.target.closest(".w"); if (b && (e.key === "Enter" || e.key === " ")) { e.preventDefault(); open(b); } });
     }
     $("#main").querySelectorAll("[data-g]").forEach((b) => b.onclick = () => grade(deck, +b.dataset.g));
@@ -2519,6 +2534,7 @@
   // word panel: a tap anywhere outside it closes it (a tap on another word just switches)
   document.addEventListener("click", (e) => {
     if ($("#sheet").hidden) return;
+    if (teacherClicks() && !getSelection().isCollapsed) return;   // Mor marking part of a word keeps the panel
     if (!e.target.isConnected || e.target.closest("#sheet, .w, #gmodal, .gmodal, #pop, .nmark, .mq-boxask, #askCard")) return;
     closeSheet();
   });
