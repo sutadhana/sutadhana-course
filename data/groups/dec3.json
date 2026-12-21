@@ -1735,15 +1735,518 @@
      "parse": true
     }
    ]
+  },
+  {
+   "n": 6,
+   "date": "2026-12-21",
+   "title": "Into the locative",
+   "published": true,
+   "recording": "",
+   "items": [
+    {
+     "grammar": "practicing-cases",
+     "label": "Practicing the Cases: dative & genitive, sentences 11⁠–⁠17"
+    },
+    {
+     "grammar": "cases",
+     "label": "The Case System: the locative"
+    },
+    {
+     "grammar": "practicing-cases",
+     "label": "Practicing the Cases: locative, sentences 1⁠–⁠5"
+    }
+   ],
+   "next": "",
+   "review": [
+    {
+     "lemma": "dīgha",
+     "meaning": "long",
+     "form": "dīgho",
+     "label": "adjective · masculine nominative singular",
+     "line": "dīgho bālānaṃ saṃsāro.",
+     "ctx": "long",
+     "ref": "Practicing the Cases",
+     "parse": true
+    },
+    {
+     "lemma": "bāla",
+     "meaning": "fool; immature person",
+     "form": "bālānaṃ",
+     "label": "masculine noun · genitive plural",
+     "line": "dīgho bālānaṃ saṃsāro.",
+     "ctx": "of fools (whose)",
+     "ref": "Practicing the Cases",
+     "parse": true
+    },
+    {
+     "lemma": "saṃsāra",
+     "meaning": "saṃsāra",
+     "form": "saṃsāro",
+     "label": "masculine noun · nominative singular",
+     "line": "dīgho bālānaṃ saṃsāro.",
+     "ctx": "saṃsāra (the subject)",
+     "ref": "Practicing the Cases",
+     "parse": true
+    },
+    {
+     "lemma": "dukkha",
+     "meaning": "suffering; unsatisfactoriness",
+     "form": "dukkhaṃ",
+     "label": "neuter noun · accusative singular",
+     "line": "dukkhaṃ ca dukkhassa nirodhaṃ ca deseti.",
+     "ctx": "suffering (the object)",
+     "ref": "Practicing the Cases",
+     "parse": true
+    },
+    {
+     "lemma": "ca",
+     "meaning": "and",
+     "form": "ca",
+     "label": "indeclinable",
+     "line": "dukkhaṃ ca dukkhassa nirodhaṃ ca deseti.",
+     "ctx": "and … and",
+     "ref": "Practicing the Cases"
+    },
+    {
+     "lemma": "dukkha",
+     "meaning": "suffering; unsatisfactoriness",
+     "form": "dukkhassa",
+     "label": "neuter noun · genitive singular",
+     "line": "dukkhaṃ ca dukkhassa nirodhaṃ ca deseti.",
+     "ctx": "of suffering (whose)",
+     "ref": "Practicing the Cases",
+     "parse": true
+    },
+    {
+     "lemma": "nirodha",
+     "meaning": "cessation",
+     "form": "nirodhaṃ",
+     "label": "masculine noun · accusative singular",
+     "line": "dukkhaṃ ca dukkhassa nirodhaṃ ca deseti.",
+     "ctx": "the cessation (the object)",
+     "ref": "Practicing the Cases",
+     "parse": true
+    },
+    {
+     "lemma": "deseti",
+     "meaning": "teaches",
+     "form": "deseti",
+     "label": "verb · present, 3rd person singular",
+     "line": "dukkhaṃ ca dukkhassa nirodhaṃ ca deseti.",
+     "ctx": "teaches",
+     "ref": "Practicing the Cases",
+     "parse": true
+    },
+    {
+     "lemma": "atthi",
+     "meaning": "there is/are",
+     "form": "atthi",
+     "label": "verb · present, 3rd person singular",
+     "line": "atthi maggo dukkhassa samatikkamāya.",
+     "ctx": "there is",
+     "ref": "Practicing the Cases",
+     "parse": true
+    },
+    {
+     "lemma": "magga",
+     "meaning": "path",
+     "form": "maggo",
+     "label": "masculine noun · nominative singular",
+     "line": "atthi maggo dukkhassa samatikkamāya.",
+     "ctx": "a path (the subject)",
+     "ref": "Practicing the Cases",
+     "parse": true
+    },
+    {
+     "lemma": "dukkha",
+     "meaning": "suffering; unsatisfactoriness",
+     "form": "dukkhassa",
+     "label": "neuter noun · genitive singular",
+     "line": "atthi maggo dukkhassa samatikkamāya.",
+     "ctx": "of suffering (whose)",
+     "ref": "Practicing the Cases",
+     "parse": true
+    },
+    {
+     "lemma": "samatikkama",
+     "meaning": "transcending; going beyond",
+     "form": "samatikkamāya",
+     "label": "masculine noun · dative singular",
+     "line": "atthi maggo dukkhassa samatikkamāya.",
+     "ctx": "for the going beyond (the purpose)",
+     "ref": "Practicing the Cases",
+     "parse": true
+    },
+    {
+     "lemma": "atthi",
+     "meaning": "there is/are",
+     "form": "atthi",
+     "label": "verb · present, 3rd person singular",
+     "line": "atthi maggo sattānaṃ vimokkhāya.",
+     "ctx": "there is",
+     "ref": "Practicing the Cases",
+     "parse": true
+    },
+    {
+     "lemma": "magga",
+     "meaning": "path",
+     "form": "maggo",
+     "label": "masculine noun · nominative singular",
+     "line": "atthi maggo sattānaṃ vimokkhāya.",
+     "ctx": "a path (the subject)",
+     "ref": "Practicing the Cases",
+     "parse": true
+    },
+    {
+     "lemma": "satta",
+     "meaning": "a living being",
+     "form": "sattānaṃ",
+     "label": "masculine noun · genitive plural",
+     "line": "atthi maggo sattānaṃ vimokkhāya.",
+     "ctx": "of beings (whose)",
+     "ref": "Practicing the Cases",
+     "parse": true
+    },
+    {
+     "lemma": "vimokkha",
+     "meaning": "liberation",
+     "form": "vimokkhāya",
+     "label": "masculine noun · dative singular",
+     "line": "atthi maggo sattānaṃ vimokkhāya.",
+     "ctx": "for the liberation (the purpose)",
+     "ref": "Practicing the Cases",
+     "parse": true
+    },
+    {
+     "lemma": "paṇḍita",
+     "meaning": "a wise one",
+     "form": "paṇḍitānaṃ",
+     "label": "masculine noun · genitive plural",
+     "line": "paṇḍitānaṃ saṃyogā n’atthi.",
+     "ctx": "of the wise / for the wise",
+     "ref": "Practicing the Cases",
+     "parse": true
+    },
+    {
+     "lemma": "saṃyoga",
+     "meaning": "fetter; bondage",
+     "form": "saṃyogā",
+     "label": "masculine noun · nominative plural",
+     "line": "paṇḍitānaṃ saṃyogā n’atthi.",
+     "ctx": "fetters (the subject)",
+     "ref": "Practicing the Cases",
+     "parse": true
+    },
+    {
+     "lemma": "natthi",
+     "meaning": "there is/are no",
+     "form": "n’atthi",
+     "label": "verb · present, 3rd person singular (na + atthi)",
+     "line": "paṇḍitānaṃ saṃyogā n’atthi.",
+     "ctx": "there are no",
+     "ref": "Practicing the Cases",
+     "parse": true
+    },
+    {
+     "lemma": "buddha",
+     "meaning": "the Buddha, the Awakened One",
+     "form": "Buddhassa",
+     "label": "masculine noun · genitive singular",
+     "line": "Buddhassa sāvakā dhammaṃ suṇanti.",
+     "ctx": "of the Buddha (whose)",
+     "ref": "Practicing the Cases",
+     "parse": true
+    },
+    {
+     "lemma": "sāvaka",
+     "meaning": "disciple",
+     "form": "sāvakā",
+     "label": "masculine noun · nominative plural",
+     "line": "Buddhassa sāvakā dhammaṃ suṇanti.",
+     "ctx": "disciples (the subject)",
+     "ref": "Practicing the Cases",
+     "parse": true
+    },
+    {
+     "lemma": "dhamma",
+     "meaning": "dhamma",
+     "form": "dhammaṃ",
+     "label": "masculine noun · accusative singular",
+     "line": "Buddhassa sāvakā dhammaṃ suṇanti.",
+     "ctx": "the Dhamma (the object)",
+     "ref": "Practicing the Cases",
+     "parse": true
+    },
+    {
+     "lemma": "suṇāti",
+     "meaning": "hears",
+     "form": "suṇanti",
+     "label": "verb · present, 3rd person plural",
+     "line": "Buddhassa sāvakā dhammaṃ suṇanti.",
+     "ctx": "hear",
+     "ref": "Practicing the Cases",
+     "parse": true
+    },
+    {
+     "lemma": "so",
+     "meaning": "he",
+     "form": "so",
+     "label": "pronoun · masculine nominative singular",
+     "line": "so lokassa hitāya sukhāya dhammaṃ deseti.",
+     "ctx": "he (the subject)",
+     "ref": "Practicing the Cases"
+    },
+    {
+     "lemma": "loka",
+     "meaning": "world",
+     "form": "lokassa",
+     "label": "masculine noun · genitive singular",
+     "line": "so lokassa hitāya sukhāya dhammaṃ deseti.",
+     "ctx": "of the world (whose)",
+     "ref": "Practicing the Cases",
+     "parse": true
+    },
+    {
+     "lemma": "hita",
+     "meaning": "benefit; welfare",
+     "form": "hitāya",
+     "label": "neuter noun · dative singular",
+     "line": "so lokassa hitāya sukhāya dhammaṃ deseti.",
+     "ctx": "for the benefit (the purpose)",
+     "ref": "Practicing the Cases",
+     "parse": true
+    },
+    {
+     "lemma": "sukha",
+     "meaning": "pleasure; happiness",
+     "form": "sukhāya",
+     "label": "neuter noun · dative singular",
+     "line": "so lokassa hitāya sukhāya dhammaṃ deseti.",
+     "ctx": "for the happiness (the purpose)",
+     "ref": "Practicing the Cases",
+     "parse": true
+    },
+    {
+     "lemma": "dhamma",
+     "meaning": "dhamma",
+     "form": "dhammaṃ",
+     "label": "masculine noun · accusative singular",
+     "line": "so lokassa hitāya sukhāya dhammaṃ deseti.",
+     "ctx": "the Dhamma (the object)",
+     "ref": "Practicing the Cases",
+     "parse": true
+    },
+    {
+     "lemma": "deseti",
+     "meaning": "teaches",
+     "form": "deseti",
+     "label": "verb · present, 3rd person singular",
+     "line": "so lokassa hitāya sukhāya dhammaṃ deseti.",
+     "ctx": "teaches",
+     "ref": "Practicing the Cases",
+     "parse": true
+    },
+    {
+     "lemma": "bhagavant",
+     "meaning": "the Blessed One",
+     "form": "Bhagavā",
+     "label": "masculine noun · nominative singular",
+     "line": "Bhagavā Jeta-vane viharati, Anāthapiṇḍikassa ārāme.",
+     "ctx": "the Blessed One (the subject)",
+     "ref": "Practicing the Cases",
+     "parse": true
+    },
+    {
+     "lemma": "jetavana",
+     "meaning": "Jeta’s grove",
+     "form": "Jeta-vane",
+     "label": "masculine noun · locative singular",
+     "line": "Bhagavā Jeta-vane viharati, Anāthapiṇḍikassa ārāme.",
+     "ctx": "in Jeta’s grove (the place)",
+     "ref": "Practicing the Cases",
+     "parse": true
+    },
+    {
+     "lemma": "viharati",
+     "meaning": "dwells; lives",
+     "form": "viharati",
+     "label": "verb · present, 3rd person singular",
+     "line": "Bhagavā Jeta-vane viharati, Anāthapiṇḍikassa ārāme.",
+     "ctx": "dwells",
+     "ref": "Practicing the Cases",
+     "parse": true
+    },
+    {
+     "lemma": "anāthapiṇḍika",
+     "meaning": "Anāthapiṇḍika, a lay supporter of the Buddha",
+     "form": "Anāthapiṇḍikassa",
+     "label": "masculine noun · genitive singular",
+     "line": "Bhagavā Jeta-vane viharati, Anāthapiṇḍikassa ārāme.",
+     "ctx": "Anāthapiṇḍika’s (whose)",
+     "ref": "Practicing the Cases",
+     "parse": true
+    },
+    {
+     "lemma": "ārāma",
+     "meaning": "park; monastery",
+     "form": "ārāme",
+     "label": "masculine noun · locative singular",
+     "line": "Bhagavā Jeta-vane viharati, Anāthapiṇḍikassa ārāme.",
+     "ctx": "in the park (the place)",
+     "ref": "Practicing the Cases",
+     "parse": true
+    },
+    {
+     "lemma": "sāvaka",
+     "meaning": "disciple",
+     "form": "sāvako",
+     "label": "masculine noun · nominative singular",
+     "line": "sāvako Buddhassa sāsane abhinandati.",
+     "ctx": "a disciple (the subject)",
+     "ref": "Practicing the Cases",
+     "parse": true
+    },
+    {
+     "lemma": "buddha",
+     "meaning": "the Buddha, the Awakened One",
+     "form": "Buddhassa",
+     "label": "masculine noun · genitive singular",
+     "line": "sāvako Buddhassa sāsane abhinandati.",
+     "ctx": "of the Buddha (whose)",
+     "ref": "Practicing the Cases",
+     "parse": true
+    },
+    {
+     "lemma": "sāsana",
+     "meaning": "teaching",
+     "form": "sāsane",
+     "label": "neuter noun · locative singular",
+     "line": "sāvako Buddhassa sāsane abhinandati.",
+     "ctx": "in the teaching (reference)",
+     "ref": "Practicing the Cases",
+     "parse": true
+    },
+    {
+     "lemma": "abhinandati",
+     "meaning": "delights; finds pleasure",
+     "form": "abhinandati",
+     "label": "verb · present, 3rd person singular",
+     "line": "sāvako Buddhassa sāsane abhinandati.",
+     "ctx": "delights",
+     "ref": "Practicing the Cases",
+     "parse": true
+    },
+    {
+     "lemma": "te",
+     "meaning": "they (masculine)",
+     "form": "te",
+     "label": "pronoun · masculine nominative plural",
+     "line": "te dhammasmiṃ anumodanti.",
+     "ctx": "they (the subject)",
+     "ref": "Practicing the Cases"
+    },
+    {
+     "lemma": "dhamma",
+     "meaning": "dhamma",
+     "form": "dhammasmiṃ",
+     "label": "masculine noun · locative singular",
+     "line": "te dhammasmiṃ anumodanti.",
+     "ctx": "in the Dhamma (reference)",
+     "ref": "Practicing the Cases",
+     "parse": true
+    },
+    {
+     "lemma": "anumodati",
+     "meaning": "rejoices; appreciates",
+     "form": "anumodanti",
+     "label": "verb · present, 3rd person plural",
+     "line": "te dhammasmiṃ anumodanti.",
+     "ctx": "rejoice",
+     "ref": "Practicing the Cases",
+     "parse": true
+    },
+    {
+     "lemma": "sā",
+     "meaning": "she",
+     "form": "sā",
+     "label": "pronoun · feminine nominative singular",
+     "line": "sā kusalesu dhammesu saṇṭhahati.",
+     "ctx": "she (the subject)",
+     "ref": "Practicing the Cases"
+    },
+    {
+     "lemma": "kusala",
+     "meaning": "wholesome",
+     "form": "kusalesu",
+     "label": "adjective · masculine locative plural",
+     "line": "sā kusalesu dhammesu saṇṭhahati.",
+     "ctx": "in wholesome (qualities)",
+     "ref": "Practicing the Cases",
+     "parse": true
+    },
+    {
+     "lemma": "dhamma",
+     "meaning": "dhamma",
+     "form": "dhammesu",
+     "label": "masculine noun · locative plural",
+     "line": "sā kusalesu dhammesu saṇṭhahati.",
+     "ctx": "in (wholesome) qualities (the place)",
+     "ref": "Practicing the Cases",
+     "parse": true
+    },
+    {
+     "lemma": "saṇṭhahati",
+     "meaning": "is established",
+     "form": "saṇṭhahati",
+     "label": "verb · present, 3rd person singular",
+     "line": "sā kusalesu dhammesu saṇṭhahati.",
+     "ctx": "is established",
+     "ref": "Practicing the Cases",
+     "parse": true
+    },
+    {
+     "lemma": "saṅgha",
+     "meaning": "community of monastics; the Saṅgha",
+     "form": "saṅghena",
+     "label": "masculine noun · instrumental singular",
+     "line": "saṅghena vihāre viharāmi.",
+     "ctx": "with the Saṅgha (together with)",
+     "ref": "Practicing the Cases",
+     "parse": true
+    },
+    {
+     "lemma": "vihāra",
+     "meaning": "monastery",
+     "form": "vihāre",
+     "label": "masculine noun · locative singular",
+     "line": "saṅghena vihāre viharāmi.",
+     "ctx": "in the monastery (the place)",
+     "ref": "Practicing the Cases",
+     "parse": true
+    },
+    {
+     "lemma": "viharati",
+     "meaning": "dwells; lives",
+     "form": "viharāmi",
+     "label": "verb · present, 1st person singular",
+     "line": "saṅghena vihāre viharāmi.",
+     "ctx": "I dwell",
+     "ref": "Practicing the Cases",
+     "parse": true
+    }
+   ]
   }
  ],
  "notes": {},
  "next": {
-  "n": 6,
+  "n": 7,
   "items": [
    {
     "grammar": "practicing-cases",
-    "label": "Practicing the Cases: dative & genitive, sentences 11⁠–⁠17"
+    "label": "Practicing the Cases: locative, sentences 6⁠–⁠17"
+   },
+   {
+    "text": "ncrp-1-1-1"
    }
   ]
  },
