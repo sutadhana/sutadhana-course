@@ -1299,8 +1299,14 @@
       const sel = getSelection(); if (sel) sel.removeAllRanges();
       open(b);
     });
-    // no whole-word selection on the double click itself, so the word is shown as opened, not as selected
-    el.addEventListener("mousedown", (e) => { if (e.detail > 1 && e.target.closest(".w") && teacherClicks()) e.preventDefault(); });
+    el.addEventListener("mousedown", (e) => {
+      const b = e.target.closest(".w"); if (!b || !teacherClicks()) return;
+      // no whole-word selection on the double click itself, so the word is shown as opened, not as selected
+      if (e.detail > 1) { e.preventDefault(); return; }
+      // a word that can take focus can't be marked with the mouse: let go of that while the button is down
+      b.removeAttribute("tabindex");
+      addEventListener("mouseup", () => setTimeout(() => b.setAttribute("tabindex", "0")), { once: true });
+    });
   }
   function openWord(t, btn, notes) {
     document.querySelectorAll(".w.on").forEach((x) => x.classList.remove("on"));
