@@ -229,6 +229,8 @@ function tellMor(id) {
 const QKEYS = ["uid", "name", "email", "group", "kind", "about", "line", "where", "link", "mine", "q", "created", "status", "seen", "text", "p", "k"];
 let myQs = null, allQs = null, qLoaded = 0, qTried = 0, qFail = null, groupNames = {};
 fetch("data/groups/index.json").then((r) => r.json()).then((d) => { (d.groups || []).forEach((g) => { groupNames[g.id] = g.name; }); }).catch(() => {});
+let notePages = {};   // groups with only a notes page (not on the platform), for the teacher's list
+fetch("data/notes.json", { cache: "no-cache" }).then((r) => r.json()).then((d) => { notePages = d.pages || {}; }).catch(() => {});
 const qEvent = () => { refreshButton(); dispatchEvent(new Event("sdq")); };
 const qDot = () => isMor() ? !!(allQs && allQs.some((q) => q.status === "open"))
   : !!(myQs && myQs.some((q) => q.seen === false && q.status !== "open"));
@@ -268,7 +270,8 @@ function morQsHtml() {
     const n = (allQs || []).filter((q) => q.group === g && q.status === "open").length;
     return `<li><a href="#/${esc(g)}/teacher" data-go="1">${esc(groupNames[g] || g)}</a>${n ? ` <span class="mq-n">${n} new</span>` : ""}</li>`;
   }).join("");
-  return `<p class="mq-acc">Your students’ questions are on each group’s page:</p><ul class="mq-groups">${rows}</ul>`;
+  const extra = Object.entries(notePages).filter(([id]) => !gs.includes(id)).map(([id, name]) => `<li><a href="#/notes/${esc(id)}" data-go="1">${esc(name)}</a></li>`).join("");
+  return `<p class="mq-acc">Your students’ questions and your notes are on each group’s page:</p><ul class="mq-groups">${rows}${extra}</ul>`;
 }
 function wireQs(body) {
   body.querySelectorAll("[data-go]").forEach((a) => a.addEventListener("click", () => closeWin()));

@@ -1000,6 +1000,10 @@ html.ptr-on, html.ptr-on body{overscroll-behavior-y:contain}
 .mq-groups a{font-weight:700}
 /* Mor's page */
 .mq-qsec{padding:16px 18px}
+.tn{border-top:1px solid var(--line);padding:12px 0 4px}
+.tn-meta{color:var(--muted);font-size:.85rem}
+.tn-t{font-size:1.1rem;margin:4px 0 6px}
+.tn-b p{margin:0 0 8px;line-height:1.6;text-wrap:pretty}
 .mq-qh{display:flex;justify-content:space-between;align-items:center;margin-bottom:6px}
 .mq-qh .pc-h{font-size:1.25rem;margin:0}
 .mq-n{display:inline-block;margin-left:8px;font-size:.8rem;font-weight:400;background:var(--copper);color:#fff;border-radius:999px;padding:1px 9px;vertical-align:3px}

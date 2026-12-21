@@ -2337,10 +2337,10 @@
       const log = parse(d.data[pre + ":log"]?.v, []);
       students.push({ cards, log });
     }
-    const QS = `<div id="tQs"></div>`;
+    const QS = `<div id="tQs"></div><div id="tNotes"></div>`;
     if (!students.length) {
       $("#main").innerHTML = `${top}${QS}<div class="notice">No signed-in students in this group yet. Their progress shows here once they sign in on the platform.</div>`;
-      paintQuestions(g, acct, true);
+      paintQuestions(g, acct, true); paintNotes(g.id);
       return;
     }
     // this week
@@ -2387,7 +2387,7 @@
       ${forms.length ? `<section class="pcard t-sec"><div class="pc-h">Forms the group finds hard</div><div class="hws">${forms.map(formRow).join("")}</div></section>` : ""}
       <p class="muted" style="font-size:.88rem">Only students who signed in on the platform are counted. Updated ${new Date().toLocaleTimeString([], { hour: "numeric", minute: "2-digit" })} · <button class="linkbtn" id="tRefresh" type="button" style="min-height:0;padding:0">Refresh</button></p>`;
     $("#tRefresh").onclick = () => viewTeacher();
-    paintQuestions(g, acct, true);
+    paintQuestions(g, acct, true); paintNotes(g.id);
     const cp = $("#tCopy");
     if (cp) cp.onclick = async () => {
       const txt = words.map((h) => `${h.id.slice(2)} – ${(info.get(h.id) || {}).meaning || ""}`).join("\n");
@@ -2395,6 +2395,45 @@
     };
   }
   addEventListener("sdauth", () => { if (/\/teacher(\?|$)/.test(location.hash)) viewTeacher(); });
+
+  /* Mor's notes for a group, below the questions: points from the after-class reports that he may bring to the
+     next class (data/notes.json, written by Claude; plain wording, safe to show on a shared screen).
+     _word_ marks Pāḷi; a blank line starts a new paragraph.  Pages for groups that are not on the platform
+     (the Pariyatti group) open at #/notes/<id>. */
+  const noteHtml = (t) => esc(t).split(/\n\s*\n/).map((p) => `<p>${p.trim().replace(/ (\S+)$/, "\u00a0$1").replace(/_([^_]+)_/g, '<i lang="pi">$1</i>').replace(/\n/g, "<br>")}</p>`).join("");
+  async function paintNotes(id) {
+    const box = $("#tNotes"); if (!box) return;
+    let list = [];
+    try { list = ((await load("notes.json")).notes || {})[id] || []; } catch (e) { /* no notes file yet */ }
+    if (!$("#tNotes")) return;
+    const fmt = (d) => { try { return new Date(d + "T12:00:00").toLocaleDateString([], { day: "numeric", month: "short", year: "numeric" }); } catch (e) { return d; } };
+    const sorted = [...list].sort((a, b) => (b.date || "").localeCompare(a.date || ""));
+    box.innerHTML = `<section class="pcard t-sec mq-qsec tn-sec"><div class="mq-qh"><div class="pc-h">Notes</div></div>
+      ${sorted.length ? sorted.map((n) => `<article class="tn">
+        <div class="tn-meta">${n.lesson ? `Lesson ${esc(String(n.lesson))} · ` : ""}${esc(fmt(n.date || ""))}</div>
+        ${n.title ? `<h3 class="tn-t">${esc(n.title)}</h3>` : ""}<div class="tn-b">${noteHtml(n.text || "")}</div></article>`).join("")
+        : `<p class="muted" style="margin:4px 0 0">No notes yet.</p>`}</section>`;
+  }
+  async function viewNotesPage(id) {
+    header("", 0);
+    let names = {};
+    try { names = (await load("notes.json")).pages || {}; } catch (e) {}
+    const name = names[id] || id;
+    document.title = `Sutadhana · ${name}`;
+    const top = `<div class="head"><h1 class="vh">${esc(name)}</h1><p class="sub" style="margin:0">Notes for the next classes.</p></div>`;
+    $("#main").innerHTML = `${top}<p class="loading">Loading…</p>`;
+    const acct = await acctReady();
+    const me = acct && acct.user();
+    if (!me) {
+      $("#main").innerHTML = `${top}<div class="notice">Please sign in with your own account to see this page.</div>${acct ? `<p><button class="btn primary" id="tSign" type="button">Sign in</button></p>` : ""}`;
+      if (acct) $("#tSign").onclick = () => acct.signIn();
+      return;
+    }
+    if (!(acct.q && acct.q.isMor && acct.q.isMor())) { $("#main").innerHTML = `${top}<div class="notice">This page is only for the teacher.</div>`; return; }
+    $("#main").innerHTML = `${top}<div id="tNotes"></div>`;
+    paintNotes(id);
+  }
+  addEventListener("sdauth", () => { if (/^#\/notes\//.test(location.hash)) viewNotesPage(location.hash.split("/")[2]); });
 
   /* the students' questions, on top of Mor's page. The small circle at the top right hides the names
      (for sharing the screen in class); it has no words on it, so nothing on the shared screen says so. */
@@ -2517,6 +2556,8 @@
       const idx = await load("groups/index.json");
       state.dataVersion = idx.version || "";
       if (!GRAMMAR_IDS) { try { const gs = (await load("grammar/index.json")).sections; GRAMMAR_IDS = new Set(gs.map((x) => x.id)); gs.forEach((x) => { GRAMMAR_TITLES[x.id] = x.title; }); } catch (e) { GRAMMAR_IDS = new Set(); } }
+      // Mor's notes for a group that is not on the platform (#/notes/pariyatti)
+      if (parts[0] === "notes" && /^[a-z0-9-]+$/.test(parts[1] || "")) { setManifest(null); await openGroup(); await viewNotesPage(parts[1]); footer(); return; }
       // no group in the address: the open page (#/, #/library, #/review …)
       const isGroup = parts.length && idx.groups.some((x) => x.id === parts[0]);
       if (!isGroup && parts.length && !OPEN_VIEWS.has(parts[0])) { setManifest(null); await openGroup(); await viewHome(idx, true); footer(); return; }
