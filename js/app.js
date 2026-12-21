@@ -1322,7 +1322,8 @@
       <div class="grab" aria-hidden="true"></div>
       <div class="s-head"><div style="flex:1;min-width:0">
           <div class="s-word" lang="pi">${esc(btn.textContent)}</div>
-          ${w.lemma && w.lemma.toLowerCase() !== btn.textContent.toLowerCase() ? `<div class="s-lemma">from <b lang="pi">${esc(w.lemma)}</b></div>` : ""}</div>
+          ${w.lemma && w.lemma.toLowerCase() !== btn.textContent.toLowerCase() ? `<div class="s-lemma">from <b lang="pi">${esc(w.lemma)}</b></div>` : ""}
+          <div class="s-dpd" id="sDpd"></div></div>
         <span class="s-size" role="group" aria-label="Panel text size"><button class="icon" data-ssize="-1" aria-label="Smaller text">A−</button><button class="icon" data-ssize="1" aria-label="Larger text">A+</button></span>
         <button class="icon" id="sheetClose" aria-label="Close">×</button></div>
       <div class="rows">
@@ -1335,14 +1336,13 @@
       ${w.note ? `<p class="note">${esc(w.note)}</p>` : ""}
       ${wn ? `<p class="tnote"><span class="lbl">Mor’s note</span>${esc(wn.text)}</p>` : ""}
       ${wordQa(t, btn)}
-      ${w.more?.length ? `<details class="more"><summary>Other meanings in the dictionary</summary><ul>${w.more.map((m) => `<li>${esc(m)}</li>`).join("")}</ul></details>` : ""}
-      <div class="ext">
-        <a href="https://www.dpdict.net/?q=${encodeURIComponent(w.lemma && !w.lemma.includes("+") ? (w.q || w.lemma) : btn.textContent.toLowerCase().replace(/[’'-]/g, ""))}" target="_blank" rel="noopener">Full dictionary entry ↗</a>
+      <div class="ext"><span id="dpdWeb"></span>
         ${askable() ? `<button class="linkbtn mq-link" id="askWord" type="button">${Q_IC}<span>Ask about this word</span></button>` : ""}
       </div>
       <div id="alsoIn"></div>
       ${deckLine ? `<div class="deckline">${deckLine}</div>` : ""}`;
     alsoFoundIn(t, w);
+    dpdLink(dpdKey(w, btn.textContent));
     const sh = $("#sheet");
     sh.classList.remove("asking");
     sh.hidden = false; document.body.classList.add("sheet-open");
@@ -1386,6 +1386,93 @@
         : `<details class="also"><summary>${head}</summary><ul>${links}</ul></details>`;
     }).join("");
     box.innerHTML = rows;
+  }
+
+  /* ---------------- the Digital Pāḷi Dictionary, inside the platform ----------------
+     data/dpd/ (made by tools/build_dpd.py for every word in the texts): index.json maps the word the
+     panel looks up to its DPD headword ids; h/<id>.json is one entry, rendered with DPD's own website
+     templates; t/<hash>.html is a big table shared by many entries (word families, sets …), loaded when
+     its panel is opened.  The entries sit in a shadow root with DPD's own styles (css/dpd.css), so they
+     look as they do on dpdict.net and touch nothing else on the page. */
+  let DPD_IDX = null;
+  const dpdIndex = () => DPD_IDX ? Promise.resolve(DPD_IDX) : load("dpd/index.json").then((x) => (DPD_IDX = x)).catch(() => ({}));
+  // the word the panel looks up (the same word the website link used)
+  const dpdKey = (w, form) => (w.lemma && !w.lemma.includes("+") ? (w.q || w.lemma) : form.toLowerCase().replace(/[’'-]/g, "")).normalize("NFC");
+  const dpdWeb = (key) => `https://www.dpdict.net/?q=${encodeURIComponent(key)}`;
+  const textCache = {};
+  const loadText = (p) => textCache[p] || (textCache[p] = fetch(`data/${p}?v=${VERSION}-${state.dataVersion || ""}`, { cache: "no-cache" })
+    .then((r) => { if (!r.ok) throw new Error(p); return r.text(); }).catch((e) => { delete textCache[p]; throw e; }));
+  async function dpdLink(key) {
+    const idx = await dpdIndex();
+    const box = $("#sDpd"), web = $("#dpdWeb");
+    if (!box || !web) return;
+    if (idx[key]) {
+      box.innerHTML = `<button class="linkbtn s-dpdbtn" type="button">Full dictionary entry</button>`;
+      box.firstChild.onclick = () => openDpd(key);
+    } else {
+      // a word the dictionary files don't hold: the website, as before
+      web.innerHTML = `<a href="${dpdWeb(key)}" target="_blank" rel="noopener">Full dictionary entry ↗</a>`;
+    }
+  }
+  async function openDpd(key) {
+    const ids = (await dpdIndex())[key];
+    if (!ids) { window.open(dpdWeb(key), "_blank", "noopener"); return; }
+    $("#gmBody").innerHTML = `<div class="eyebrow">Digital Pāḷi Dictionary</div><h2 id="gmTitle" lang="pi">${esc(key)}</h2>
+      <div class="dpd-host"></div>
+      <p class="gm-src dpd-credit">From the <a href="https://www.dpdict.net" target="_blank" rel="noopener">Digital Pāḷi Dictionary</a> by Bodhirasa Bhikkhu, <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/" target="_blank" rel="noopener">CC BY-NC-SA 4.0</a>. <a href="${dpdWeb(key)}" target="_blank" rel="noopener">Open on dpdict.net ↗</a></p>`;
+    const sr = $("#gmBody .dpd-host").attachShadow({ mode: "open" });
+    sr.innerHTML = `<link rel="stylesheet" href="css/dpd.css?v=1"><div class="dpd-page"><p>Loading…</p></div>`;
+    const page = sr.querySelector(".dpd-page");
+    page.addEventListener("click", (e) => dpdClick(e, sr));
+    const m = $("#gmodal"), box = $("#gmodal .gmodal-box");
+    m.hidden = false; document.body.classList.add("modal-open");
+    box.scrollTop = 0;
+    requestAnimationFrame(() => m.classList.add("show"));
+    $("#gmClose").focus({ preventScroll: true });
+    let entries;
+    try { entries = await Promise.all(ids.map((id) => load(`dpd/h/${id}.json`))); }
+    catch (e) { page.innerHTML = `<p>The entry didn’t load. Please check the connection, or <a href="${dpdWeb(key)}" target="_blank" rel="noopener">open it on dpdict.net</a>.</p>`; return; }
+    // as on the website: the summary of every headword, then each entry with its buttons
+    page.innerHTML = `<div class="summary-results"><h3 class="sum">Summary</h3>${entries.map((x) => x.s).join("")}<hr></div>`
+      + entries.map((x, i) => `<div class="dpd-entry" data-id="${ids[i]}">${x.h}</div>`).join("");
+    page.querySelectorAll("a[href]").forEach((a) => { if (!a.getAttribute("href").startsWith("#")) { a.target = "_blank"; a.rel = "noopener"; } });
+    page.querySelectorAll(".dpd-lazy").forEach((d) => { if (!d.closest(".hidden")) dpdFill(d.parentElement); });
+  }
+  function dpdClick(e, sr) {
+    const a = e.target.closest("a"); if (!a) return;
+    const tgt = a.getAttribute("data-target");
+    if (a.classList.contains("dpd-button") && tgt) {
+      e.preventDefault();
+      const el = sr.getElementById(tgt); if (!el) return;
+      const open = !el.classList.toggle("hidden");
+      const b = a.classList.contains("close") ? sr.querySelector(`a.dpd-button[data-target="${CSS.escape(tgt)}"]`) : a;
+      if (b) b.classList.toggle("active", open);
+      if (open) { dpdFill(el); el.scrollIntoView({ block: "nearest", behavior: "smooth" }); }
+      return;
+    }
+    const href = a.getAttribute("href") || "";
+    if (href.startsWith("#")) {   // the summary's links and the "jump to" links of the word sets
+      e.preventDefault();
+      let id = href.slice(1); try { id = decodeURIComponent(id); } catch (x) { /* as written */ }
+      const el = sr.getElementById(id);
+      if (el) el.scrollIntoView({ block: "start", behavior: "smooth" });
+    }
+  }
+  // fill an opened panel: its shared tables, and the feedback links (one copy for all entries)
+  function dpdFill(el) {
+    el.querySelectorAll(".dpd-lazy[data-t]").forEach(async (d) => {
+      if (d.dataset.busy) return; d.dataset.busy = "1";
+      try { d.outerHTML = await loadText(`dpd/t/${d.dataset.t}.html`); }
+      catch (e) { delete d.dataset.busy; d.classList.add("failed"); d.textContent = "This table didn’t load. Close and open the button to try again."; }
+    });
+    el.querySelectorAll(".dpd-fb").forEach(async (fb) => {
+      const entry = fb.closest(".dpd-entry"), h = entry && entry.querySelector("h3.dpd");
+      if (!entry || fb.dataset.busy) return; fb.dataset.busy = "1";
+      try {
+        const t = await loadText("dpd/feedback.html");
+        fb.outerHTML = t.replaceAll("__ID__", entry.dataset.id).replaceAll("__LEMMA__", encodeURIComponent(h ? h.textContent.trim() : ""));
+      } catch (e) { delete fb.dataset.busy; }
+    });
   }
 
   function sheetScale() { try { const v = parseFloat(localStorage.getItem("sd:sheetscale")); return [0.85, 1, 1.15, 1.3, 1.5].includes(v) ? v : 1; } catch (e) { return 1; } }

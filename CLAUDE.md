@@ -37,6 +37,11 @@ and the `version` in `data/groups/index.json` when data changes.
   `tools/corrections.py`) holds the checked choices; check every new text's words the same way.
 - New texts in the library: `python3 tools/build_freq.py <dpd-db>/db/backup_tsv` (which words
   the review shows first, and the next lesson's key words).
+- New texts in the library, every time: `bash tools/dpd_setup.sh` (about 3 minutes) builds the
+  in-platform dictionary for every word in the texts: the "Full dictionary entry" link under the word
+  opens a pop-up with the word's Digital Pāḷi Dictionary entries, made with DPD's own website templates
+  and styles (`data/dpd/`, `css/dpd.css`; see `tools/build_dpd.py`). New words get their entries and
+  entries no longer used are removed. A word it can't find (it lists them) links to dpdict.net instead.
 - New group: `python3 tools/build_review_cal.py` (calendar files for the daily review reminder)
   and `python3 tools/build_manifests.py` (its own app manifest, so the app saved to a phone's
   home screen from the class page opens that class page).

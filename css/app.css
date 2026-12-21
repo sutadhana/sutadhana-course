@@ -168,9 +168,14 @@ details.earlier summary{cursor:pointer;color:var(--accent);padding:10px 2px;min-
 .note{background:var(--soft);border-radius:10px;padding:10px 12px;font-size:.93rem;margin:12px 0 0}
 .tnote{background:var(--mark);border-radius:10px;padding:10px 12px;font-size:.95rem;margin:12px 0 0}
 .tnote .lbl{display:block;margin-bottom:2px}
-details.more{margin-top:12px}
-details.more summary{cursor:pointer;color:var(--accent);padding:6px 0}
-details.more ul{margin:4px 0 0;padding-left:20px;font:1rem/1.6 var(--pali)}
+/* "Full dictionary entry": under the word, opens the dictionary pop-up */
+.s-dpd:empty{display:none}
+.s-dpd{margin-top:2px}
+.s-dpd .linkbtn{padding:4px 0;min-height:32px;font-size:1rem;text-decoration:underline;text-underline-offset:3px;text-decoration-thickness:1px}
+/* the dictionary pop-up: DPD's own entries (css/dpd.css, in a shadow root) */
+@font-face{font-family:"Inter DPD";src:url("../assets/fonts/inter-dpd.woff2") format("woff2");font-weight:400 700;font-display:swap}
+.dpd-host{margin:4px 0 0}
+.dpd-credit{margin-top:12px}
 .ext{display:flex;flex-wrap:wrap;gap:6px 18px;margin-top:14px}
 .deckline{margin-top:14px;padding-top:10px;border-top:1px solid var(--line);font-size:.88rem;color:var(--muted)}
 @media (max-width:520px){.pali{font-size:21px}.rows{grid-template-columns:1fr;gap:2px 0}.rows .lbl{margin-top:8px}}
