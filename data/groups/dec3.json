@@ -2364,21 +2364,343 @@
      "parse": true
     }
    ]
+  },
+  {
+   "n": 7,
+   "date": "2026-12-24",
+   "title": "The locative and Going for Refuge",
+   "published": true,
+   "items": [
+    {
+     "grammar": "practicing-cases",
+     "label": "Practicing the Cases: locative, sentences 9⁠–⁠17"
+    },
+    {
+     "text": "ncrp-1-1-1"
+    }
+   ],
+   "next": "",
+   "review": [
+    {
+     "lemma": "bhikkhunī",
+     "meaning": "nun",
+     "form": "bhikkhunī",
+     "label": "feminine noun · nominative singular",
+     "line": "bhikkhunī sattesu mettaṃ bhāveti.",
+     "ctx": "a nun (the subject)",
+     "ref": "Practicing the Cases",
+     "parse": true
+    },
+    {
+     "lemma": "satta",
+     "meaning": "a living being",
+     "form": "sattesu",
+     "label": "masculine noun · locative plural",
+     "line": "bhikkhunī sattesu mettaṃ bhāveti.",
+     "ctx": "towards beings (reference)",
+     "ref": "Practicing the Cases",
+     "parse": true
+    },
+    {
+     "lemma": "mettā",
+     "meaning": "loving-kindness; goodwill",
+     "form": "mettaṃ",
+     "label": "feminine noun · accusative singular",
+     "line": "bhikkhunī sattesu mettaṃ bhāveti.",
+     "ctx": "loving-kindness (the object)",
+     "ref": "Practicing the Cases",
+     "parse": true
+    },
+    {
+     "lemma": "bhāveti",
+     "meaning": "develops",
+     "form": "bhāveti",
+     "label": "verb · present, 3rd person singular",
+     "line": "bhikkhunī sattesu mettaṃ bhāveti.",
+     "ctx": "develops",
+     "ref": "Practicing the Cases",
+     "parse": true
+    },
+    {
+     "lemma": "tathāgata",
+     "meaning": "the Tathāgata, the one thus gone",
+     "form": "Tathāgato",
+     "label": "masculine noun · nominative singular",
+     "line": "Tathāgato, bhikkhave, loke uppajjati.",
+     "ctx": "the Tathāgata (the subject)",
+     "ref": "Practicing the Cases",
+     "parse": true
+    },
+    {
+     "lemma": "bhikkhu",
+     "meaning": "monk",
+     "form": "bhikkhave",
+     "label": "masculine noun · vocative plural",
+     "line": "Tathāgato, bhikkhave, loke uppajjati.",
+     "ctx": "monks! (addressing them)",
+     "ref": "Practicing the Cases",
+     "parse": true
+    },
+    {
+     "lemma": "loka",
+     "meaning": "world",
+     "form": "loke",
+     "label": "masculine noun · locative singular",
+     "line": "Tathāgato, bhikkhave, loke uppajjati.",
+     "ctx": "in the world (the place)",
+     "ref": "Practicing the Cases",
+     "parse": true
+    },
+    {
+     "lemma": "uppajjati",
+     "meaning": "arises",
+     "form": "uppajjati",
+     "label": "verb · present, 3rd person singular",
+     "line": "Tathāgato, bhikkhave, loke uppajjati.",
+     "ctx": "arises",
+     "ref": "Practicing the Cases",
+     "parse": true
+    },
+    {
+     "lemma": "sā",
+     "meaning": "she",
+     "form": "sā",
+     "label": "pronoun · feminine nominative singular",
+     "line": "sā anicce dukkhaṃ samanupassati.",
+     "ctx": "she (the subject)",
+     "ref": "Practicing the Cases"
+    },
+    {
+     "lemma": "anicca",
+     "meaning": "impermanent",
+     "form": "anicce",
+     "label": "adjective · neuter locative singular",
+     "line": "sā anicce dukkhaṃ samanupassati.",
+     "ctx": "in what is impermanent (reference)",
+     "ref": "Practicing the Cases",
+     "parse": true
+    },
+    {
+     "lemma": "dukkha",
+     "meaning": "suffering; unsatisfactoriness",
+     "form": "dukkhaṃ",
+     "label": "neuter noun · accusative singular",
+     "line": "sā anicce dukkhaṃ samanupassati.",
+     "ctx": "suffering (the object)",
+     "ref": "Practicing the Cases",
+     "parse": true
+    },
+    {
+     "lemma": "samanupassati",
+     "meaning": "perceives; recognizes",
+     "form": "samanupassati",
+     "label": "verb · present, 3rd person singular",
+     "line": "sā anicce dukkhaṃ samanupassati.",
+     "ctx": "perceives",
+     "ref": "Practicing the Cases",
+     "parse": true
+    },
+    {
+     "lemma": "tvaṃ",
+     "meaning": "you (one person)",
+     "form": "tvaṃ",
+     "label": "pronoun, 2nd person · nominative singular",
+     "line": "tvaṃ dukkhe anattaṃ samanupassasi.",
+     "ctx": "you (the subject)",
+     "ref": "Practicing the Cases"
+    },
+    {
+     "lemma": "dukkha",
+     "meaning": "suffering; unsatisfactoriness",
+     "form": "dukkhe",
+     "label": "neuter noun · locative singular",
+     "line": "tvaṃ dukkhe anattaṃ samanupassasi.",
+     "ctx": "in suffering (reference)",
+     "ref": "Practicing the Cases",
+     "parse": true
+    },
+    {
+     "lemma": "anatta",
+     "meaning": "non-self",
+     "form": "anattaṃ",
+     "label": "adjective · neuter accusative singular",
+     "line": "tvaṃ dukkhe anattaṃ samanupassasi.",
+     "ctx": "non-self (the object)",
+     "ref": "Practicing the Cases",
+     "parse": true
+    },
+    {
+     "lemma": "samanupassati",
+     "meaning": "perceives; recognizes",
+     "form": "samanupassasi",
+     "label": "verb · present, 2nd person singular",
+     "line": "tvaṃ dukkhe anattaṃ samanupassasi.",
+     "ctx": "you perceive",
+     "ref": "Practicing the Cases",
+     "parse": true
+    },
+    {
+     "lemma": "paṇḍita",
+     "meaning": "a wise one",
+     "form": "paṇḍito",
+     "label": "masculine noun · nominative singular",
+     "line": "paṇḍito saṅkhāresu nibbindati.",
+     "ctx": "a wise one (the subject)",
+     "ref": "Practicing the Cases",
+     "parse": true
+    },
+    {
+     "lemma": "saṅkhāra",
+     "meaning": "conditioned thing",
+     "form": "saṅkhāresu",
+     "label": "masculine noun · locative plural",
+     "line": "paṇḍito saṅkhāresu nibbindati.",
+     "ctx": "with conditioned things (reference)",
+     "ref": "Practicing the Cases",
+     "parse": true
+    },
+    {
+     "lemma": "nibbindati",
+     "meaning": "becomes disenchanted",
+     "form": "nibbindati",
+     "label": "verb · present, 3rd person singular",
+     "line": "paṇḍito saṅkhāresu nibbindati.",
+     "ctx": "becomes disenchanted",
+     "ref": "Practicing the Cases",
+     "parse": true
+    },
+    {
+     "lemma": "sāriputta",
+     "meaning": "Sāriputta, a chief disciple of the Buddha",
+     "form": "Sāriputto",
+     "label": "masculine noun · nominative singular",
+     "line": "Sāriputto rukkhassa mūle nisīdati.",
+     "ctx": "Sāriputta (the subject)",
+     "ref": "Practicing the Cases",
+     "parse": true
+    },
+    {
+     "lemma": "rukkha",
+     "meaning": "tree",
+     "form": "rukkhassa",
+     "label": "masculine noun · genitive singular",
+     "line": "Sāriputto rukkhassa mūle nisīdati.",
+     "ctx": "of a tree (whose)",
+     "ref": "Practicing the Cases",
+     "parse": true
+    },
+    {
+     "lemma": "mūla",
+     "meaning": "root; foot",
+     "form": "mūle",
+     "label": "neuter noun · locative singular",
+     "line": "Sāriputto rukkhassa mūle nisīdati.",
+     "ctx": "at the foot (the place)",
+     "ref": "Practicing the Cases",
+     "parse": true
+    },
+    {
+     "lemma": "nisīdati",
+     "meaning": "sits",
+     "form": "nisīdati",
+     "label": "verb · present, 3rd person singular",
+     "line": "Sāriputto rukkhassa mūle nisīdati.",
+     "ctx": "sits",
+     "ref": "Practicing the Cases",
+     "parse": true
+    },
+    {
+     "lemma": "tā",
+     "meaning": "they (feminine)",
+     "form": "tā",
+     "label": "pronoun · feminine nominative plural",
+     "line": "tā Tathāgate pasādaṃ paṭilabhanti.",
+     "ctx": "they (the subject)",
+     "ref": "Practicing the Cases"
+    },
+    {
+     "lemma": "tathāgata",
+     "meaning": "the Tathāgata, the one thus gone",
+     "form": "Tathāgate",
+     "label": "masculine noun · locative singular",
+     "line": "tā Tathāgate pasādaṃ paṭilabhanti.",
+     "ctx": "in the Tathāgata (reference)",
+     "ref": "Practicing the Cases",
+     "parse": true
+    },
+    {
+     "lemma": "pasāda",
+     "meaning": "faith; confidence",
+     "form": "pasādaṃ",
+     "label": "masculine noun · accusative singular",
+     "line": "tā Tathāgate pasādaṃ paṭilabhanti.",
+     "ctx": "confidence (the object)",
+     "ref": "Practicing the Cases",
+     "parse": true
+    },
+    {
+     "lemma": "paṭilabhati",
+     "meaning": "obtains; gets; acquires",
+     "form": "paṭilabhanti",
+     "label": "verb · present, 3rd person plural",
+     "line": "tā Tathāgate pasādaṃ paṭilabhanti.",
+     "ctx": "obtain",
+     "ref": "Practicing the Cases",
+     "parse": true
+    },
+    {
+     "lemma": "tathāgata",
+     "meaning": "the Tathāgata, the one thus gone",
+     "form": "Tathāgate",
+     "label": "masculine noun · locative singular",
+     "line": "Tathāgate brahma-cariyaṃ vasāma.",
+     "ctx": "under the Tathāgata (reference)",
+     "ref": "Practicing the Cases",
+     "parse": true
+    },
+    {
+     "lemma": "brahmacariya",
+     "meaning": "the spiritual life",
+     "form": "brahma-cariyaṃ",
+     "label": "neuter noun · accusative singular",
+     "line": "Tathāgate brahma-cariyaṃ vasāma.",
+     "ctx": "the spiritual life (the object)",
+     "ref": "Practicing the Cases",
+     "parse": true
+    },
+    {
+     "lemma": "vasati",
+     "meaning": "lives",
+     "form": "vasāma",
+     "label": "verb · present, 1st person plural",
+     "line": "Tathāgate brahma-cariyaṃ vasāma.",
+     "ctx": "we live",
+     "ref": "Practicing the Cases",
+     "parse": true
+    },
+    {
+     "lemma": "sādhu",
+     "meaning": "well; good",
+     "form": "sādhu",
+     "label": "adjective · used as indeclinable",
+     "line": "sādhu, Sāriputta, sādhu!",
+     "ctx": "good!",
+     "ref": "Practicing the Cases"
+    },
+    {
+     "lemma": "sāriputta",
+     "meaning": "Sāriputta, a chief disciple of the Buddha",
+     "form": "Sāriputta",
+     "label": "masculine noun · vocative singular",
+     "line": "sādhu, Sāriputta, sādhu!",
+     "ctx": "Sāriputta! (addressing him)",
+     "ref": "Practicing the Cases",
+     "parse": true
+    }
+   ]
   }
  ],
  "notes": {},
- "next": {
-  "n": 7,
-  "items": [
-   {
-    "grammar": "practicing-cases",
-    "label": "Practicing the Cases: locative, sentences 9⁠–⁠17"
-   },
-   {
-    "text": "ncrp-1-1-1"
-   }
-  ]
- },
  "book": "https://1drv.ms/b/c/6c1280ffd770ad5b/IQBPqUEKXjacSaEhb96TOsn3AW19iZpyK5p0nVp0aTZe-B8?e=KaqS9O",
  "calendar": "cal/dec3.ics"
 }
