@@ -2700,6 +2700,17 @@
    ]
   }
  ],
+ "next": {
+  "n": 8,
+  "items": [
+   {
+    "text": "ws1-panca-sila"
+   },
+   {
+    "text": "ncrp-1-1-2"
+   }
+  ]
+ },
  "notes": {},
  "book": "https://1drv.ms/b/c/6c1280ffd770ad5b/IQBPqUEKXjacSaEhb96TOsn3AW19iZpyK5p0nVp0aTZe-B8?e=KaqS9O",
  "calendar": "cal/dec3.ics"
