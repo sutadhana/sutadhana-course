@@ -350,17 +350,38 @@
     }
    ],
    "next": ""
+  },
+  {
+   "n": 24,
+   "date": "2026-12-26",
+   "title": "Nonself and Wisdom",
+   "published": true,
+   "recording": "https://us06web.zoom.us/rec/share/ZyVtB0n6gN7c1qDWZ22ACOMamnn_WGPUlNYp3t69dXDRZ6o-8_co-WETKbUvBIok.RplZwAQNdpWZnbD7",
+   "items": [
+    {
+     "text": "ncrp-5-2-4"
+    },
+    {
+     "text": "ncrp-7-2-2",
+     "to": 2
+    }
+   ],
+   "next": ""
   }
  ],
  "notes": {},
  "next": {
-  "n": 24,
+  "n": 25,
   "items": [
    {
-    "text": "ncrp-5-2-4"
+    "text": "ncrp-7-2-2",
+    "from": 3
    },
    {
-    "text": "ncrp-7-2-2"
+    "text": "ws5-sn22-33"
+   },
+   {
+    "text": "ws6-sn35-28"
    }
   ]
  },
