@@ -2699,16 +2699,41 @@
     }
    ],
    "recording": "https://us06web.zoom.us/rec/share/XNsYOpaXcmx6UnXCf5qpoFhdBqo-NL891GPHJNRbrBX4jg3pW6M6JPPuylznRtMo.LFVEXmFiQFJS0uKl"
+  },
+  {
+   "n": 8,
+   "date": "2026-12-28",
+   "title": "The Five Precepts and the Untamed Mind",
+   "published": true,
+   "items": [
+    {
+     "grammar": "nouns",
+     "label": "Nouns: the neuter (sīla)"
+    },
+    {
+     "text": "ws1-panca-sila"
+    },
+    {
+     "grammar": "compounds",
+     "label": "Compounds: a first look"
+    },
+    {
+     "text": "ncrp-1-1-2",
+     "to": 2
+    }
+   ],
+   "next": ""
   }
  ],
  "next": {
-  "n": 8,
+  "n": 9,
   "items": [
    {
-    "text": "ws1-panca-sila"
+    "text": "ncrp-1-1-2",
+    "from": 3
    },
    {
-    "text": "ncrp-1-1-2"
+    "text": "ncrp-1-1-4"
    }
   ]
  },
