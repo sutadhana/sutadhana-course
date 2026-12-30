@@ -367,21 +367,36 @@
     }
    ],
    "next": ""
+  },
+  {
+   "n": 25,
+   "date": "2026-12-29",
+   "title": "Wisdom Illuminates and Not Yours",
+   "published": true,
+   "recording": "https://us06web.zoom.us/rec/share/OTO_sM8DgJL7-dDGhyXLCEdoVpdZeG9b9mKcglgEWhoibS2bDB0CIEROdKDNoFrb.QGZGgkJTIrS02CBS",
+   "items": [
+    {
+     "text": "ncrp-7-2-2",
+     "from": 3
+    },
+    {
+     "text": "ws5-sn22-33",
+     "to": 2
+    }
+   ],
+   "next": ""
   }
  ],
  "notes": {},
  "next": {
-  "n": 25,
+  "n": 26,
   "items": [
    {
-    "text": "ncrp-7-2-2",
+    "text": "ws5-sn22-33",
     "from": 3
    },
    {
-    "text": "ws5-sn22-33"
-   },
-   {
-    "text": "ws6-sn35-28"
+    "text": "ws10-kn5-8"
    }
   ]
  },
