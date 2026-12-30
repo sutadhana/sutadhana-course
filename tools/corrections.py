@@ -250,6 +250,10 @@ def ncrp(d):
         s = para_text(d["paras"][4])
         if s.endswith("gacchati."):
             set_para(d, 4, s[:-1] + ",")
+    if i == "ncrp-7-2-2":
+        # the closing sentence "evaṃ kho … obhāsana-lakkhaṇā paññā" had no translation (Mor, December 2026)
+        en(d, 2, "non-self.”\n“You are clever",
+           "non-self. In this way, great king, wisdom has illuminating as its characteristic mark.”\n“You are clever")
     if i == "ncrp-7-1-4":
         edit_word(d, "sādhu-vihāri-dhīraṃ", label="adjective · masculine accusative singular", pos="adj")
 
@@ -405,6 +409,10 @@ def ws(d):
                 edit_word(d, k, note=f"{n} + kāmo: the ṃ of the infinitive drops before kāma, “wishing to …”; "
                           "the apostrophe marks it.")
     if i == "ws5-sn22-33":
+        # "na tumhākaṃ" = not yours (genitive); only "api nu tumhākaṃ evam assa" is dative (Mor, December 2026)
+        sense_fixes.split_sense(d, "tumhākaṃ", "tumhākaṃ~2", lambda before, after: after.startswith(" evam assa"),
+                                {}, ctx="to you (would it occur to you)")
+        edit_word(d, "tumhākaṃ", label="pronoun, 2nd person · genitive plural", ctx="yours")
         C("pahīnā", "feminine nominative singular or masculine nominative plural",
           note="With sā (vedanā, saññā) feminine singular; with te (saṅkhārā) masculine plural.")
         C("tiṇa-kaṭṭha-sākhā-palāsaṃ", "accusative singular")
