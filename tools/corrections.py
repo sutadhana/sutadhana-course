@@ -587,6 +587,9 @@ def ws(d):
         X("suṇanti", "listen to")
         for k in ("ajātaṃ", "abhūtaṃ", "akataṃ", "asaṅkhataṃ"):
             C(k, "neuter nominative singular")
+    if i in ("ws9-sn45-8", "ws9-sn43-12"):   # "bhāvanāya pāripūriyā" = "fulfillment by development" (Mor); not Dhp 301's locative
+        w = d["words"]["bhāvanāya"]
+        w["label"], w["ctx"] = "feminine noun · instrumental singular", "by development"
     if i == "ws9-sn45-8":
         for k in ("vīriyaṃ", "sa-vitakkaṃ", "viveka-jaṃ", "pīti-sukhaṃ", "jhānaṃ", "sampasādanaṃ",
                   "avitakkaṃ", "tatiyaṃ", "catutthaṃ"):
