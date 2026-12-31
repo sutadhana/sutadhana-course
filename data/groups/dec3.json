@@ -2724,17 +2724,37 @@
     }
    ],
    "next": ""
+  },
+  {
+   "n": 9,
+   "date": "2026-12-31",
+   "title": "The Guarded Mind and the Four Right Efforts",
+   "published": true,
+   "recording": "https://us06web.zoom.us/rec/share/ShXsOUwv6yVyHX70xcxW4Zhb-iV72XAFx-O9NwEqXY7obK8gvuy00J3qwHERgeEV.BKB6Wko2Gptm1k4w",
+   "items": [
+    {
+     "text": "ncrp-1-1-2",
+     "from": 3
+    },
+    {
+     "text": "ncrp-1-1-4"
+    },
+    {
+     "grammar": "nouns",
+     "label": "Nouns: a first look at the feminine (saddhā)"
+    }
+   ],
+   "next": ""
   }
  ],
  "next": {
-  "n": 9,
+  "n": 10,
   "items": [
    {
-    "text": "ncrp-1-1-2",
-    "from": 3
+    "text": "ws1-an2-19"
    },
    {
-    "text": "ncrp-1-1-4"
+    "text": "ncrp-2-1-1"
    }
   ]
  },
