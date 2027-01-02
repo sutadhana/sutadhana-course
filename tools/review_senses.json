@@ -193,5 +193,12 @@
 "dpd": "confidence; assurance; conviction (in)",
 "para": "saddha",
 "lit": "putting heart"
+},
+"1279": {
+"id": "1279",
+"lemma": "ajjhattaṃ",
+"pos": "ind",
+"dpd": "internally; inwardly; personally",
+"construction": "adhi > adhy > ajjh + atta + aṃ"
 }
 }

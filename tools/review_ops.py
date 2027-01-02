@@ -455,3 +455,190 @@ E("ncrp-6-2-4", "taṃ", label="pronoun · neuter accusative singular", ctx="tha
 E("ncrp-7-1-1", "no~not", label="indeclinable", ctx="not (no vā: or not)")
 E("ws1-dhp-1", "sabbesaṃ", case="masculine dative plural", ctx="to all")
 E("ws9-sn54-11", "añña-titthiyānaṃ", ctx="(to those) belonging to other sects (describes paribbājakānaṃ)")
+
+# ---- one case, one gender, one number for every word (Mor, 2 January 2027, after Group 4's last lesson):
+# a label never offers two possibilities ("nominative or accusative"): the sentence decides, and where the
+# same form stands in two functions, each occurrence has an analysis of its own.
+_SG, _PL = "singular", "plural"
+# the same word, once the object and once the subject
+E("ncrp-3-1-3", "akusalaṃ", case="accusative singular", ctx="the unwholesome (object of pajahatha, pajahituṃ)", note=None)
+SP("ncrp-3-1-3", "akusalaṃ", "akusalaṃ~subject", after=" pahīnaṃ", case="nominative singular", ctx="the unwholesome (subject of saṃvattati)", note=None)
+E("ncrp-3-1-3", "akusalañ", case="nominative singular", ctx="the unwholesome (subject of saṃvatteyya)", note="akusalaṃ is written akusalañ before ca.")
+E("ncrp-3-1-3", "kusalaṃ", case="accusative singular", ctx="the wholesome (object of bhāvetha, bhāvetuṃ)", note=None)
+SP("ncrp-3-1-3", "kusalaṃ", "kusalaṃ~subject", after=" bhāvitaṃ", case="nominative singular", ctx="the wholesome (subject of saṃvattati)", note=None)
+E("ncrp-3-1-3", "kusalañ", case="nominative singular", ctx="the wholesome (subject of saṃvatteyya)", note="kusalaṃ is written kusalañ before ca.")
+E("ws1-an2-19", "akusalaṃ", case="accusative singular", ctx="the unwholesome (object of pajahatha, pajahituṃ)", note=None)
+E("ws1-an2-19", "akusalaṃ~subject", case="nominative singular", ctx="the unwholesome (subject of saṃvattati)", note=None)
+E("ws1-an2-19", "kusalaṃ", case="accusative singular", ctx="the wholesome (object of bhāvetha, bhāvetuṃ)", note=None)
+E("ws1-an2-19", "kusalaṃ~subject", case="nominative singular", ctx="the wholesome (subject of saṃvattati)", note=None)
+# ncrp-2-1-2: neuter with aṅgehi, masculine with dhammehi
+SP("ncrp-2-1-2", "imehi", "imehi~dhammehi", after=" kho bhikkhave tīhi dhammehi", case="masculine instrumental plural", ctx="with these (describes dhammehi)", note=None)
+SP("ncrp-2-1-2", "imehi", "imehi", after=" kho bhikkhave tīhi aṅgehi", case="neuter instrumental plural", ctx="with these (describes aṅgehi)", note=None)
+SP("ncrp-2-1-2", "katamehi", "katamehi~dhammehi", before="dhammaṃ phātiṃ kātuṃ", case="masculine instrumental plural", ctx="with which? (dhammehi is understood)", note=None)
+SP("ncrp-2-1-2", "katamehi", "katamehi", before="bhogaṃ phātiṃ kātuṃ", case="neuter instrumental plural", ctx="with which? (aṅgehi is understood)", note=None)
+# ncrp-4-1-2: each adjective takes the gender of its noun
+for _f, _m in (("dibbassa", "divine"), ("mānusassa", "human")):
+    _b = "vaṇṇassa bhāginī hoti" + (" dibbassa vā" if _f == "mānusassa" else "")
+    SP("ncrp-4-1-2", _f, _f + "~vanna", before=_b, case="masculine genitive singular", ctx=f"{_m} (describes vaṇṇassa)", note=None)
+    SP("ncrp-4-1-2", _f, _f, before=[_b.replace("vaṇṇassa", x) for x in ("āyussa", "sukhassa", "balassa")],
+       case="neuter genitive singular", ctx=f"{_m} (describes āyussa, sukhassa, balassa)", note=None)
+# ncrp-4-2-1: "two assemblies" (plural), but "the shallow assembly" (singular)
+SP("ncrp-4-2-1", "katamā", "katamā~dve", after=" dve", case="feminine nominative plural", ctx="which? (katamā dve: which two?)", note=None)
+SP("ncrp-4-2-1", "katamā", "katamā", after=" ca", case="feminine nominative singular", ctx="which? what?", note=None)
+SP("ncrp-4-2-1", "parisā", "parisā~one", before=["uttānā", "uttānā ca", "gambhīrā", "gambhīrā ca", "vaggā", "vaggā ca", "samaggā", "samaggā ca",
+   "visamā", "visamā ca", "samā", "samā ca"], case="nominative singular", ctx="assembly")
+SP("ncrp-4-2-1", "samaggā", "samaggā~bhikkhu", before="bhikkhū", case="masculine nominative plural", ctx="harmonious; united (describes bhikkhū)")
+SP("ncrp-4-1-2", "cattāri", "cattāri~nom", before="katamāni", case="neuter nominative plural", ctx="four (katamāni cattāri: which four?)")
+E("ncrp-4-1-2", "imāni", case="neuter accusative plural", ctx="these (describes ṭhānāni)")
+# ncrp-4-2-4: taṃ hoti cakkaṃ appaṭivattiyaṃ
+SP("ncrp-4-2-4", "cakkaṃ", "cakkaṃ~subject", before="taṃ hoti", case="nominative singular", ctx="the wheel (taṃ … cakkaṃ: that wheel)")
+SP("ncrp-4-2-4", "dhamma-cakkaṃ", "dhamma-cakkaṃ~subject", before="taṃ hoti", case="nominative singular", ctx="the wheel of the Dhamma (taṃ … dhamma-cakkaṃ: that wheel)")
+# ncrp-3-2-3, ws4-sn56-11
+_pl = dict(case="masculine nominative plural")
+SP("ncrp-3-2-3", "dukkhā", "dukkhā~plural", before=["soka-parideva-dukkha-domanass’upāyāsā pi", "pañc’upādāna-kkhandhā pi"], note=None,
+   ctx="suffering; painful (plural, describes the masculine word before it)", **_pl)
+SP("ncrp-3-2-3", "dukkhā", "dukkhā", before=["jāti pi", "jarā pi"], case="feminine nominative singular", note="Feminine after jāti and jarā: the adjective agrees with its noun.")
+SP("ws4-sn56-11", "dukkhā", "dukkhā~plural", before="pañc’upādāna-kkhandhā", ctx="dukkha (unsatisfactory) (describes pañc’upādāna-kkhandhā)", **_pl)
+# ncrp-5-2-3
+SP("ncrp-5-2-3", "taṃ", "taṃ~kim", after=" kiṃ maññasi", label="pronoun · neuter accusative singular", ctx="that (taṃ kiṃ maññasi: what do you think about that?)", note=None)
+SP("ncrp-5-2-3", "taṃ", "taṃ", after=" mayaṃ", label="pronoun · masculine accusative singular", ctx="him (object of daṇḍema)", note=None)
+
+# ws1–ws4
+E("ws10-kn5-13", "yāni", case="neuter nominative plural", ctx="whichever (beings)")
+SP("ws10-mettabhavana", "sukhī", "sukhī~one", before="homi", case="masculine nominative singular", ctx="happy; at ease (I)")
+SP("ws10-mettabhavana", "sukhī", "sukhī", before="hontu", case="masculine nominative plural", ctx="happy; at ease (they)")
+E("ws10-saccakiriya", "jaya-maṅgalaṃ", case="accusative singular", ctx="victory and blessing (object of jayassu)", note=None)
+E("ws10-saccakiriya", "jaya-maṅgalaṃ~subject", case="nominative singular", ctx="victory and blessing (subject of bhavatu)", note=None)
+E("ws3-an1-28", "yāni", case="neuter nominative plural")
+E("ws3-an1-28", "kānici", case="neuter nominative plural")
+SP("ws3-mn19", "me", "me~by", after=" sutaṃ", label="pronoun, 1st person · instrumental singular", ctx="by me (evaṃ me sutaṃ: thus have I heard)", note=None)
+SP("ws3-mn19", "me", "me~ahosi", before="pubb’eva", label="pronoun, 1st person · genitive singular", ctx="(me … etad ahosi: this occurred to me)", note="me stands with anabhisambuddhassa … sato, genitives that describe it.")
+SP("ws3-mn19", "me", "me~uppanno", before="uppanno kho", label="pronoun, 1st person · dative singular", ctx="in me (uppanno kho me: has arisen in me)", note=None)
+SP("ws3-mn19", "me", "me", after=" bhikkhave paṭisañcikkhato", label="pronoun, 1st person · genitive singular", ctx="as I (me … paṭisañcikkhato: as I reflected)", note=None)
+GSP("etad", "etad~ahosi", after=" ahosi", label="pronoun · neuter nominative singular", ctx="this (etad ahosi: this occurred)", note="etaṃ is written etad before a vowel: etad ahosi, “this occurred (to …)”.")
+SP("ws4-dhp-4", "saraṇam", "saraṇam", after=" uttamaṃ", case="neuter nominative singular", ctx="refuge")
+SP("ws4-dhp-4", "saraṇam", "saraṇam~obj", after=" āgamma", case="neuter accusative singular", ctx="refuge (object of āgamma)")
+SP("ws4-dhp-4", "saraṇaṃ", "saraṇaṃ~subject", after=" khemaṃ", case="neuter nominative singular", ctx="refuge", note=None)
+SP("ws4-dhp-4", "etaṃ", "etaṃ~plain", after=" saraṇam āgamma", case="neuter accusative singular", ctx="this (describes saraṇam, the object of āgamma)")
+
+# ws5-sn22-33  Not Yours: sā (vedanā, saññā) vo pahīnā, but te (saṅkhārā) vo pahīnā
+SP("ws5-sn22-33", "pahīnā", "pahīnā", before="sā vo", case="feminine nominative singular", ctx="abandoned (describes sā: vedanā, saññā)", note=None)
+SP("ws5-sn22-33", "pahīnā", "pahīnā~plural", before="te vo", case="masculine nominative plural", ctx="abandoned (describes te: the saṅkhārā)", note=None)
+SP("ws5-sn22-33", "taṃ", "taṃ", after=[" pajahatha", " jano"], label="pronoun · neuter accusative singular", ctx="it; that (object of pajahatha, hareyya)", note=None)
+SP("ws5-sn22-33", "taṃ", "taṃ~fem", before=["vedanā na tumhākaṃ", "saññā na tumhākaṃ"], label="pronoun · feminine accusative singular", ctx="it (the vedanā; the perception; object of pajahatha)", note=None)
+E("ws5-sn22-33", "pahīnaṃ", ctx="abandoned (describes taṃ)")
+
+# ws5-sn22-59
+for _k in ("atīt’ānāgata-paccuppannaṃ", "oḷārikaṃ", "sukhumaṃ", "hīnaṃ", "sabbaṃ"):
+    E("ws5-sn22-59", _k, case="neuter nominative singular")
+SP("ws5-sn22-59", "atīt’ānāgata-paccuppannā", "atīt’ānāgata-paccuppannā", before="vedanā", case="feminine nominative singular", ctx="past, future or present (describes vedanā)", note=None)
+SP("ws5-sn22-59", "atīt’ānāgata-paccuppannā", "atīt’ānāgata-paccuppannā~plural", before="saṅkhārā", case="masculine nominative plural", ctx="past, future or present (describes saṅkhārā)", note=None)
+# ajjhattaṃ beside bahiddhā, and "atthi me ajjhattaṃ …", is the indeclinable: the same with every gender
+E("ws5-sn22-59", "ajjhattaṃ", sense=1279, label="indeclinable", ctx="internally; within (oneself)")
+E("ws9-mn10-dhammanupassi", "ajjhattaṃ", sense=1279, label="indeclinable", ctx="within (oneself); internally")
+E("ws9-mn139", "ajjhattaṃ", sense=1279, label="indeclinable", ctx="within (oneself)")
+E("ws9-sn45-8", "ajjhattaṃ", case="neuter accusative singular", ctx="inner (describes sampasādanaṃ)")
+
+# ws6
+SP("ws6-sn35-23", "sabbaṃ", "sabbaṃ", after=[" vo bhikkhave", " paccakkhāya", " paññāpessāmī"], case="neuter accusative singular", ctx="the all (object)")
+SP("ws6-sn35-23", "sabbaṃ", "sabbaṃ~subject", before=["vuccati bhikkhave", "kiñ ca bhikkhave"], case="neuter nominative singular", ctx="the all")
+E("ws6-sn35-28", "sabbaṃ", case="neuter nominative singular")
+for _f, _m in (("piya-rūpe", "pleasing"), ("appiya-rūpe", "displeasing")):
+    for _t in ("ws6-sn35-247", "ws8-mn38"):
+        SP(_t, _f, _f + "~dhamme", after=" dhamme", case="masculine locative singular", ctx=f"({'to' if _m == 'pleasing' else 'by'}) a {_m} (mental object)")
+SP("ws6-sn35-247", "manāpiyesu", "manāpiyesu~dhammesu", after=" dhammesu", case="masculine locative plural")
+SP("ws6-sn35-247", "amanāpiyā", "amanāpiyā~dhamma", after=" dhammā", case="masculine nominative plural")
+SP("ws6-sn35-247", "paṭikūlā", "paṭikūlā~dhamma", before="dhammā", case="masculine nominative plural")
+SP("ws6-sn35-247", "na-ppaṭikūlā", "na-ppaṭikūlā~dhamma", before="dhammā", case="masculine nominative plural")
+
+# ws7: "three vedanā" (plural), "a pleasant vedanā" (singular), and the object
+for _t in ("ws7-sn36-1", "ws7-sn36-2", "ws7-sn36-3"):
+    SP(_t, "vedanā", "vedanā", before=["sukhā", "dukkhā", "adukkham-asukhā"], case="nominative singular", ctx="vedanā", note=None)
+    SP(_t, "vedanā", "vedanā~subject", before="tisso imā bhikkhave", case="nominative plural", ctx="vedanā (plural: three vedanā)", note=None)
+E("ws7-sn36-1", "vedanā~obj", note=None)
+SP("ws7-sn36-3", "vedanā", "vedanā~obj", before="so", case="accusative plural", ctx="vedanās (object of parijānāti, pariññāya)", note=None)
+SP("ws7-sn36-12", "vedanā", "vedanā", before=["sukhā’pi", "dukkhā’pi", "adukkham-asukhā’pi"], case="nominative singular", ctx="vedanā")
+SP("ws7-sn36-12", "vedanā", "vedanā~plural", before=["vividhā", "samuppajjanti"], case="nominative plural", ctx="vedanā (plural)")
+SP("ws7-sn36-12", "vividhā", "vividhā", after=[" vātā", " puthū"], case="masculine nominative plural", ctx="various (describes vātā)", note=None)
+SP("ws7-sn36-12", "vividhā", "vividhā~vedana", after=" vedanā", case="feminine nominative plural", ctx="various (describes vedanā)", note=None)
+SP("ws7-sn36-24", "vedanā", "vedanā~plural", before=["tisso imā", "imā vuccanti"], case="nominative plural", ctx="vedanā (plural)")
+E("ws9-sn47-49", "vedanā~subject", case="nominative plural", ctx="vedanā (plural: three vedanā)")
+# ws8-an10-61, ws8-sn12-23
+E("ws8-an10-61", "vacanīyaṃ", case="neuter nominative singular")
+for _w, _n in (("duccaritāni", 0), ("sucaritāni", 0)):
+    SP("ws8-an10-61", "tīṇi", "tīṇi~obj", after=f" {_w} paripūreti", case="neuter accusative plural", ctx=f"three")
+SP("ws8-an10-61", "tīṇi", "tīṇi", after=[" duccaritānī", " sucaritānī", " duccaritāni paripūrāni", " sucaritāni paripūrāni"], case="neuter nominative plural", ctx="three")
+SP("ws8-an10-61", "cattāro", "cattāro~obj", after=" satipaṭṭhāne", case="masculine accusative plural")
+SP("ws8-an10-61", "cattāro", "cattāro", after=" satipaṭṭhānā", case="masculine nominative plural")
+for _k, _c in (("asaddhamma-ssavanaṃ", "not hearing the true Dhamma"), ("assaddhiyaṃ", "lack of faith"), ("asat’āsampajaññaṃ", "lack of awareness and clear comprehension"),
+               ("saddhamma-ssavanaṃ", "hearing the true Dhamma"), ("sati-sampajaññaṃ", "awareness and clear comprehension")):
+    E("ws8-an10-61", _k, case="neuter accusative singular", ctx=f"{_c} (object of paripūreti)", note=None)
+    E("ws8-an10-61", _k + "~subject", case="neuter nominative singular", ctx=f"{_c} (subject)", note=None)
+E("ws8-an10-61", "sucaritāni", case="neuter accusative plural")
+E("ws8-an10-61", "sucaritāni~subject", case="neuter nominative plural")
+E("ws8-an10-61", "udakaṃ", case="neuter nominative singular")
+E("ws8-an10-61", "pavattamānaṃ", case="neuter nominative singular")
+E("ws8-sn12-23", "udakaṃ", case="neuter nominative singular")
+E("ws8-sn12-23", "saḷ-āyatanaṃ", case="neuter nominative singular")
+E("ws8-mn38", "jarā-maraṇaṃ", case="neuter nominative singular")
+SP("ws8-an10-61", "paripūrā", "paripūrā~saddha", before="saddhā", case="feminine nominative singular", ctx="(when) full (describes saddhā)")
+for _t in ("ws8-an10-61", "ws8-sn12-23"):
+    SP(_t, "paripūrā", "paripūrā~nadi", before=["kunnadiyo", "mahā-nadiyo"], case="feminine nominative plural", ctx="(when) full (describes the rivers)")
+_who = {"feminine": ["avijjam’p’āhaṃ", "vijjā-vimuttim’p’āhaṃ", "saddham’p’āhaṃ"],
+        "masculine": ["indriy’āsaṃvaram’p’āhaṃ", "ayoniso-manasi-kāram’p’āhaṃ", "indriya-saṃvaram’p’āhaṃ", "yoniso-manasi-kāram’p’āhaṃ"],
+        "neuter": ["asat’āsampajaññam’p’āhaṃ", "assaddhiyam’p’āhaṃ", "asaddhamma-ssavanam’p’āhaṃ", "sati-sampajaññam’p’āhaṃ", "saddhamma-ssavanam’p’āhaṃ"]}
+for _g, _l in _who.items():
+    _n = "" if _g == "neuter" else "~" + _g[:4]
+    SP("ws8-an10-61", "s’āhāraṃ", "s’āhāraṃ" + _n, before=[w + " bhikkhave" for w in _l], label=f"adjective · {_g} accusative singular", note=None)
+    SP("ws8-an10-61", "anāhāraṃ", "anāhāraṃ" + _n, before=[w + " bhikkhave s’āhāraṃ vadāmi no" for w in _l], label=f"adjective · {_g} accusative singular", note=None)
+# five, seven: the object
+SP("ws8-an10-61", "pañca", "pañca~obj", after=" nīvaraṇe", label="cardinal number · accusative plural", ctx="five")
+for _t in ("ws8-an10-61", "ws9-mn118"):
+    SP(_t, "satta", "satta~obj", after=[" bojjhaṅge", " sambojjhaṅge"], label="cardinal number · accusative plural", ctx="seven")
+SP("ws9-mn139", "pañca", "pañca~obj", after=" kāma-guṇe", label="cardinal number · accusative plural", ctx="five")
+SP("ws9-mn139", "ime", "ime~obj", after=" pañca kāma-guṇe", case="masculine accusative plural", ctx="these (describes kāma-guṇe)")
+SP("ws3-an8-6", "ime", "ime~obj", after=" aṭṭha loka-dhamme", case="masculine accusative plural", ctx="these (describes loka-dhamme)")
+
+# ws9
+for _t in ("ws9-an9-64", "ws9-sn47-43", "ws9-sn47-49"):
+    E(_t, "cattāro", case="masculine nominative plural")
+SP("ws9-mn118", "cattāro", "cattāro~obj", after=" satipaṭṭhāne", case="masculine accusative plural")
+SP("ws9-mn118", "cattāro", "cattāro", after=" satipaṭṭhānā", case="masculine nominative plural")
+SP("ws9-mn118", "bhāvitā", "bhāvitā~plural", before=["satipaṭṭhānā", "bojjhaṅgā"], ctx="cultivated (describes the masculine noun)", **_pl)
+SP("ws9-mn118", "bhāvitā", "bhāvitā~plural", before=["kathaṃ", "evaṃ"], ctx="cultivated (describes the masculine noun)", **_pl)
+SP("ws9-mn118", "bahulī-katā", "bahulī-katā~plural", before=["satipaṭṭhānā bhāvitā", "bojjhaṅgā bhāvitā", "satipaṭṭhānā kathaṃ", "satipaṭṭhānā evaṃ"], ctx="practiced often (describes the masculine noun)", **_pl)
+E("ws9-mn118", "āraddha-vīriyassa", case="masculine genitive singular", ctx="of one who has aroused energy (describes bhikkhuno)")
+E("ws9-mn118", "passaddha-kāyassa", case="masculine genitive singular", ctx="of one whose body is tranquil (describes bhikkhuno)")
+E("ws9-mn118", "vīriyaṃ", case="neuter nominative singular")
+E("ws9-sn43-12", "vīriyaṃ", case="neuter accusative singular", ctx="effort (object of ārabhati)")
+SP("ws9-dhp-9", "paramaṃ", "paramaṃ", after=[" tapo", " sukhaṃ"], case="neuter nominative singular")
+SP("ws9-dhp-9", "paramaṃ", "paramaṃ~obj", after=" vadanti", case="neuter accusative singular", ctx="highest (nibbānaṃ paramaṃ vadanti: they call nibbāna the highest)")
+E("ws9-dhp-9", "amata-gāminaṃ", case="masculine genitive plural", ctx="(of those) leading to the deathless (describes maggānaṃ)")
+E("ws9-kn3-73", "sabbaṃ", case="neuter accusative singular")
+E("ws9-kn3-73", "nissaraṇaṃ", case="neuter nominative singular")
+E("ws9-mn139", "somanassaṃ", case="neuter nominative singular")
+for _t in ("ws9-mn139", "ws9-mn36"):
+    for _k in ("sa-vitakkaṃ", "viveka-jaṃ", "jhānaṃ", "tatiyaṃ", "catutthaṃ", "pīti-sukhaṃ"):
+        if (_t, _k) != ("ws9-mn36", "tatiyaṃ"):
+            E(_t, _k, case="neuter accusative singular")
+for _t in ("ws9-sn43-1", "ws9-sn43-12"):
+    for _k in ("asaṅkhataṃ", "asaṅkhataṃ~plain"):
+        E(_t, _k, case="neuter nominative singular")
+_mid = lambda w: [w + " uppajjanti", w + " uppajjanti viditā upaṭṭhahanti"]
+SP("ws9-sn47-35", "viditā", "viditā~vitakka", after=" vitakkā", case="masculine nominative plural", ctx="known (describes vitakkā)", note=None)
+SP("ws9-sn47-35", "viditā", "viditā~vitakka", before=_mid("vitakkā"), case="masculine nominative plural", ctx="known (describes vitakkā)", note=None)
+SP("ws9-sn47-35", "viditā", "viditā", after=[" vedanā", " saññā"], case="feminine nominative plural", ctx="known (describes vedanā, saññā)", note=None)
+
+# ayaṃ is masculine and feminine: feminine with paṭipadā, sammā-diṭṭhi, vācā, anusāsanī …
+GSP("ayaṃ", "ayaṃ~fem", after=[" dukkha-nirodha-gāminī", " paṭipadā", " tathāgatassa pacchimā vācā", " vo amhākaṃ anusāsanī", " vuccati bhikkhave sammā-diṭṭhi",
+    " vuccati bhikkhave sammā-vācā", " vuccati bhikkhave sammā-sati", " vuccati bhikkhave satipaṭṭhāna-bhāvanā"], case="feminine nominative singular")
+E("ws3-an8-6", "uppannaṃ~acc", label="past participle · masculine accusative singular")
+SP("ws3-an8-6", "uppannaṃ", "uppannaṃ~pasamsa", after=" pasaṃsaṃ", label="past participle · feminine accusative singular")
+SP("ws3-an8-6", "uppannaṃ", "uppannaṃ~sukha", after=" sukhaṃ", label="past participle · neuter accusative singular")
+for _f in ("santaṃ", "asantaṃ"):
+    SP("ws9-mn10-dhammanupassi", _f, _f + "~fem", after=" vā ajjhattaṃ vicikicchaṃ", label="present participle · feminine accusative singular")
+    SP("ws9-mn10-dhammanupassi", _f, _f, after=" vā ajjhattaṃ kāma-cchandaṃ", label="present participle · masculine accusative singular")
+E("ws5-sn22-33", "imasmiṃ", case="neuter locative singular", ctx="in this (describes Jeta-vane)")
+for _t in ("ws2-mn21", "ws10-mn50"):
+    E(_t, "mettā-sahagatena", label="adjective · neuter instrumental singular (describes cetasā)")
+SP("ws2-mn21", "mettā-sahagatena", "mettā-sahagatena~citta", after=" cittena", label="adjective · neuter instrumental singular (describes cittena)")

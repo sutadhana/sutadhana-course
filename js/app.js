@@ -661,10 +661,11 @@
             <p class="muted" style="font-size:.85rem;margin:10px 0 0">Words from all the lessons we’ve covered so far. ${SAVED}</p>
             ${REMIND_BTN}</div>
           ${danaCard(g, g.settings?.danaStyle || "d")}
-          <div class="card"><div class="eyebrow">Classes</div>
+          ${g.ended ? (g.materials ? `<div class="card"><div class="eyebrow">Course materials</div>
+            <p style="margin:6px 0 0"><a href="${esc(g.materials)}" target="_blank" rel="noopener">Course materials folder</a></p></div>` : "") : `<div class="card"><div class="eyebrow">Classes</div>
             <p style="margin:6px 0 0">${esc(g.schedule.days)}, <button class="timebtn" id="lessonTime" aria-describedby="pop">${esc(utcLabel(g.schedule.utc))}</button></p>
             ${calendarLinks(g)}
-            ${g.materials ? `<p style="margin:10px 0 0"><a href="${esc(g.materials)}" target="_blank" rel="noopener">Course materials folder</a></p>` : ""}</div>
+            ${g.materials ? `<p style="margin:10px 0 0"><a href="${esc(g.materials)}" target="_blank" rel="noopener">Course materials folder</a></p>` : ""}</div>`}
         </aside>
       </div>`;
     const tb = $("#lessonTime"), txt = localTimeText(g);

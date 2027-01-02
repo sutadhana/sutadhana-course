@@ -385,20 +385,27 @@
     }
    ],
    "next": ""
+  },
+  {
+   "n": 26,
+   "date": "2027-01-02",
+   "title": "Not Yours and Loving-Kindness",
+   "published": true,
+   "recording": "",
+   "items": [
+    {
+     "text": "ws5-sn22-33",
+     "from": 3
+    },
+    {
+     "text": "ws10-kn5-8"
+    }
+   ],
+   "next": ""
   }
  ],
  "notes": {},
- "next": {
-  "n": 26,
-  "items": [
-   {
-    "text": "ws5-sn22-33",
-    "from": 3
-   },
-   {
-    "text": "ws10-kn5-8"
-   }
-  ]
- },
- "book": "https://1drv.ms/b/c/6c1280ffd770ad5b/IQBPqUEKXjacSaEhb96TOsn3AW19iZpyK5p0nVp0aTZe-B8?e=KaqS9O"
+ "next": null,
+ "book": "https://1drv.ms/b/c/6c1280ffd770ad5b/IQBPqUEKXjacSaEhb96TOsn3AW19iZpyK5p0nVp0aTZe-B8?e=KaqS9O",
+ "ended": true
 }

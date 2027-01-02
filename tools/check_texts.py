@@ -109,6 +109,9 @@ def analyses():
                 continue
             lab, ctx = w.get("label", ""), (w.get("ctx") or "").strip()
             c, lc = cases(lab), ctx.lower()
+            for part in [lab] + [x.get("label", "") for x in w.get("parts", [])]:
+                if re.search(r" or |/|\balso\b", part):
+                    hit("two possibilities in one label", i, f"{k} [{part}]: the sentence decides; split the analysis (SP in review_ops.py)")
             if not ctx and "joined" not in lab:
                 hit("no meaning", i, k)
             if len(c) == 1:
@@ -142,6 +145,17 @@ def analyses():
                 # the same three words in two places, with two labels
                 if prv and nxt:
                     same[(prv, f, nxt)][lab].append(f"{i} [{n}]")
+            # a noun and the word that describes it: one case, one gender, one number
+            for (j, t), (j2, t2) in zip(ws, ws[1:]):
+                if "".join(x[0] for x in toks[j + 1:j2]).strip():
+                    continue
+                l1, l2 = (W.get(x[1], {}).get("label", "") for x in (t, t2))
+                if "noun" not in l1 + l2 or " noun" in l1 and " noun" in l2 or "person" in l1 + l2:
+                    continue
+                f1, f2 = ([[g for g in G if re.search(rf"\b{g}", l)] for G in (CASES, ("masculine", "feminine", "neuter"), ("singular", "plural"))] for l in (l1, l2))
+                off = [a + b for a, b in zip(f1, f2) if a and b and not set(a) & set(b)]
+                if f1[0] and f2[0] and len(off) == 1 and not (off[0][0] in CASES and t[0][-2:] != t2[0][-2:]):
+                    hit("a noun and the word beside it do not agree", f"{i} [{n}]", f"{t[0]} [{l1}] {t2[0]} [{l2}]")
             # words in a row (a, b, c) stand in one case
             run = []
             for j, t in enumerate(toks + [["."]]):

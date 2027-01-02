@@ -18,7 +18,8 @@ and the `version` in `data/groups/index.json` when data changes.
 spelling (vīriya, saṅkhitta, a comma after yadidaṃ and yathayidaṃ, m’pi …), one word spelled or divided
 in two ways, a case that doesn't fit its meaning, the same sentence labelled differently in two texts, a
 label that isn't in the dictionary's table, words without a dictionary entry, British spelling, booklet
-page numbers in the grammar guide, read-along lines that are too short, lessons, "also found in".
+page numbers in the grammar guide, a label with two possibilities, a noun and the word beside it that do not
+agree, read-along lines that are too short, lessons, "also found in".
 `stamp.py` runs it and refuses to stamp while there is a new finding.
 
 - For every new or changed Pāḷi text also run `python3 tools/check_texts.py --canon`: it compares the text
@@ -29,6 +30,9 @@ page numbers in the grammar guide, read-along lines that are too short, lessons,
 - Read the sentence before deciding. A mistake: correct it, and look for the same one in all the texts.
   Right as it is: `--accept` (with `--canon` if you ran that), which files it in `tools/check_known.json`.
   Never accept a finding unread, and only correct what is really a mistake.
+- One case, one gender, one number for every word (Mor, 2 January 2027): a label never says "nominative or
+  accusative" or "feminine or masculine". The sentence decides; where one form stands in two functions
+  (sā vo pahīnā, te vo pahīnā), split it with `SP` in `tools/review_ops.py`.
 - After a text changes: `python3 tools/build_concordance.py` ("also found in").
 - The agreed spellings are in `tools/spelling.py`; corrections to word analyses go in `tools/review_ops.py`.
 - The checker can't judge everything. For a new text also read every word's case, meaning and dictionary
@@ -64,6 +68,8 @@ page numbers in the grammar guide, read-along lines that are too short, lessons,
   opens a pop-up with the word's Digital Pāḷi Dictionary entries, made with DPD's own website templates
   and styles (`data/dpd/`, `css/dpd.css`; see `tools/build_dpd.py`). New words get their entries and
   entries no longer used are removed. A word it can't find (it lists them) shows no link.
+- A group whose course is over: in its file `"next": null` (no "Prepare for next lesson") and
+  `"ended": true` (no class times or calendar links on the class page).
 - New group: `python3 tools/build_review_cal.py` (calendar files for the daily review reminder)
   and `python3 tools/build_manifests.py` (its own app manifest, so the app saved to a phone's
   home screen from the class page opens that class page).

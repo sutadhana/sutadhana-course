@@ -60,7 +60,9 @@ exec(compile(open(os.path.join(HERE, "review_ops.py"), encoding="utf-8").read(),
 
 def _label_case(w, part):
     head, _, old = w.get("label", "").partition(" · ")
-    if not any(g in part for g in GENDERS):
+    if head.startswith(GENDERS):                    # "neuter noun": the gender stands there already
+        part = part.split(" ", 1)[1] if part.startswith(GENDERS) else part
+    elif not any(g in part for g in GENDERS):
         g = next((g for g in GENDERS if old.startswith(g)), None)
         if g:
             part = g + " " + part
