@@ -1,6 +1,6 @@
 /* Offline support: always try the network first (so updates show at once),
    and fall back to the saved copy when there is no connection. */
-const CACHE = "sutadhana-v10";
+const CACHE = "sutadhana-v11";
 const SHELL = ["./", "index.html", "css/app.css", "js/app.js", "js/fsrs.js", "js/account.js", "js/mouth.js", "manifest.webmanifest",
   "assets/icon.svg", "assets/icon-192.png", "assets/apple-touch-icon.png"];
 
@@ -32,7 +32,8 @@ self.addEventListener("fetch", (e) => {
     get.then((res) => {
       if (res && (res.ok || res.type === "opaque")) {
         const copy = res.clone();
-        caches.open(CACHE).then((c) => c.put(req, copy));
+        // one saved copy of each file, always the newest: the ?v= in the address changes with every update
+        caches.open(CACHE).then((c) => c.put(sameOrigin ? url.origin + url.pathname : req, copy));
       }
       return res;
     }).catch(() => caches.match(req, { ignoreSearch: true })

@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Layout touches for the grammar guide: clear sub-headings, exercise boxes and
 grouped example lines, so each topic stands apart (as in the printed guide).
-No wording is changed.  Called by build_grammar.py; can also be run alone on the
+The only wording changed is in platform() below.  Called by build_grammar.py; can also be run alone on the
 built file:
 
     python3 tools/polish_grammar.py
@@ -49,8 +49,21 @@ def sandhi(h):
     return re.sub(r'<p class="ctr">(<b><u>' + P + r')</p>', r'<p class="ctr ttl2">\1</p>', h)
 
 
+def platform(h):
+    """What belongs to the printed workshop booklet only, not to the platform (Mor, 2 January 2027):
+    booklet page numbers and "this workshop" go; vedanā is "feeling", never "sensation";
+    one spelling for saṃkhittena, as in the texts; no stray "|" at the end of an example line."""
+    h = re.sub(r",?\s*\(p\.\s?\d+\)", "", h)
+    h = h.replace("the Pāḷi texts used in this workshop", "the Pāḷi texts of the course")
+    h = h.replace("the texts selected for this workshop", "these texts")
+    h = h.replace("(sensation; feeling)", "(feeling)").replace("<b>sensation</b>", "<b>feeling</b>")
+    h = h.replace("saṅkhittena", "saṃkhittena")
+    return re.sub(r"(?:\s|&nbsp;)*\|(?:\s|&nbsp;)*</p>", "</p>", h)
+
+
 def polish(sections):
     for s in sections:
+        s["html"] = platform(s["html"])
         f = {"phonetics": phonetics, "present": present, "practicing-cases": practicing, "sandhi": sandhi}.get(s["id"])
         if f:
             s["html"] = f(s["html"])
@@ -60,6 +73,7 @@ if __name__ == "__main__":
     dest = os.path.join(ROOT, "data", "grammar", "index.json")
     data = json.load(open(dest, encoding="utf-8"))
     polish(data["sections"])
+    data["intro"] = platform(data["intro"]) if isinstance(data.get("intro"), str) else data.get("intro")
     with open(dest, "w", encoding="utf-8") as fh:
         json.dump(data, fh, ensure_ascii=False, indent=1)
     print("polished")

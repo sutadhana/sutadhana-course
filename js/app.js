@@ -37,6 +37,10 @@
     }
     return cache[path];
   }
+  // Ask for several texts at once.  The code that then reads them one after another (the review
+  // deck, the words met in class) finds each one already on its way, instead of waiting for one
+  // file before asking for the next: about 30 requests side by side when a class page opens.
+  const loadTexts = (ids) => { [...new Set(ids)].forEach((id) => load(`library/${id}.json`).catch(() => {})); };
   const state = { dataVersion: "", group: null, gid: null, deck: null, lastReader: null, audio: null };
   const HP_ICON = `<svg class="hp" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M3 18v-6a9 9 0 0 1 18 0v6"/><path d="M21 19a2 2 0 0 1-2 2h-1v-6h3zM3 19a2 2 0 0 0 2 2h1v-6H3z"/></svg>`;
 
@@ -100,6 +104,7 @@
     const key = g.id + ":" + beforeN + ":" + state.dataVersion;
     if (seenCache[key]) return seenCache[key];
     const out = new Set();
+    loadTexts(visibleLessons(g).filter((x) => x.n < beforeN).flatMap((l) => l.items.filter((i) => i.text).map((i) => i.text)));
     for (const l of visibleLessons(g).filter((x) => x.n < beforeN)) {
       for (const it of l.items.filter((i) => i.text)) {
         const t = await load(`library/${it.text}.json`);
@@ -209,6 +214,7 @@
   /* All cards for the lessons given, in lesson order. */
   async function buildDeck(lessons) {
     const cards = new Map();
+    loadTexts(lessons.flatMap((l) => l.items.filter((i) => i.text).map((i) => i.text)));
     for (const l of lessons) {
       for (const it of l.items.filter((i) => i.text)) {
         const t = await load(`library/${it.text}.json`);
@@ -606,7 +612,7 @@
       <div class="lcard${l.published ? "" : " draft"}">
         <a class="lmain" href="${gsub(g.id)}lesson/${l.n}">
           <div class="num"><small>LESSON</small><b>${l.n}</b></div>
-          <div class="t"><b>${esc(l.title || "Lesson " + l.n)}</b><span class="dt-m">${fmtShort(l.date)}</span><span>${esc(l.items.map((i) => i.text ? titleOf(i.text) + (partLabel(i) ? ` (${partLabel(i, unitOf(titleOf(i.text)))})` : "") : i.label || (i.grammar && GRAMMAR_TITLES[i.grammar]) || "").filter(Boolean).join(" · "))}</span></div>
+          <div class="t"><b>${esc(l.title || "Lesson " + l.n)}</b><span class="dt-m">${fmtShort(l.date)}</span><span>${l.items.map((i) => i.text ? titleOf(i.text) + (partLabel(i) ? ` (${partLabel(i, unitOf(titleOf(i.text)))})` : "") : i.label || (i.grammar && GRAMMAR_TITLES[i.grammar]) || "").filter(Boolean).map((x, i, a) => `<i class="lt">${esc(x)}${i < a.length - 1 ? "\u00a0·" : ""}</i>`).join(" ")}</span></div>
           <div class="meta">${fmtShort(l.date)}${l.published ? "" : "<br>Draft (preview)"}</div>
           <div class="arr" aria-hidden="true">›</div></a>
         ${l.recording === "demo" ? `<button class="recbtn demo" data-note="${DEMO_REC}" data-label="Recording" aria-label="Recording of lesson ${l.n} (example)">${play}<span>Recording</span></button>`
@@ -626,7 +632,7 @@
           <span class="prep-tag">Coming up</span></div>
         <div class="prep-list">${itemRows(nx.items, meta, (m) => `${gsub(g.id)}read/${m.id}?lesson=${nx.n}`, "prep-row")}</div>
         ${nDeck.length ? `<a class="rvbtn" href="${gsub(g.id)}review?lesson=${nx.n}${withKey ? "&key=1" : ""}"><span class="rv-ic" aria-hidden="true"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><rect x="3" y="6" width="13" height="15" rx="2"/><path d="M8 3h11a2 2 0 0 1 2 2v12"/></svg></span>
-          <span class="rv-t"><b>${withKey ? "Learn the key words" : "Learn the new words"}</b><small>${withKey ? `the ${KEY_WORDS} most useful, before class` : "before the class"}</small></span>${(withKey ? kDue : nDue) ? `<span class="rv-n" title="${withKey ? kDue : nDue} cards ready">${withKey ? kDue : nDue}</span>` : ""}
+          <span class="rv-t"><b>${withKey ? "Learn the\u00a0key words" : "Learn the\u00a0new words"}</b><small>${withKey ? `the ${KEY_WORDS} most useful, before class` : "before the class"}</small></span>${(withKey ? kDue : nDue) ? `<span class="rv-n" title="${withKey ? kDue : nDue} cards ready">${withKey ? kDue : nDue}</span>` : ""}
           <span class="rv-go" aria-hidden="true"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M9 5l7 7-7 7"/></svg></span></a>
         ${withKey ? `<a class="rvmore" href="${gsub(g.id)}review?lesson=${nx.n}"><span>All the new words of this lesson</span><span class="rvmore-n">${nDue}<span aria-hidden="true"> ›</span></span></a>` : ""}
         <p class="muted" style="font-size:.88rem;margin:2px 0 0">Read the texts, listen to them and try your own translation before class.</p>` : ""}
@@ -719,7 +725,7 @@
             <span class="rv-t"><b>Review vocabulary</b><small>from this lesson</small></span>
             ${lessonDue ? `<span class="rv-n" title="${lessonDue} cards ready">${lessonDue}</span>` : ""}
             <span class="rv-go" aria-hidden="true"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M9 5l7 7-7 7"/></svg></span></a>
-          <p class="muted" style="font-size:.85rem;margin:8px 0 18px">Practise only this lesson’s words, with their own schedule.</p>` : ""}
+          <p class="muted" style="font-size:.85rem;margin:8px 0 18px">Practice only this lesson’s words, with their own schedule.</p>` : ""}
           <div class="eyebrow">Words in this lesson</div>
           <div class="seg" role="group" aria-label="Word list">
             <button aria-pressed="true" data-wl="new">New · ${fresh.length}</button>
@@ -1409,10 +1415,10 @@
     if (idx[key]) {
       box.innerHTML = `<button class="linkbtn s-dpdbtn" type="button">Full dictionary entry</button>`;
       box.firstChild.onclick = () => openDpd(key);
-    } else {
-      // a word the dictionary files don't hold: the website, as before
+    } else if (!Object.keys(idx).length) {
+      // the list of entries didn't load: the website instead
       web.innerHTML = `<a href="${dpdWeb(key)}" target="_blank" rel="noopener">Full dictionary entry ↗</a>`;
-    }
+    }   // otherwise the dictionary has no entry for this word: no link, rather than one to an empty search
   }
   async function openDpd(key) {
     const ids = (await dpdIndex())[key];
@@ -1626,7 +1632,7 @@
       t.data = t.data.slice(m[0].length);
     });
   }
-  // the simplified case chart (buddha) as a pop-up, with the rows of the cases being practised marked
+  // the simplified case chart (buddha) as a pop-up, with the rows of the cases being practiced marked
   // also the present tense of gacchati (the first table of the verb conjugation section), the same way
   async function openCaseTable(names, secId = "cases", title = "The case table") {
     const gr = await load("grammar/index.json");
@@ -2292,7 +2298,7 @@
   /* ---------------- for Mor: how the group is doing ----------------
      #/<group>/teacher, not linked anywhere.  Reads the progress that signed-in students keep in
      their accounts (a Firestore rule lets only Mor's account read it) and shows totals only, no
-     names: who practised this week, and the words and forms the group forgets most, as a warm-up
+     names: who practiced this week, and the words and forms the group forgets most, as a warm-up
      list for the next class. */
   async function acctReady() {
     for (let i = 0; i < 80 && !window.sdAcct; i++) await new Promise((r) => setTimeout(r, 100));
@@ -2346,7 +2352,7 @@
     // this week
     const day0 = (x) => { const dd = new Date(x); dd.setHours(0, 0, 0, 0); return dd.getTime(); };
     let reviews = 0, recent = 0, ok = 0;
-    const buckets = [0, 0, 0];   // practised on 5–7 days, 1–4 days, not this week
+    const buckets = [0, 0, 0];   // practiced on 5–7 days, 1–4 days, not this week
     for (const st of students) {
       const wk = st.log.filter((x) => x[0] >= now - WEEK);
       reviews += wk.length;
@@ -2378,9 +2384,9 @@
     const pct = recent ? Math.round(100 * ok / recent) : null;
     const active = students.length - buckets[2];
     $("#main").innerHTML = `${top}${QS}
-      <p class="t-lead"><b>${students.length} signed-in ${students.length === 1 ? "student" : "students"}, ${active} practised this week.</b><br>
+      <p class="t-lead"><b>${students.length} signed-in ${students.length === 1 ? "student" : "students"}, ${active} practiced this week.</b><br>
         ${reviews} cards reviewed in the last 7 days${pct == null ? "" : ` · ${pct}% remembered (last 30 days)`}.</p>
-      <div class="stats t-stats"><div><b>${buckets[0]}</b><span>practised on 5–7 days</span></div><div><b>${buckets[1]}</b><span>on 1–4 days</span></div><div><b>${buckets[2]}</b><span>not this week</span></div></div>
+      <div class="stats t-stats"><div><b>${buckets[0]}</b><span>practiced on 5–7 days</span></div><div><b>${buckets[1]}</b><span>on 1–4 days</span></div><div><b>${buckets[2]}</b><span>not this week</span></div></div>
       <section class="pcard t-sec"><div class="pc-h">Warm-up for the next class</div>
         <p class="muted" style="margin:2px 0 10px;font-size:.92rem">The words the group forgets most: still being learned, and forgotten at least once in the last three weeks.</p>
         ${words.length ? `<div class="hws">${words.map(wordRow).join("")}</div><p style="margin:12px 0 0"><button class="btn" id="tCopy" type="button">Copy the list</button> <span class="muted" id="tCopied" style="font-size:.9rem"></span></p>` : `<p>No hard words right now.</p>`}</section>
@@ -2700,7 +2706,14 @@
     navigator.serviceWorker.register("sw.js").then(() => navigator.serviceWorker.ready).then(async () => {
       try {   // keep every text available offline
         const lib = await load("library/index.json");
-        await Promise.all([load("library/concordance.json"), load("grammar/index.json"), ...lib.map((x) => load(`library/${x.id}.json`))]);
+        const want = ["groups/index.json", "library/index.json", "library/concordance.json", "library/freq.json", "grammar/index.json", "grammar/book.json",
+          ...lib.map((x) => `library/${x.id}.json`)];
+        if (state.gid && state.gid !== OPEN) want.push(`groups/${state.gid}.json`);
+        // what this page read before the offline script was ready was never saved: fetch those files once more, through it
+        await Promise.all(want.map(async (p) => {
+          if (await caches.match(`data/${p}`, { ignoreSearch: true })) return load(p);
+          return fetch(`data/${p}?v=${VERSION}-${state.dataVersion || ""}`, { cache: "no-cache" });
+        }));
       } catch (e) { /* offline or blocked: fine */ }
     }).catch(() => {});
   }

@@ -7,7 +7,7 @@ Every step is safe to run twice."""
 import glob, json, os, re, sys
 
 sys.path.insert(0, os.path.dirname(__file__))
-import sense_fixes, boxes  # noqa: E402
+import sense_fixes, boxes, review_fixes  # noqa: E402
 from corrections_lib import (para_text, set_para, replace_text, add_word, edit_word,  # noqa: E402
                              edit_part)
 
@@ -254,6 +254,10 @@ def ncrp(d):
         # the closing sentence "evaṃ kho … obhāsana-lakkhaṇā paññā" had no translation (Mor, December 2026)
         en(d, 2, "non-self.”\n“You are clever",
            "non-self. In this way, great king, wisdom has illuminating as its characteristic mark.”\n“You are clever")
+        # as in the canon (Chaṭṭha Saṅgāyana edition): "mahārāja" once in the closing passage, and
+        # "obhāsana-lakkhaṇā paññā" without "pi" (Mor: the Pāḷi follows the Burmese edition; 31 December 2026)
+        txt(d, "kho, mahārāja, paññā, mahārāja, uppajjamānā", "kho, mahārāja, paññā uppajjamānā")
+        txt(d, "obhāsana-lakkhaṇā pi paññā", "obhāsana-lakkhaṇā paññā")
     if i == "ncrp-7-1-4":
         edit_word(d, "sādhu-vihāri-dhīraṃ", label="adjective · masculine accusative singular", pos="adj")
 
@@ -295,7 +299,7 @@ def ws(d):
         edit_word(d, "ratto", label="indeclinable", pos="ind")
         edit_word(d, "vissāsa", label="masculine noun · accusative singular", ctx="trust",
                   note="vissāsa’ mā’pādi: vissāsaṃ + mā + āpādi, “do not fall into trust”. The ṃ is "
-                  "dropped for the metre.")
+                  "dropped for the meter.")
     if i == "ws8-dhp-8":
         C("gaha-kāraka", "vocative singular", ctx="house builder!")
         C("sabbā", "feminine nominative plural", ctx="all (describes phāsukā)")
@@ -345,7 +349,7 @@ def ws(d):
         edit_word(d, "viharati", ctx="dwells", note=None)
     if i == "ws1-kn5-16":
         edit_word(d, "patirūpa-desa-vāso", label="masculine noun · nominative singular", pos="masc")
-        edit_word(d, "atta-sammā-paṇidhī", note="paṇidhi is written with a long final ī here, for the metre.")
+        edit_word(d, "atta-sammā-paṇidhī", note="paṇidhi is written with a long final ī here, for the meter.")
         edit_word(d, "dhamma-ssavanaṃ", lemma="dhammassavana", construction="dhamma + savana", note=None)
     if i == "ws1-dhp-1":
         edit_word(d, "gato", note=None)
@@ -858,6 +862,7 @@ def apply(d):
     for k in before - used(d):          # words this run replaced (Xṃ -> Xñ and the like)
         d["words"].pop(k, None)
     sense_fixes.apply(d)                # the dictionary sense that fits the text (sense_fixes.py)
+    review_fixes.apply(d)               # the word-by-word review of the workshop texts (review_fixes.py)
     boxes.apply(d)                      # long passages in smaller boxes (boxes.py)
     return d
 

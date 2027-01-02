@@ -1,0 +1,197 @@
+{
+"33": {
+"id": "33",
+"lemma": "akata",
+"pos": "pp",
+"dpd": "not made; not created",
+"para": "gata",
+"construction": "na > a + √kar + ta"
+},
+"246": {
+"id": "246",
+"lemma": "akusala",
+"pos": "adj",
+"dpd": "unhealthy; unwholesome; unskilful; unbeneficial; kammically unprofitable",
+"para": "anicca",
+"construction": "na > a + kusala"
+},
+"2603": {
+"id": "2603",
+"lemma": "attha",
+"pos": "masc",
+"dpd": "need; want (for)",
+"para": "buddha",
+"construction": "√ar + tha"
+},
+"6764": {
+"id": "6764",
+"lemma": "appa",
+"pos": "nt",
+"dpd": "small amount; little"
+},
+"8411": {
+"id": "8411",
+"lemma": "abhūta",
+"pos": "pp",
+"dpd": "not become; not happened",
+"para": "gata"
+},
+"20465": {
+"id": "20465",
+"lemma": "karaṇīya",
+"pos": "nt",
+"dpd": "duty; obligation; business; something to be done",
+"lit": "to be done",
+"para": "sila"
+},
+"20466": {
+"id": "20466",
+"lemma": "karaṇīya",
+"pos": "ptp",
+"dpd": "should be done; must be done; ought to be made; to be observed",
+"lit": "to be done"
+},
+"27181": {
+"id": "27181",
+"lemma": "ceva",
+"pos": "sandhi",
+"dpd": "and even; as well as"
+},
+"32428": {
+"id": "32428",
+"lemma": "diṭṭha",
+"pos": "pp",
+"dpd": "seen; found; visible",
+"para": "gata",
+"construction": "√dis + ta"
+},
+"32650": {
+"id": "32650",
+"lemma": "disā",
+"pos": "fem",
+"dpd": "direction; cardinal point",
+"para": "saddha"
+},
+"32876": {
+"id": "32876",
+"lemma": "dukkha",
+"pos": "adj",
+"dpd": "painful",
+"para": "anicca",
+"construction": "√dukkh + a"
+},
+"32877": {
+"id": "32877",
+"lemma": "dukkha",
+"pos": "nt",
+"dpd": "discomfort; suffering; unease; unpleasantness; something unsatisfactory; trouble; a bummer; stress",
+"para": "sila",
+"construction": "√dukkh + a"
+},
+"34627": {
+"id": "34627",
+"lemma": "dhamma",
+"pos": "masc",
+"dpd": "quality; characteristic; trait; inherent quality",
+"para": "buddha",
+"construction": "√dhar + ma"
+},
+"34628": {
+"id": "34628",
+"lemma": "dhamma",
+"pos": "masc",
+"dpd": "teaching; discourse; doctrine",
+"para": "buddha",
+"construction": "√dhar + ma"
+},
+"34629": {
+"id": "34629",
+"lemma": "dhamma",
+"pos": "masc",
+"dpd": "mental phenomena; thoughts",
+"para": "buddha",
+"construction": "√dhar + ma"
+},
+"34631": {
+"id": "34631",
+"lemma": "dhamma",
+"pos": "masc",
+"dpd": "matter; thing; phenomenon",
+"para": "buddha",
+"construction": "√dhar + ma"
+},
+"43350": {
+"id": "43350",
+"lemma": "paricita",
+"pos": "pp",
+"dpd": "practised; rehearsed; consolidated; familiarized",
+"lit": "gathered all around",
+"para": "gata"
+},
+"43494": {
+"id": "43494",
+"lemma": "paritta",
+"pos": "nt",
+"dpd": "protection; safeguarding (against); shielding (from)",
+"lit": "protection all around"
+},
+"56383": {
+"id": "56383",
+"lemma": "sakka",
+"pos": "masc",
+"dpd": "name of the king of the Devas; Sakka",
+"para": "buddha"
+},
+"58152": {
+"id": "58152",
+"lemma": "santa",
+"pos": "prp",
+"dpd": "existing; being; there is",
+"decl": "<div class=\"tbl\"><table class=\"t-dpd\"><tr><td rowspan=\"2\"><b>Case</b></td><td colspan=\"2\"><b>Masculine</b></td><td colspan=\"2\"><b>Feminine</b></td><td colspan=\"2\"><b>Neuter</b></td></tr><tr><td><b>Singular</b></td><td><b>Plural</b></td><td><b>Singular</b></td><td><b>Plural</b></td><td><b>Singular</b></td><td><b>Plural</b></td></tr><tr><td>Nominative</td><td>santo / saṃ</td><td>santā / santo</td><td>santī / satī</td><td>santiyo / santī / satiyo / satī</td><td>saṃ</td><td>santā / santāni</td></tr><tr><td>Accusative</td><td>santaṃ</td><td>sante</td><td>santiṃ / satiṃ</td><td>santiyo / santī / satiyo / satī</td><td>santaṃ</td><td>santāni / sante</td></tr><tr><td>Instrumental</td><td>satā / santena</td><td>santehi</td><td>santiyā / satiyā</td><td>santīhi / satīhi</td><td>satā / santena</td><td>santehi</td></tr><tr><td>Dative</td><td>sato / santassa</td><td>sataṃ / santānaṃ</td><td>santiyā / satiyā</td><td>santīnaṃ / satīnaṃ</td><td>sato / santassa</td><td>sataṃ / santānaṃ</td></tr><tr><td>Ablative</td><td>satā / santamhā / santasmā</td><td>santehi</td><td>santiyā / satiyā</td><td>santīhi / satīhi</td><td>satā / santamhā / santasmā</td><td>santehi</td></tr><tr><td>Genitive</td><td>sato / santassa</td><td>sataṃ / santānaṃ</td><td>santiyā / satiyā</td><td>santīnaṃ / satīnaṃ</td><td>sato / santassa</td><td>sataṃ / santānaṃ</td></tr><tr><td>Locative</td><td>sati / santamhi / santasmiṃ / sante</td><td>santesu / sati</td><td>santiyaṃ / santiyā / satiyaṃ / satiyā</td><td>santīsu / satīsu</td><td>sati / santamhi / santasmiṃ / sante</td><td>santesu / sati</td></tr></table></div>",
+"construction": "sa + nta"
+},
+"62222": {
+"id": "62222",
+"lemma": "sādhu",
+"pos": "ind",
+"dpd": "it is good (for); it would be good (if)"
+},
+"62223": {
+"id": "62223",
+"lemma": "sādhu",
+"pos": "ind",
+"dpd": "well said!; excellent!"
+},
+"63455": {
+"id": "63455",
+"lemma": "sukha",
+"pos": "adj",
+"dpd": "easy (on); comfortable (for); pleasant (for); good (for); contented",
+"para": "anicca"
+},
+"70315": {
+"id": "70315",
+"lemma": "veditabba",
+"pos": "ptp",
+"dpd": "can be known; should be understood (by)",
+"lit": "to be known",
+"para": "gantabba",
+"construction": "vede + itabba"
+},
+"80607": {
+"id": "80607",
+"lemma": "nicca",
+"pos": "adj",
+"dpd": "regular; consistent; continuous; ongoing",
+"para": "anicca",
+"construction": "ni + tya"
+},
+"saddhā": {
+"id": null,
+"lemma": "saddhā",
+"pos": "fem",
+"dpd": "confidence; assurance; conviction (in)",
+"para": "saddha",
+"lit": "putting heart"
+}
+}

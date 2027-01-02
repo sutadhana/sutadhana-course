@@ -195,7 +195,7 @@ For the present tense we use the <b>present stem</b>. Sometimes the stem looks v
 <p>The colon in <b>-:mi</b> means “lengthen the vowel before it”: <span lang="pi">labha + mi → labh<b>āmi</b></span>.</p>
 {tip("Dictionaries and glossaries list verbs in the 3rd person singular: <span lang='pi'>labhati, gacchati, saṃvattati</span>.")}
 {ex(("buddhaṃ saraṇaṃ <b>gacchāmi</b>", "<b>I go</b> to the Buddha for refuge (1st person singular)", "Going for Refuge"),
-    ("n’āhaṃ, bhikkhave, aññaṃ eka-dhammampi <b>samanupassāmi</b>", "monks, <b>I do</b> not <b>see</b> even one other thing (1st person singular)", "One Thing"),
+    ("n’āhaṃ, bhikkhave, aññaṃ eka-dhammam’pi <b>samanupassāmi</b>", "monks, <b>I do</b> not <b>see</b> even one other thing (1st person singular)", "One Thing"),
     ("anuppannā c’eva akusalā dhammā <b>uppajjanti</b>", "unarisen unwholesome qualities <b>arise</b> (3rd person plural)", "One Thing"))}
 """))
 
@@ -209,7 +209,7 @@ G1.append(("clitics", "Little words that follow: pi, (i)ti, eva, ca, vā", f"""
     ("anuppannā <b>vā</b> kusalā dhammā n’uppajjanti, uppannā <b>vā</b> kusalā dhammā parihāyanti", "<b>either</b> unarisen wholesome qualities do not arise, <b>or</b> arisen wholesome qualities decline", "One Thing"))}
 {h("pi and eva")}
 {ex(("jāti <b>pi</b> dukkhā, jarā <b>pi</b> dukkhā", "birth <b>too</b> is suffering, ageing <b>too</b> is suffering", "The Noble Truth of Suffering"),
-    ("aññaṃ eka-dhammam<b>pi</b>", "<b>even</b> one other thing (ṃ + pi is written mpi)", "One Thing"),
+    ("aññaṃ eka-dhammam’<b>pi</b>", "<b>even</b> one other thing (ṃ + pi is written m’pi)", "One Thing"),
     ("anuppannā c’<b>eva</b> akusalā dhammā uppajjanti", "unarisen unwholesome qualities <b>indeed</b> arise (ca + eva → c’eva)", "One Thing"))}
 {h("The quotation marker (i)ti")}
 <p><b>iti</b> comes right after words that someone says or thinks. After a vowel it becomes <b>ti</b>, and the vowel before it becomes long:</p>
@@ -220,9 +220,9 @@ G1.append(("relative", "The relative pronoun ya (who, which, that)", f"""
 <p>The relative pronoun has the stem <b>ya-</b>. It works like English <i>who, which, that</i>, and it introduces a clause that describes a noun.</p>
 {table(["Masculine", "Neuter"], [("nom", ["y|o", "y|aṃ"]), ("ins", ["y|ena", "y|ena"])])}
 <p>The pronoun takes the case of <b>its own job</b> inside its clause, not the case of the noun it describes:</p>
-{ex(("aññaṃ eka-dhammampi … <b>yo</b> evaṃ saddhammassa sammosāya … saṃvattati", "one other thing <b>that</b> so leads to the decline of the good Dhamma (yo is the subject of saṃvattati → nominative)", "Heedlessness"),
-    ("aññaṃ eka-dhammampi … <b>yena</b> anuppannā vā kusalā dhammā n’uppajjanti", "one other thing <b>on account of which</b> unarisen wholesome qualities do not arise (yena → instrumental)", "One Thing"),
-    ("aññaṃ eka-rūpampi … <b>yaṃ</b> evaṃ purisassa cittaṃ pariyādāya tiṭṭhati", "one other form <b>that</b> so obsesses the mind of a man (yaṃ → neuter, because rūpa is neuter)", "Obsession of the Mind"))}
+{ex(("aññaṃ eka-dhammam’pi … <b>yo</b> evaṃ saddhammassa sammosāya … saṃvattati", "one other thing <b>that</b> so leads to the decline of the good Dhamma (yo is the subject of saṃvattati → nominative)", "Heedlessness"),
+    ("aññaṃ eka-dhammam’pi … <b>yena</b> anuppannā vā kusalā dhammā n’uppajjanti", "one other thing <b>on account of which</b> unarisen wholesome qualities do not arise (yena → instrumental)", "One Thing"),
+    ("aññaṃ eka-rūpam’pi … <b>yaṃ</b> evaṃ purisassa cittaṃ pariyādāya tiṭṭhati", "one other form <b>that</b> so obsesses the mind of a man (yaṃ → neuter, because rūpa is neuter)", "Obsession of the Mind"))}
 {tip("More often, Pāḷi uses a pair of words – a <b>ya-</b> word and a <b>ta-</b> word – to build such sentences. This is explained in Grammar II.")}
 """))
 
@@ -243,7 +243,7 @@ G1.append(("negatives", "Saying “not”: na and a- / an-", f"""
 {h("na – not")}
 <p><b>na</b> makes a whole sentence negative. Before a vowel, its a usually drops (or merges into a long ā):</p>
 {ex(("na + uppajjanti → <b>n’uppajjanti</b>", "they do <b>not</b> arise", "One Thing"),
-    ("<b>n’āhaṃ</b>, bhikkhave, aññaṃ eka-dhammampi samanupassāmi", "monks, I do <b>not</b> see even one other thing", "Heedlessness"))}
+    ("<b>n’āhaṃ</b>, bhikkhave, aññaṃ eka-dhammam’pi samanupassāmi", "monks, I do <b>not</b> see even one other thing", "Heedlessness"))}
 <p>Notice that <b>na</b> does not have to stand next to the verb. In the last example it stands first, and the verb comes at the end.</p>
 {h("a- / an- – un-, non-")}
 <p>The prefix <b>a-</b> makes a single word negative, like English <i>un-</i> or <i>non-</i>. Before a vowel it becomes <b>an-</b>:</p>
@@ -620,7 +620,7 @@ G4.append(("mana", "The present participle in -māna and -āna", f"""
 <p>It is often called the “middle” participle, but in practice it means the same as the -nt form: <span lang="pi">gacchanto</span> or <span lang="pi">gacchamāno</span> – going.</p>
 <p>A few verbs have <b>-āna</b> instead: <span lang="pi">anupādiyāno</span> – not clinging; <span lang="pi">sampajāno</span> – fully aware.</p>
 <p>These participles take the endings of adjectives in -a, and can be used as nouns (“one who …”) or as adjectives:</p>
-{ex(("bahumpi ce sahitaṃ <b>bhāsamāno</b>", "even if <b>reciting</b> many of the texts", "Friends, Fear and Sorrow"),
+{ex(("bahum’pi ce sahitaṃ <b>bhāsamāno</b>", "even if <b>reciting</b> many of the texts", "Friends, Fear and Sorrow"),
     ("sammappajāno suvimutta-citto,<br><b>anupādiyāno</b> idha vā huraṃ vā", "fully understanding, with mind well freed, <b>not clinging</b> here or hereafter", "Friends, Fear and Sorrow"))}
 """))
 
@@ -685,8 +685,8 @@ G4.append(("iva", "iva / ’va – like, as", f"""
 
 G4.append(("ce", "ce – if", f"""
 <p><b>ce</b> is another word for “<b>if</b>”. It is a clitic, so it never stands first: it comes after the first word of its clause.</p>
-{ex(("bahumpi <b>ce</b> sahitaṃ bhāsamāno … na bhāgavā sāmaññassa hoti", "<b>even if</b> he recites many of the texts …, he has no share in the recluse’s life", "Friends, Fear and Sorrow"),
-    ("appampi <b>ce</b> sahitaṃ bhāsamāno … sa bhāgavā sāmaññassa hoti", "<b>even if</b> he recites few of the texts …, he has a share in the recluse’s life", "Friends, Fear and Sorrow"))}
+{ex(("bahum’pi <b>ce</b> sahitaṃ bhāsamāno … na bhāgavā sāmaññassa hoti", "<b>even if</b> he recites many of the texts …, he has no share in the recluse’s life", "Friends, Fear and Sorrow"),
+    ("appam’pi <b>ce</b> sahitaṃ bhāsamāno … sa bhāgavā sāmaññassa hoti", "<b>even if</b> he recites few of the texts …, he has a share in the recluse’s life", "Friends, Fear and Sorrow"))}
 <p>With the optative, <b>ce</b> describes something imagined. The optative of <b>atthi</b> is useful here: <span lang="pi"><b>assaṃ</b></span> – I would be; <span lang="pi"><b>assa</b></span> (or <span lang="pi">siyā</span>) – he / she would be; <span lang="pi"><b>assu</b></span> – they would be.</p>
 """))
 
@@ -910,7 +910,7 @@ G7.append(("optative", "dajjā and siyā: more optatives", f"""
 <p><span lang="pi"><b>siyā</b></span> or <span lang="pi"><b>assa</b></span> – he, she, it would be; <span lang="pi"><b>siyuṃ</b></span> or <span lang="pi"><b>assu</b></span> – they would be; <span lang="pi"><b>assaṃ</b></span> – I would be.</p>
 <p><span lang="pi"><b>siyā</b></span> also means “suppose that …”.</p>
 {ex(("kāyena saṃvuto <b>siyā</b>", "one <b>should be</b> restrained by body", "Anger and Impurity"),
-    ("<b>dajjā</b>’ppasmimpi yācito", "when asked, one <b>should give</b>, even (from) a little", "Anger and Impurity"))}
+    ("<b>dajjā</b>’ppasmim’pi yācito", "when asked, one <b>should give</b>, even (from) a little", "Anger and Impurity"))}
 {tip("With <span lang='pi'>deti</span> (gives), the locative means “from, out of”: <span lang='pi'>appasmiṃ</span> – from the little (one has).")}
 """))
 

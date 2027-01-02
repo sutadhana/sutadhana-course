@@ -207,7 +207,7 @@ T["ncrp-2-1-1"] = {
                                parts=[("sa", None, "pron", "own"), ("citta", "citta 1.1", "nt", "mind"), ("pariyodapana", None, "nt", "purifying")]),
     "etaṃ": W("eta", "nt nom sg", "this", role="subj"),
     "buddhāna(ṃ)": W("buddha 1", "masc gen pl", "of the Buddhas",
-                     note="The book prints buddhāna(ṃ): the ṃ is left out in reciting, for the metre."),
+                     note="The book prints buddhāna(ṃ): the ṃ is left out in reciting, for the meter."),
     "sāsanaṃ": W("sāsana 1", "nt nom sg", "the teaching"),
     "hi": W("hi 1", "ind", "indeed"),
     "verena": W("vera", "nt instr sg", "by hatred; by enmity"),

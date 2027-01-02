@@ -594,7 +594,7 @@ T["ncrp-6-2-5"] = {
     "vānaro": W("vānara", "masc nom sg", "a monkey"),
     "yaṃ": W("yaṃ 2", "masc acc sg", "whom; whoever"),
     "esā": W("eta", "fem nom sg", "this (craving)"),
-    "sahatī": W("sahati 1.1", "pr 3rd sg", "overcomes", role="verb", note="The final i is lengthened for the metre."),
+    "sahatī": W("sahati 1.1", "pr 3rd sg", "overcomes", role="verb", note="The final i is lengthened for the meter."),
     "jammī": W("jammi", "fem nom sg", "wretched", note="jammī: the feminine of jammi."),
     "visattikā": W("visattika", "fem nom sg", "sticky; clinging"),
     "sokā": W("soka", "masc nom pl", "sorrows", role="subj"),
