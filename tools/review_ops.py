@@ -717,3 +717,38 @@ for _t in ("ws9-mn10-dhammanupassi", "ws9-sn47-40"):
 SP("ws5-sn22-33", "tumhākaṃ", "tumhākaṃ~dat", after=" evam assa", label="pronoun, 2nd person · dative plural", ctx="to you (api nu tumhākaṃ evam assa: would it occur to you thus?)", note=None)
 E("ws10-kn5-8", "sukhino’va", ctx="happy indeed")
 P("ws10-kn5-8", "sukhino’va", "va (= eva)", meaning="indeed (adds emphasis)")
+
+# ---- Mor's decisions, 2 January 2027
+# "for one who …" (a participle or pronoun standing alone: yesaṃ … is long the night) is dative in every text
+for _t, _ks in (("ncrp-4-1-3", "vippamuttassa"), ("ncrp-5-1-3", "akubbato sakubbato jāgarato santassa bālānaṃ avijānataṃ"), ("ncrp-6-2-2", "abhibhūtassa"),
+                ("ncrp-7-1-2", "bhāsato abhāsato"), ("ws1-an6-10", "pamuditassa pīti-manassa sukhino"), ("ws1-sn11-3", "sarantānaṃ"), ("ws5-dhp-5", "vijānataṃ"),
+                ("ws7-an3-62", "vediyamānassa"), ("ws7-sn36-3", "vedayamānassa appajānato"), ("ncrp-5-2-3", "kassa tassa"), ("ncrp-6-2-5", "tassa")):
+    for _k in _ks.split():
+        E(_t, _k, case="masculine dative " + ("plural" if _k.endswith("aṃ") else "singular"))
+E("ncrp-5-1-3", "akubbato", ctx="for one who does not practice (it)")
+E("ncrp-5-1-3", "sakubbato", ctx="for one who practices (it)")
+E("ncrp-5-1-3", "avijānataṃ", ctx="(for those) who do not know")
+E("ws7-sn36-3", "appajānato", ctx="for one who does not understand")
+E("ncrp-5-2-3", "tassa", ctx="for him")
+E("ncrp-6-2-5", "tassa", ctx="for him")
+P("ncrp-7-1-2", "khv’assa", "assa", label="pronoun · masculine dative singular of ima")
+# … and beside a genitive (bhikkhuno), or “whose”, it stays genitive
+E("ws9-mn118", "pīti-manassa", ctx="of one with a rapturous mind")
+E("ws9-mn118", "sukhino", ctx="of one feeling pleasure")
+E("ws9-mn118", "pavicayato", ctx="of one investigating")
+E("ws9-mn118", "āpajjato", ctx="of one undertaking")
+E("ws9-dhp-9", "yesaṃ", ctx="whose; of those whose")
+# mano is masculine (so too Saddanīti: pulliṅgā; mano anicco, mano dukkho, SN 35)
+for _t in ("ncrp-3-2-4", "ncrp-5-2-1", "ncrp-7-1-3", "ncrp-7-2-1", "ws3-dhp-3", "ws6-an3-16", "ws6-dhp-6", "ws6-sn35-240", "ws6-sn35-247", "ws8-mn38"):
+    E(_t, "manasā", label="masculine noun · instrumental singular")
+for _t in ("ws6-sn35-23", "ws6-sn35-247", "ws6-sn35-28", "ws9-dhp-9"):
+    E(_t, "mano", label="masculine noun · nominative singular")
+E("ws2-mn21", "mano", label="masculine noun · accusative singular")
+E("ws6-sn35-240", "manato", label="masculine noun · ablative singular")
+E("ws3-dhp-3", "paduṭṭhena", case="masculine instrumental singular")
+E("ws3-dhp-3", "pasannena", case="masculine instrumental singular")
+for _t in ('ws3-an8-6', 'ws7-sn36-6', 'ws8-sn12-1', 'ws8-sn12-62', 'ws9-kn3-73', 'ws9-sn45-8'):
+    E(_t, "manasi", label="masculine noun · locative singular")
+SP("ncrp-7-1-1", "no", "no~dat", before="saṃvattantī’ti evaṃ", after=" ettha", label="pronoun, 1st person · dative plural", ctx="to us (evaṃ no ettha hoti: so it occurs to us)")
+for _t in ("ws3-an8-6", "ws7-sn36-6"):
+    E(_t, "no", ctx="our")

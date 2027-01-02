@@ -747,9 +747,9 @@ G5.append(("participle", "The present participle: all the forms", f"""
  ("abl", ["gacch|atā", "gacch|antehi"]), ("gen", ["gacch|ato", "gacch|ataṃ / gacch|antānaṃ"]),
  ("loc", ["gacch|ati / gacch|ante", "gacch|antesu"]), ("voc", ["gacch|aṃ / gacch|anta", "gacch|anto / gacch|antā"])], first="Case")}
 <p><b>Neuter:</b> nominative and accusative <span lang="pi">gacchantaṃ</span>, plural <span lang="pi">gacchantāni</span>. <b>Feminine</b> (Grammar IV): <span lang="pi">gacchantī</span>, like <span lang="pi">nadī</span>.</p>
-{ex(("dīghā <b>jāgarato</b> ratti", "long is the night <b>for one who is awake</b> (genitive singular)", "Heedfulness, Flowers and Fools"),
-    ("dīgho bālānaṃ saṃsāro, saddhammaṃ <b>avijānataṃ</b>", "long is saṃsāra for fools <b>who do not know</b> the good Dhamma (genitive plural)", "Heedfulness, Flowers and Fools"),
-    ("evaṃ subhāsitā vācā, aphalā hoti <b>akubbato</b>", "so well-spoken words are fruitless <b>for one who does not practise</b> them (genitive singular)", "Heedfulness, Flowers and Fools"),
+{ex(("dīghā <b>jāgarato</b> ratti", "long is the night <b>for one who is awake</b> (dative singular)", "Heedfulness, Flowers and Fools"),
+    ("dīgho bālānaṃ saṃsāro, saddhammaṃ <b>avijānataṃ</b>", "long is saṃsāra for fools <b>who do not know</b> the good Dhamma (dative plural)", "Heedfulness, Flowers and Fools"),
+    ("evaṃ subhāsitā vācā, aphalā hoti <b>akubbato</b>", "so well-spoken words are fruitless <b>for one who does not practise</b> them (dative singular)", "Heedfulness, Flowers and Fools"),
     ("gopo’va gāvo <b>gaṇayaṃ</b> paresaṃ", "like a cowherd <b>counting</b> the cattle of others (short nominative in -aṃ)", "Friends, Fear and Sorrow"))}
 {tip("The locative singular <span lang='pi'>gacchati</span> looks just like the verb <span lang='pi'>gacchati</span> (he goes). The sentence shows which one it is.")}
 """))
@@ -848,7 +848,7 @@ G6.append(("mahant", "mahant, santo and bhavant", f"""
 """))
 
 G6.append(("manas-dhatu", "mano (mind) and dhātu (element)", f"""
-<p><b>1. Neuter nouns in -as</b>, such as <span lang="pi">manas</span> (mind) and <span lang="pi">cetas</span> (mind, thought), have some forms of their own in the singular. Their other forms, and the whole plural, are like <span lang="pi">rūpa</span>.</p>
+<p><b>1. Nouns in -as</b>, such as <span lang="pi">manas</span> (mind, masculine) and <span lang="pi">cetas</span> (mind, thought, neuter), have some forms of their own in the singular. Their other forms, and the whole plural, are like <span lang="pi">rūpa</span>.</p>
 {table(["Singular"], [
  ("nom", ["man|o / man|aṃ"]), ("acc", ["man|o / man|aṃ"]), ("ins", ["man|asā / man|ena"]), ("dat", ["man|aso / man|assa"]),
  ("abl", ["man|asā / man|amhā"]), ("gen", ["man|aso / man|assa"]), ("loc", ["man|asi / man|e"])], first="Case")}
