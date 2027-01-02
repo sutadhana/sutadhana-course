@@ -170,9 +170,9 @@
   function renameCards(c) {
     let moved = false;
     for (const id of Object.keys(c)) {
-      if (!id.startsWith("p:")) continue;
-      let n = id;
-      for (const [re, to] of CARD_RENAMES) n = n.replace(re, to);
+      // January 2027: one spelling for each word (tools/spelling.py), on both kinds of cards
+      let n = id.replace(/viriy/g, "vīriy").replace(/saṃkhitt/g, "saṅkhitt");
+      if (id.startsWith("p:")) for (const [re, to] of CARD_RENAMES) n = n.replace(re, to);
       if (n !== id) { if (!c[n] || (c[id].last || 0) > (c[n].last || 0)) c[n] = c[id]; delete c[id]; moved = true; }
     }
     return moved;

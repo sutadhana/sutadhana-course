@@ -211,11 +211,10 @@ def _run(d, op):
 
 
 def apply(d):
-    if not d["id"].startswith("ws"):
-        return d
     for op in BY_TEXT.get(d["id"], []):
         if _run(d, op) is False:
             REPORT.append(f"{d['id']}: nothing matched {op[1]!r} {op[3]}")
-    for op in EVERY:
-        _run(d, op)
+    if d["id"].startswith("ws"):
+        for op in EVERY:
+            _run(d, op)
     return d

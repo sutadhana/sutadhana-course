@@ -12,6 +12,26 @@ who keep the platform open will not see the change.
 Also bump the `?v=` number in `index.html` for any changed `css/app.css` or `js/*.js`,
 and the `version` in `data/groups/index.json` when data changes.
 
+## Check for mistakes: after every new lesson, new text or any other change (Mor, January 2027)
+
+`python3 tools/check_texts.py` looks for every kind of mistake found in the full review of January 2027:
+spelling (vīriya, saṅkhitta, a comma after yadidaṃ and yathayidaṃ, m’pi …), one word spelled or divided
+in two ways, a case that doesn't fit its meaning, the same sentence labelled differently in two texts, a
+label that isn't in the dictionary's table, words without a dictionary entry, British spelling, booklet
+page numbers in the grammar guide, read-along lines that are too short, lessons, "also found in".
+`stamp.py` runs it and refuses to stamp while there is a new finding.
+
+- For every new or changed Pāḷi text also run `python3 tools/check_texts.py --canon`: it compares the text
+  letter by letter with the canon (Mahāsaṅgīti edition). The Pāḷi must follow the canon; show Mor a real
+  difference before changing one of his texts.
+- Read the sentence before deciding. A mistake: correct it, and look for the same one in all the texts.
+  Right as it is: `--accept` (with `--canon` if you ran that), which files it in `tools/check_known.json`.
+  Never accept a finding unread, and only correct what is really a mistake.
+- After a text changes: `python3 tools/build_concordance.py` ("also found in").
+- The agreed spellings are in `tools/spelling.py`; corrections to word analyses go in `tools/review_ops.py`.
+- The checker can't judge everything. For a new text also read every word's case, meaning and dictionary
+  sense against its sentence.
+
 ## Builders
 
 - New audio for a text: first make it the size of the others (speech at 64k keeps the page quick; Mor's
@@ -41,7 +61,7 @@ and the `version` in `data/groups/index.json` when data changes.
   in-platform dictionary for every word in the texts: the "Full dictionary entry" link under the word
   opens a pop-up with the word's Digital Pāḷi Dictionary entries, made with DPD's own website templates
   and styles (`data/dpd/`, `css/dpd.css`; see `tools/build_dpd.py`). New words get their entries and
-  entries no longer used are removed. A word it can't find (it lists them) links to dpdict.net instead.
+  entries no longer used are removed. A word it can't find (it lists them) shows no link.
 - New group: `python3 tools/build_review_cal.py` (calendar files for the daily review reminder)
   and `python3 tools/build_manifests.py` (its own app manifest, so the app saved to a phone's
   home screen from the class page opens that class page).

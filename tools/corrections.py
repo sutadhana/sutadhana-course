@@ -7,7 +7,7 @@ Every step is safe to run twice."""
 import glob, json, os, re, sys
 
 sys.path.insert(0, os.path.dirname(__file__))
-import sense_fixes, boxes, review_fixes  # noqa: E402
+import sense_fixes, spelling, boxes, review_fixes  # noqa: E402
 from corrections_lib import (para_text, set_para, replace_text, add_word, edit_word,  # noqa: E402
                              edit_part)
 
@@ -224,7 +224,7 @@ def ncrp(d):
         if not s.endswith("."):
             set_para(d, 2, s + ".")
     if i == "ncrp-6-2-1":
-        edit_word(d, "accāraddha-viriyaṃ", label="neuter noun · nominative singular", pos="nt")
+        edit_word(d, "accāraddha-vīriyaṃ", label="neuter noun · nominative singular", pos="nt")
         nyca(d, "indriyānaṃ")
     if i == "ncrp-6-2-2":
         edit_word(d, "citta-ppakopano", label="adjective · masculine nominative singular", pos="adj",
@@ -851,6 +851,7 @@ def used(d):
 def apply(d):
     boxes.unsplit(d)                    # corrections below name passages by their number in the book
     before = used(d)
+    spelling.apply(d)                   # one spelling for each word, as in the canon (spelling.py)
     if d["id"].startswith("ncrp-"):
         ncrp(d)
         m_pi(d)

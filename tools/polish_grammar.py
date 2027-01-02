@@ -52,12 +52,12 @@ def sandhi(h):
 def platform(h):
     """What belongs to the printed workshop booklet only, not to the platform (Mor, 2 January 2027):
     booklet page numbers and "this workshop" go; vedanā is "feeling", never "sensation";
-    one spelling for saṃkhittena, as in the texts; no stray "|" at the end of an example line."""
+    one spelling for saṅkhittena, as in the texts; no stray "|" at the end of an example line."""
     h = re.sub(r",?\s*\(p\.\s?\d+\)", "", h)
     h = h.replace("the Pāḷi texts used in this workshop", "the Pāḷi texts of the course")
     h = h.replace("the texts selected for this workshop", "these texts")
     h = h.replace("(sensation; feeling)", "(feeling)").replace("<b>sensation</b>", "<b>feeling</b>")
-    h = h.replace("saṅkhittena", "saṃkhittena")
+    h = h.replace("saṃkhittena", "saṅkhittena")
     return re.sub(r"(?:\s|&nbsp;)*\|(?:\s|&nbsp;)*</p>", "</p>", h)
 
 
