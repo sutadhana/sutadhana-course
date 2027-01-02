@@ -132,7 +132,9 @@ E("ws4-dhp-4", "dukkhaṃ", case="accusative singular", ctx="dukkha (object of p
 E("ws4-sn56-29", "imesaṃ", case="neuter genitive plural")
 
 # ---- ws6
-GSP("taṃ", "taṃ~suṇ", after=" suṇātha", label="pronoun · accusative singular", ctx="that (object of suṇātha: listen to it)", note=None)
+GSP("taṃ", "taṃ~suṇ", after=" suṇātha", label="pronoun · neuter accusative singular", ctx="that (object of suṇātha: listen to it)", note=None)
+GSP("taṃ", "taṃ~suṇ", after=" suṇātha", before=["paṭicca-samuppādaṃ vo bhikkhave desessāmi", "maggaṃ desessāmi vibhajissāmi"],
+    label="pronoun · masculine accusative singular", ctx="that (object of suṇātha: listen to it)", note=None)
 E("ws6-dhp-6", "vācāya", case="instrumental singular", ctx="in speech (restraint by speech)")
 E("ws6-an3-16", "rūpaṃ", case="accusative singular", ctx="a form")
 E("ws6-an3-16", "akusalā", label="adjective · masculine nominative plural", ctx="unwholesome", sense=246)
@@ -642,3 +644,71 @@ E("ws5-sn22-33", "imasmiṃ", case="neuter locative singular", ctx="in this (des
 for _t in ("ws2-mn21", "ws10-mn50"):
     E(_t, "mettā-sahagatena", label="adjective · neuter instrumental singular (describes cetasā)")
 SP("ws2-mn21", "mettā-sahagatena", "mettā-sahagatena~citta", after=" cittena", label="adjective · neuter instrumental singular (describes cittena)")
+
+# ---- every word of every text read against its sentence (Mor, 2 January 2027: "Do the full check")
+# cases, genders and numbers that did not fit the sentence
+SP("ncrp-4-2-4", "imehi", "imehi~masc", after=" kho bhikkhave pañcahi dhammehi", case="masculine instrumental plural")
+SP("ncrp-4-2-4", "katamehi", "katamehi~masc", before="vā kenaci vā lokasmiṃ", case="masculine instrumental plural")
+E("ncrp-5-2-1", "imehi", case="masculine instrumental plural")
+E("ncrp-7-1-2", "sabbaṃ", case="neuter nominative singular")
+E("ncrp-7-1-2", "evarūpaṃ", case="neuter nominative singular")
+for _f in ("diṭṭhaṃ", "sutaṃ", "mutaṃ", "viññātaṃ"):
+    SP("ncrp-7-1-2", _f, _f + "~nom", after=[" bhāsitabban", " na bhāsitabban"], case="neuter nominative singular")
+SP("ncrp-7-2-3", "mantitaṃ", "mantitaṃ~nom", before="etehi", case="neuter nominative singular")
+SP("ncrp-7-2-3", "guyhaṃ", "guyhaṃ~nom", before="etehi mantitaṃ", case="neuter nominative singular")
+SP("ws2-dhp-2", "vācā", "vācā~plural", before="api ce", case="nominative plural", ctx="words; utterances (sahassam api ce vācā: even a thousand utterances)")
+SP("ws3-an8-6", "sutavato", "sutavato~dat", after=" ca kho", case="masculine dative singular", ctx="to an instructed (one)")
+E("ws3-an8-6", "dukkhaṃ~plain", sense=32876, label="adjective · neuter nominative singular", ctx="painful; unsatisfactory")
+E("ws4-dhp-4", "n’etaṃ~plain", ctx="not (having come to) this")
+P("ws4-dhp-4", "n’etaṃ~plain", "etaṃ", label="pronoun · neuter accusative singular of eta")
+E("ws4-sn56-11", "appiyehi", case="neuter instrumental plural")
+E("ws4-sn56-11", "piyehi", case="neuter ablative plural", ctx="from what is liked")
+for _k in ("sabbehi", "piyehi", "manāpehi"):
+    E("ws3-an5-57", _k, case="masculine ablative plural")
+E("ws3-an5-57", "piyehi", ctx="(from all) who are dear")
+E("ws3-an5-57", "manāpehi", ctx="(from all) who are agreeable")
+for _t in ("ws7-sn36-1", "ws7-sn36-2"):
+    P(_t, "vedanā”ti", "vedanā", label="feminine noun · nominative plural of vedanā")
+E("ws7-sn36-3", "santaṃ", sense=58156, label="past participle · feminine accusative singular")
+E("ws7-sn36-24", "vedanāya", case="genitive singular", ctx="of vedanā")
+SP("ws7-sn36-24", "vedanāya", "vedanāya~loc", after=" chanda-rāga-vinayo", case="locative singular", ctx="regarding vedanā")
+for _t in ("ws6-an3-16", "ws6-sn35-240"):
+    E(_t, "abhijjhā-domanassā", label="masculine noun · nominative plural")
+# tassa with a genitive participle; tassa mayhaṃ … etad ahosi is dative throughout
+E("ws7-sn36-6", "tassa", case="masculine genitive singular", ctx="of him (who …)")
+SP("ws8-mn38", "tassa", "tassa~gen", after=" taṃ vedanaṃ", case="masculine genitive singular", ctx="of him (who …)")
+E("ws9-mn118", "tassa", case="masculine genitive singular", ctx="of him (who …)")
+for _t in ("ws10-mn31", "ws7-sn36-24", "ws9-mn36"):
+    E(_t, "mayhaṃ", case="dative singular", ctx="to me")
+E("ws9-sn47-43", "tassa", case="masculine genitive singular", ctx="of (me) who was such (tassa mayhaṃ)")
+E("ws9-sn47-43", "mayhaṃ", ctx="of me; my")
+# supported conditions: the adjective follows its noun
+_who = {"feminine": ["vimuttim’p’āhaṃ", "nibbidam’p’āhaṃ", "passaddhim’p’āhaṃ", "pītim’p’āhaṃ", "saddham’p’āhaṃ", "jātim’p’āhaṃ", "taṇham’p’āhaṃ"],
+        "masculine": ["virāgam’p’āhaṃ", "samādhim’p’āhaṃ", "bhavam’p’āhaṃ"]}
+for _g, _l in _who.items():
+    SP("ws8-sn12-23", "saupanisaṃ", "saupanisaṃ~" + _g[:4], before=[w + " bhikkhave" for w in _l], case=_g + " accusative singular")
+    SP("ws8-sn12-23", "anupanisaṃ", "anupanisaṃ~" + _g[:4], before=[w + " bhikkhave saupanisaṃ vadāmi no" for w in _l], case=_g + " accusative singular")
+# ‘sa-rāgaṃ cittan’ti: the thought itself, in the nominative
+for _f in ("sa-rāgaṃ", "vīta-rāgaṃ", "sa-dosaṃ", "vīta-dosaṃ", "sa-mohaṃ", "vīta-mohaṃ"):
+    SP("ws9-mn10-cittanupassi", _f, _f + "~nom", after=" cittan", case="neuter nominative singular")
+E("ws9-sn45-8", "taṃ", label="pronoun · masculine accusative singular", ctx="him (object of ācikkhanti)")
+E("ws9-sn38-1", "kathaṃ", sense=19850, label="feminine noun · accusative singular", ctx="talk (object of vītisāretvā)")
+# one gender for every pronoun
+for _t, _k, _g in (("ws6-sn35-247", "taṃ", "masculine"), ("ws7-sn22-95", "taṃ", "neuter"), ("ws9-sn54-11", "taṃ", "neuter"), ("ws9-sn54-11", "yañ", "neuter")):
+    E(_t, _k, label="pronoun · " + _g + " accusative singular")
+SP("ws7-sn22-95", "taṃ", "taṃ~fem", after=" bhikkhu passati", label="pronoun · feminine accusative singular", ctx="it (that vedanā)")
+SP("ws7-sn22-95", "taṃ", "taṃ~fem", before="upaparikkhati tassa", label="pronoun · feminine accusative singular", ctx="it (that vedanā)")
+P("ws5-sn5-10", "ken’āyaṃ", "kena", label="pronoun · masculine instrumental singular of ka")
+P("ws9-mn70", "ādikeneva", "ādikena", label="adjective · neuter instrumental singular of ādika")
+# yaṃ nūna
+for _t in ("ws3-mn19", "ws9-mn36"):
+    E(_t, "yaṃ", label="indeclinable", ctx="(yaṃ nūna: what if …?; suppose …)")
+# meanings that did not fit the sentence
+for _t in ("ws1-an4-28", "ws3-mn117-sankappa", "ws6-sn35-247", "ws7-mn37", "ws8-mn38", "ws9-mn10", "ws9-mn10-cittanupassi", "ws9-mn10-dhammanupassi",
+           "ws9-mn10-vedananupassi", "ws9-mn118", "ws9-mn139", "ws9-sn45-8", "ws9-sn47-35", "ws9-sn47-40", "ws9-sn47-9"):
+    E(_t, "viharati", ctx="dwells")
+for _t in ("ws3-an1-28", "ws9-mn70"):
+    E(_t, "n’āhaṃ", ctx="I do not")
+E("ws9-mn29", "nayidaṃ", ctx="this … not (this spiritual life does not have …)")
+for _t in ("ws9-mn10-dhammanupassi", "ws9-sn47-40"):
+    E(_t, "dhammesu", sense=34629, ctx="in dhammas (phenomena)")

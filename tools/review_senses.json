@@ -200,5 +200,21 @@
 "pos": "ind",
 "dpd": "internally; inwardly; personally",
 "construction": "adhi > adhy > ajjh + atta + aṃ"
+},
+"19850": {
+"id": "19850",
+"lemma": "kathā",
+"pos": "fem",
+"dpd": "talk; speech; conversation; discussion",
+"para": "saddha",
+"construction": "√kath + ā"
+},
+"58156": {
+"id": "58156",
+"lemma": "santa",
+"pos": "pp",
+"dpd": "still; calm; at peace; tranquil",
+"para": "gata",
+"construction": "√sam + ta"
 }
 }
