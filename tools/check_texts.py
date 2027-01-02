@@ -62,6 +62,11 @@ def spelling():
         for pat, why in SPELL:
             for m in re.finditer(pat, s):
                 hit("spelling", f"{i} [{n}]", f"{s[max(0, m.start() - 12):m.end() + 12]!r} ({why})")
+        if i.startswith("ncrp-"):
+            for m in re.finditer(r"’”ti\b", s):
+                a = s.rfind("‘", 0, m.start())
+                if a < 0 or "”" in s[a:m.start()]:
+                    hit("spelling", f"{i} [{n}]", f"{s[max(0, m.start() - 20):m.end()]!r} (a quotation ends with ”ti, without ’)")
         if not re.search(r"[.?!…”’:;,—)\]]$", s):
             hit("spelling", f"{i} [{n}]", f"no punctuation at the end: {s[-25:]!r}")
     for i, d in T.items():

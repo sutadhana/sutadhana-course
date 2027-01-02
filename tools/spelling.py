@@ -95,3 +95,44 @@ def apply(d):
             if len(t) > 1 and t[1] == "yaṃ" and para_text({"t": toks[i:]}).startswith("yaṃ evaṃ saddhammassa"):
                 t[0] = t[1] = "yo"
     return d
+
+
+INNER_END = re.compile(r"’ti\b|’(?=\s|$)")
+
+
+def quotes(d):
+    """The end of a quotation in the course-book readings, written as in the workshop texts (Mor, 2 January
+    2027): hotī”ti, not hotī’”ti.  Where a quotation inside the quotation ends at the same place, its own
+    mark stays: ‘… eso me attā’”ti.  Runs near the end of corrections.apply()."""
+    if not d["id"].startswith("ncrp-"):
+        return
+    W = d["words"]
+    for p in d["paras"]:
+        T = p["t"]
+        for a in range(len(T) - 2):
+            t = T[a]
+            if not (len(t) > 1 and t[0].endswith("’") and T[a + 1][0] == "”" and T[a + 2][0] == "ti"):
+                continue
+            before = para_text({"t": T[:a]}) + t[0][:-1]
+            i = before.rfind("‘")
+            if i >= 0 and "”" not in before[i:] and not INNER_END.search(before[i + 1:]):
+                continue                            # the ’ closes an inner quotation
+            old, base = t[1], t[1].split("~")[0].rstrip("’")
+            w = json.loads(json.dumps(W[old]))
+            w["form"] = w["form"].rstrip("’")
+            n = w.get("note") or ""
+            n = n.replace("The final vowel is lengthened and the apostrophe joins it to ti (iti), which closes the quotation.",
+                          "The final vowel is long before ti (iti), which closes the quotation.")
+            n = n.replace("The ṃ becomes n and the apostrophe joins it to ti (iti), which closes the quotation.",
+                          "The ṃ becomes n before ti (iti), which closes the quotation.")
+            n = n.replace("The apostrophe joins it to ti (iti), which closes the quotation.", "It stands before ti (iti), which closes the quotation.")
+            if n:
+                w["note"] = n
+            key = base
+            if key in W and W[key] != w:
+                key = base + "~ti"
+            W[key] = w
+            t[0], t[1] = t[0][:-1], key
+    used = {t[1] for p in d["paras"] for t in p["t"] if len(t) > 1}
+    for k in [k for k in W if k.endswith("’") and k not in used]:
+        del W[k]

@@ -22,8 +22,10 @@ page numbers in the grammar guide, read-along lines that are too short, lessons,
 `stamp.py` runs it and refuses to stamp while there is a new finding.
 
 - For every new or changed Pāḷi text also run `python3 tools/check_texts.py --canon`: it compares the text
-  letter by letter with the canon (Mahāsaṅgīti edition). The Pāḷi must follow the canon; show Mor a real
-  difference before changing one of his texts.
+  letter by letter with the canon (Mahāsaṅgīti edition). The Pāḷi must follow the canon, but a reading
+  that stands in another edition (Sinhala, Thai, PTS …; see bilara-data `variant/pli/ms` and the notes in
+  VipassanaTech/tipitaka-xml `romn/`) stays as Mor has it (2 January 2027). Look the variant up first; show
+  him only a difference that no edition has, and never change his text before he says so.
 - Read the sentence before deciding. A mistake: correct it, and look for the same one in all the texts.
   Right as it is: `--accept` (with `--canon` if you ran that), which files it in `tools/check_known.json`.
   Never accept a finding unread, and only correct what is really a mistake.

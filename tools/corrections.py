@@ -864,6 +864,7 @@ def apply(d):
         d["words"].pop(k, None)
     sense_fixes.apply(d)                # the dictionary sense that fits the text (sense_fixes.py)
     review_fixes.apply(d)               # the word-by-word review of the workshop texts (review_fixes.py)
+    spelling.quotes(d)                  # …”ti at the end of a quotation
     boxes.apply(d)                      # long passages in smaller boxes (boxes.py)
     return d
 
