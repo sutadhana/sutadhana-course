@@ -712,3 +712,8 @@ for _t in ("ws3-an1-28", "ws9-mn70"):
 E("ws9-mn29", "nayidaṃ", ctx="this … not (this spiritual life does not have …)")
 for _t in ("ws9-mn10-dhammanupassi", "ws9-sn47-40"):
     E(_t, "dhammesu", sense=34629, ctx="in dhammas (phenomena)")
+
+# ---- lesson 26 of Group 4 (2 January 2027), from the class
+SP("ws5-sn22-33", "tumhākaṃ", "tumhākaṃ~dat", after=" evam assa", label="pronoun, 2nd person · dative plural", ctx="to you (api nu tumhākaṃ evam assa: would it occur to you thus?)", note=None)
+E("ws10-kn5-8", "sukhino’va", ctx="happy indeed")
+P("ws10-kn5-8", "sukhino’va", "va (= eva)", meaning="indeed (adds emphasis)")

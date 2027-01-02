@@ -696,7 +696,7 @@ def ws(d):
         if "sukhino’va" in d["words"]:
             for p in d["words"]["sukhino’va"].get("parts", []):
                 if p["form"].startswith("va"):
-                    p["form"], p["meaning"] = "va (= vā)", "or"
+                    p["form"], p["meaning"] = "va (= eva)", "indeed (adds emphasis)"   # Mor, 2 January 2027
         X("vasanti", "live")
     if i == "ws10-saccakiriya":
         C("jaya-maṅgalaṃ", "nominative or accusative singular",
